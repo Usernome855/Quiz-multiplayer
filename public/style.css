@@ -782,6 +782,7 @@ body[data-tema="caos"] {
 
 .ticket {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
@@ -790,6 +791,13 @@ body[data-tema="caos"] {
   border: var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .room-code {

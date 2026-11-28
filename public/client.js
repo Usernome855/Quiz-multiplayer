@@ -54,6 +54,7 @@ const el = {
   roomCode: $('roomCode'),
   roomCodeDisplay: $('roomCodeDisplay'),
   copyBtn: $('copyBtn'),
+  shareBtn: $('shareBtn'),
   lobbyPlayers: $('lobbyPlayers'),
   themeMenu: $('themeMenu'),
   themeStatus: $('themeStatus'),
@@ -114,6 +115,8 @@ let duracaoAtual = 15;
 let primeiraConexao = true;
 let toastTimer = null;
 let faseAnterior = null;
+let codigoConvidado = codigoDaUrl();
+let convidadoResolvido = false;
 
 let somAtivo = localStorage.getItem('quizSom') !== 'off';
 let audioCtx = null;
@@ -311,10 +314,20 @@ function confirmarPerfil() {
   localStorage.setItem('quizAvatar', avatarEscolhido);
   perfilSalvo = true;
   atualizarChipPerfil();
-  mostrarTela('screen-home');
-  toast(editandoPerfil ? 'Perfil atualizado! ✨' : 'Perfil salvo! Bora jogar? 🎉');
+
+  const mensagem = editandoPerfil ? 'Perfil atualizado! ✨' : 'Perfil salvo! Bora jogar? 🎉';
   editandoPerfil = false;
   perfilAntesDaEdicao = null;
+
+  // Quem veio pelo link só entra DEPOIS de criar/confirmar o perfil.
+  if (codigoConvidado && !convidadoResolvido && !estado) {
+    toast('Perfil pronto! Entrando na sala... 🎉');
+    entrarSalaPorLink(codigoConvidado);
+    return;
+  }
+
+  mostrarTela('screen-home');
+  toast(mensagem);
 }
 
 function atualizarChipPerfil() {
@@ -511,9 +524,58 @@ function tocarErro() {
   tocarSom(220, 0.16, 0.045, 'square');
 }
 
+/* ---------- Convite por link ---------- */
+
+function codigoDaUrl() {
+  const valor = new URLSearchParams(window.location.search).get('sala') || '';
+  const codigo = valor.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  return codigo.length === 4 ? codigo : '';
+}
+
+function linkDaSala(codigo) {
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('sala', codigo);
+  return url.toString();
+}
+
+function copiarTexto(texto) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(texto).then(() => true).catch(() => false);
+  }
+  const campo = document.createElement('textarea');
+  campo.value = texto;
+  campo.setAttribute('readonly', '');
+  campo.style.position = 'fixed';
+  campo.style.opacity = '0';
+  document.body.appendChild(campo);
+  campo.select();
+  let copiado = false;
+  try {
+    copiado = document.execCommand('copy');
+  } catch (_erro) {
+    copiado = false;
+  }
+  campo.remove();
+  return Promise.resolve(copiado);
+}
+
+function entrarSalaPorLink(codigo) {
+  const dados = dadosJogador();
+  if (!dados) return;
+  convidadoResolvido = true;
+  el.roomCode.value = codigo;
+  console.log(`[SALA] Convite por link: entrando na sala ${codigo}.`);
+  toast(`Entrando na sala ${codigo}... 🎉`);
+  enviarAcao('entrarSala', { ...dados, codigo }, entrarNaTelaDeSala, () => {
+    if (!estado) mostrarTela('screen-home');
+  });
+}
+
 /* ---------- Ações da sala ---------- */
 
-function enviarAcao(evento, dados, aoSucesso) {
+function enviarAcao(evento, dados, aoSucesso, aoErro) {
   el.createBtn.disabled = true;
   el.joinBtn.disabled = true;
 
@@ -523,10 +585,12 @@ function enviarAcao(evento, dados, aoSucesso) {
 
     if (erro) {
       toast('O servidor não respondeu. Tente novamente.');
+      if (aoErro) aoErro();
       return;
     }
     if (!resposta || !resposta.ok) {
       toast((resposta && resposta.erro) || 'Não foi possível entrar na sala.');
+      if (aoErro) aoErro();
       return;
     }
     if (evento === 'criarSala') console.log(`[SALA] Sala ${resposta.codigo} criada.`);
@@ -597,12 +661,29 @@ el.roomCode.addEventListener('input', (evento) => {
 
 el.copyBtn.addEventListener('click', async () => {
   const codigo = el.roomCodeDisplay.textContent.trim();
-  try {
-    await navigator.clipboard.writeText(codigo);
-    toast('Código copiado! 🎉');
-  } catch (_erro) {
-    toast(`Código da sala: ${codigo}`);
+  const copiado = await copiarTexto(codigo);
+  toast(copiado ? 'Código copiado! 🎉' : `Código da sala: ${codigo}`);
+});
+
+el.shareBtn.addEventListener('click', async () => {
+  const codigo = el.roomCodeDisplay.textContent.trim();
+  if (!/^[A-Z]{4}$/.test(codigo)) return;
+
+  const link = linkDaSala(codigo);
+  const texto = `Venha jogar quizzi comigo! Entre na sala ${codigo}: ${link}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'quizzi', text: 'Venha jogar quizzi comigo!', url: link });
+      console.log('[SALA] Convite compartilhado.');
+      return;
+    } catch (erro) {
+      if (erro && erro.name === 'AbortError') return;
+    }
   }
+
+  const copiado = await copiarTexto(texto);
+  toast(copiado ? 'Link copiado! Manda no zap 🎉' : texto);
 });
 
 el.startBtn.addEventListener('click', () => {
@@ -792,6 +873,9 @@ socket.on('connect', () => {
     primeiraConexao = false;
   } else {
     toast('Reconectado ao servidor.');
+  }
+  if (codigoConvidado && perfilSalvo && !convidadoResolvido && !estado) {
+    entrarSalaPorLink(codigoConvidado);
   }
 });
 
