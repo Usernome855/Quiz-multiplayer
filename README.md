@@ -1,8 +1,14 @@
 # quizzi — party game de perguntas em tempo real
 
-Jogo de perguntas estilo "Perguntados"/"Kahoot" feito com **Node.js + Express + Socket.io** no backend e **HTML, CSS e JavaScript puro** no frontend. Visual vibrante sobre fundo escuro, menu de temas votado pela sala, plano de fundo que muda conforme o tema, botões coloridos animados, barra de tempo que muda de cor e confetes no pódio. Funciona em celular e PC.
+Jogo de perguntas estilo "Perguntados"/"Kahoot" feito com **Node.js + Express + Socket.io** no backend e **HTML, CSS e JavaScript puro** no frontend. Visual **pop, vibrante e tátil** (neo-brutalismo colorido): fundo creme com pontinhos, cards e botões 3D com borda escura e sombra dura que "afundam" ao toque, fontes arredondadas, avatares como stickers levemente inclinados e confetes no pódio. Menu de temas votado pela sala, plano de fundo que muda conforme o tema e barra de tempo que muda de cor. Funciona em celular e PC.
 
 O canto inferior direito mostra um badge discreto com a **versão** e o **estado da conexão** (🟢 conectado / 🔴 desconectado). Tanto o servidor quanto o navegador emitem logs padronizados (`[SISTEMA]`, `[SALA]`, `[SOCKET]`) para conferir entradas, saídas, início e fim de partida.
+
+## Jogar online
+
+👉 **https://quiz-multiplayer-ih8x.onrender.com**
+
+Abra no celular ou no PC, crie uma sala e mande o código de 4 letras para seus amigos.
 
 ## Como executar
 
@@ -29,7 +35,7 @@ O servidor lê esse valor no boot, publica `window.APP_VERSION` em `/version.js`
 Para confirmar que o deploy atualizou:
 
 - badge no canto inferior direito mostrando `v1.0.2`;
-- `https://SEU-LINK.onrender.com/health` → `{ "ok": true, "versao": "v1.0.2", "perguntas": 152, ... }`;
+- `https://quiz-multiplayer-ih8x.onrender.com/health` → `{ "ok": true, "versao": "v1.0.2", "perguntas": 152, ... }`;
 - console do servidor no Render: `[SISTEMA] Versão v1.0.2 carregada.`;
 - console do navegador (F12): `[SISTEMA] Cliente v1.0.2 carregado.`
 
@@ -57,7 +63,7 @@ quiz-multiplayer/
 ├── .gitignore           # ignora node_modules
 └── public/              # precisa ser enviada ao GitHub junto com server.js
     ├── index.html       # telas: início, lobby, jogo e pódio
-    ├── style.css        # layout responsivo
+    ├── style.css        # identidade visual pop/tátil + layout responsivo
     └── client.js        # interface e eventos Socket.io
 ```
 
@@ -72,7 +78,7 @@ No Render:
 - **Start Command:** `npm start`
 - **Instance Type:** Free
 
-Para diagnosticar, abra `https://SEU-LINK.onrender.com/diagnostico`. O JSON mostra a `versao`, `__dirname`, o diretório de arquivos estáticos detectado e se `index.html` foi encontrado. A rota `/health` confirma a versão, as 152 perguntas e os 7 temas carregados.
+Para diagnosticar, abra `https://quiz-multiplayer-ih8x.onrender.com/diagnostico`. O JSON mostra a `versao`, `__dirname`, o diretório de arquivos estáticos detectado e se `index.html` foi encontrado. A rota `/health` confirma a versão, as 152 perguntas e os 7 temas carregados.
 
 O `server.js` detecta automaticamente `index.html` dentro de `public/` ou na raiz, então funciona nos dois layouts de repositório.
 
@@ -96,18 +102,22 @@ Rode no terminal, **dentro da pasta `quiz-multiplayer`** (onde está o `.git`):
 
 ```bash
 cd "C:\Users\Mrl10\Documents\Projeto Padrão\quiz-multiplayer"
-git add server.js package.json perguntas.json README.md public/index.html public/style.css public/client.js
-git commit -m "v1.0.1: +70 perguntas, badge de versao/conexao e logs"
-git push
+git add README.md public/index.html public/style.css public/client.js
+git commit -m "Novo visual Pop vibrante"
+git push origin main:master
+git push --force origin main
 ```
 
 Se, em outro computador, o repositório estiver na pasta pai (a que contém `quiz-multiplayer/`), use:
 
 ```bash
 cd "C:\Users\Mrl10\Documents\Projeto Padrão"
-git add quiz-multiplayer/server.js quiz-multiplayer/package.json quiz-multiplayer/perguntas.json quiz-multiplayer/README.md quiz-multiplayer/public/index.html quiz-multiplayer/public/style.css quiz-multiplayer/public/client.js
-git commit -m "v1.0.1: +70 perguntas, badge de versao/conexao e logs"
-git push
+git add quiz-multiplayer/README.md quiz-multiplayer/public/index.html quiz-multiplayer/public/style.css quiz-multiplayer/public/client.js
+git commit -m "Novo visual Pop vibrante"
+git push origin main:master
+git push --force origin main
 ```
+
+> A branch local se chama `main`, mas o Render acompanha `master`. Por isso o push vai `main:master`, seguido de `--force origin main` para alinhar a branch remota. Não use `git push` sozinho.
 
 Depois do `push`, o Render inicia o deploy automaticamente. Confira o badge `v1.0.1` no site e o `/health`.
