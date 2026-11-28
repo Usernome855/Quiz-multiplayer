@@ -298,5 +298,617 @@
     "pergunta": "Qual é o idioma oficial do Brasil?",
     "opcoes": ["Espanhol", "Português", "Inglês", "Francês"],
     "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital da Austrália?",
+    "opcoes": ["Sydney", "Melbourne", "Camberra", "Perth"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual montanha é a mais alta do mundo acima do nível do mar?",
+    "opcoes": ["K2", "Monte Everest", "Kangchenjunga", "Lhotse"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país é o maior em área territorial?",
+    "opcoes": ["Rússia", "Canadá", "China", "Estados Unidos"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual rio atravessa o Egito e é vital para sua agricultura?",
+    "opcoes": ["Amazonas", "Ganges", "Nilo", "Danúbio"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital do Canadá?",
+    "opcoes": ["Toronto", "Vancouver", "Montreal", "Ottawa"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual continente abriga o deserto do Saara?",
+    "opcoes": ["Ásia", "Oceania", "América do Sul", "África"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país é conhecido como Terra do Sol Nascente?",
+    "opcoes": ["Japão", "China", "Coreia do Sul", "Tailândia"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é o ponto mais baixo da superfície terrestre?",
+    "opcoes": ["Vale da Morte", "Mar Morto", "Depressão de Afar", "Fossa das Marianas"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou A Noite Estrelada?",
+    "opcoes": ["Pablo Picasso", "Vincent van Gogh", "Claude Monet", "Salvador Dalí"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual movimento buscava captar a luz e as cores em cenas cotidianas?",
+    "opcoes": ["Cubismo", "Surrealismo", "Impressionismo", "Barroco"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem esculpiu a estátua David no Renascimento?",
+    "opcoes": ["Donatello", "Auguste Rodin", "Gian Lorenzo Bernini", "Michelangelo"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual destas obras famosas é de Pablo Picasso?",
+    "opcoes": ["Guernica", "A Noite Estrelada", "O Nascimento de Vênus", "Mona Lisa"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual técnica de pintura usa pigmentos misturados com gema de ovo?",
+    "opcoes": ["Aquarela", "Têmpera", "Pastel", "Fresco"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Em qual museu parisiense fica a Mona Lisa?",
+    "opcoes": ["Musée d'Orsay", "Centre Pompidou", "Louvre", "Petit Palais"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual movimento começou no Brasil com a Semana de Arte Moderna de 1922?",
+    "opcoes": ["Romantismo", "Neoclassicismo", "Gótico", "Modernismo"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou O Nascimento de Vênus?",
+    "opcoes": ["Sandro Botticelli", "Leonardo da Vinci", "Rafael", "Tiziano"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual cantora é conhecida como Rainha do Pop?",
+    "opcoes": ["Beyoncé", "Madonna", "Taylor Swift", "Rihanna"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator interpretou James Bond em Casino Royale?",
+    "opcoes": ["Daniel Craig", "Pierce Brosnan", "Roger Moore", "Sean Connery"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual apresentadora comandou o Xou da Xuxa?",
+    "opcoes": ["Angélica", "Marília Gabriela", "Xuxa Meneghel", "Hebe Camargo"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual jogador de futebol é apelidado de CR7?",
+    "opcoes": ["Lionel Messi", "Neymar", "Cristiano Ronaldo", "Kylian Mbappé"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz interpretou Hermione Granger nos filmes de Harry Potter?",
+    "opcoes": ["Emma Watson", "Keira Knightley", "Anne Hathaway", "Scarlett Johansson"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual artista gravou a música Despacito?",
+    "opcoes": ["Enrique Iglesias", "Shakira", "Luis Fonsi", "Maluma"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz interpretou Eleven em Stranger Things?",
+    "opcoes": ["Millie Bobby Brown", "Finn Wolfhard", "Winona Ryder", "David Harbour"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual é o nome de nascimento de Freddie Mercury?",
+    "opcoes": ["Brian May", "Roger Taylor", "John Deacon", "Farrokh Bulsara"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual animal é o protagonista do meme Doge?",
+    "opcoes": ["Gato", "Cachorro Shiba Inu", "Raposa", "Coala"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual música ficou famosa no meme Rickroll?",
+    "opcoes": ["Never Gonna Give You Up", "Baby Shark", "Gangnam Style", "Despacito"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual jogo popularizou o termo sus na internet?",
+    "opcoes": ["Minecraft", "Among Us", "Fortnite", "Roblox"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual desafio viral usava um balde de água gelada?",
+    "opcoes": ["Harlem Shake", "Planking", "Ice Bucket Challenge", "Mannequin Challenge"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual gato famoso da internet ficou conhecido pela expressão sempre irritada?",
+    "opcoes": ["Grumpy Cat", "Garfield", "Tom", "Hello Kitty"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual rede social popularizou os vídeos curtos de dança que viraram memes?",
+    "opcoes": ["TikTok", "LinkedIn", "Pinterest", "Reddit"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "O que significa LOL na linguagem da internet?",
+    "opcoes": ["Lots of Love", "Laughing Out Loud", "Leave on Line", "Lost on Line"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual personagem dos Simpsons ficou famoso pelo grito D'oh!",
+    "opcoes": ["Marge", "Bart Simpson", "Mr. Burns", "Homer Simpson"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator foi cotado para interpretar Harry Potter antes de Daniel Radcliffe ficar com o papel?",
+    "opcoes": ["Elijah Wood", "Tom Felton", "Matthew Lewis", "Rupert Grint"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual filme de Christopher Nolan usou um avião de verdade em uma cena de explosão?",
+    "opcoes": ["Inception", "Tenet", "Interstellar", "Dunkirk"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual série clássica quase foi cancelada, mas voltou depois de uma campanha de fãs?",
+    "opcoes": ["Friends", "The Office", "Star Trek: The Original Series", "Breaking Bad"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual continuação da Pixar foi quase descartada e reconstruída pouco antes da estreia?",
+    "opcoes": ["Finding Nemo", "Up", "WALL·E", "Toy Story 2"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator voltou a interpretar Batman em The Flash, quatro décadas depois do filme de 1989?",
+    "opcoes": ["Christian Bale", "Ben Affleck", "Robert Pattinson", "Michael Keaton"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual recurso caseiro criou as ondulações na água do copo na cena famosa de Jurassic Park?",
+    "opcoes": ["Um alto-falante vibrando sob o copo", "Um ventilador industrial", "Gelo seco", "Um drone"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator quebrou o dedo do pé ao chutar um capacete durante as gravações de O Senhor dos Anéis?",
+    "opcoes": ["Sean Astin", "Elijah Wood", "Viggo Mortensen", "Orlando Bloom"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual código aparece escondido em praticamente todo filme da Pixar como homenagem à escola de animação?",
+    "opcoes": ["B112", "C114", "A113", "D115"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual veículo aparece escondido em quase todos os filmes da Pixar?",
+    "opcoes": ["Um táxi amarelo", "Um ônibus escolar", "Um caminhão de sorvete", "O caminhão da Pizza Planet"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual série norte-americana foi uma das primeiras a ser filmada com plateia ao vivo em 1951?",
+    "opcoes": ["The Honeymooners", "I Love Lucy", "Friends", "Leave It to Beaver"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem roubou a Mona Lisa do Louvre em 1911?",
+    "opcoes": ["Um visitante armado", "Um funcionário do próprio museu", "Um restaurador de arte", "Um turista distraído"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual obra de Marcel Duchamp transformou um urinol em arte e chocou o mundo em 1917?",
+    "opcoes": ["O Grito", "Guernica", "A Fonte", "A Noite Estrelada"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual escultor esculpiu a Pietà quando tinha apenas 24 anos?",
+    "opcoes": ["Gian Lorenzo Bernini", "Donatello", "Auguste Rodin", "Michelangelo"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintor ficou famoso por pingar tinta diretamente sobre a tela no chão?",
+    "opcoes": ["Jackson Pollock", "Mark Rothko", "Andy Warhol", "Salvador Dalí"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual obra de Andy Warhol virou símbolo da arte pop com rostos em cores vibrantes?",
+    "opcoes": ["As Meninas", "O Grito", "A Noite Estrelada", "Marilyn Diptych"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintor espanhol criou As Meninas, um dos quadros mais estudados do mundo?",
+    "opcoes": ["Francisco Goya", "Diego Velázquez", "El Greco", "Pablo Picasso"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintor cortou parte da própria orelha em 1888?",
+    "opcoes": ["Paul Gauguin", "Édouard Manet", "Vincent van Gogh", "Henri de Toulouse-Lautrec"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual escultura de Auguste Rodin foi duramente criticada por parecer inacabada?",
+    "opcoes": ["O Pensador", "O Beijo", "Monumento a Balzac", "A Idade do Bronze"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual forma de arte antiga decorava pisos e paredes com milhares de pedrinhas coloridas?",
+    "opcoes": ["Mosaico", "Fresco", "Gravura", "Aquarela"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual cidade abriga o museu dedicado exclusivamente a Vincent van Gogh?",
+    "opcoes": ["Paris", "Nova York", "Berlim", "Amsterdam"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual cantora começou em um girl group antes de seguir carreira solo?",
+    "opcoes": ["Rihanna", "Taylor Swift", "Beyoncé", "Lady Gaga"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator contou que baseou Jack Sparrow no estilo do guitarrista Keith Richards?",
+    "opcoes": ["Orlando Bloom", "Johnny Depp", "Brad Pitt", "Javier Bardem"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual apresentadora presenteou toda a plateia com um carro em um episódio histórico?",
+    "opcoes": ["Ellen DeGeneres", "Tyra Banks", "Dr. Phil", "Oprah Winfrey"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator foi o primeiro a interpretar James Bond nos cinemas?",
+    "opcoes": ["Sean Connery", "Roger Moore", "Pierce Brosnan", "Daniel Craig"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual cantor é conhecido mundialmente como o Rei do Pop?",
+    "opcoes": ["Prince", "Michael Jackson", "Elvis Presley", "Freddie Mercury"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz treinou com arco e flecha para interpretar a Mulher-Maravilha?",
+    "opcoes": ["Brie Larson", "Margot Robbie", "Gal Gadot", "Scarlett Johansson"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual apresentador brasileiro virou sinônimo da frase 'é uma pegadinha do Mallandro'?",
+    "opcoes": ["Gugu Liberato", "Silvio Santos", "Angélica", "Sérgio Mallandro"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual jogadora é a maior goleadora da história da seleção brasileira feminina?",
+    "opcoes": ["Marta", "Cristiane", "Formiga", "Andressa"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual comediante e humorista político chegou a ser eleito senador nos Estados Unidos?",
+    "opcoes": ["Jon Stewart", "Stephen Colbert", "Al Franken", "Jimmy Fallon"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz mirim recebeu um Oscar honorário aos 6 anos de idade?",
+    "opcoes": ["Jodie Foster", "Drew Barrymore", "Macaulay Culkin", "Shirley Temple"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual faraó ficou famoso por ter seu túmulo descoberto praticamente intacto em 1922?",
+    "opcoes": ["Ramsés II", "Cleópatra", "Akhenaton", "Tutancâmon"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual cidade romana foi soterrada por um vulcão e redescoberta séculos depois?",
+    "opcoes": ["Cartago", "Tróia", "Pompeia", "Petra"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual conflito de 1896 terminou depois de apenas 38 minutos?",
+    "opcoes": ["Guerra do Ópio", "Guerra de Zanzibar", "Guerra das Rosas", "Guerra dos Cem Anos"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual navegador nórdico chegou à América cerca de 500 anos antes de Cristóvão Colombo?",
+    "opcoes": ["Leif Erikson", "Marco Polo", "Vasco da Gama", "Fernão de Magalhães"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual rainha da Inglaterra foi decapitada por ordem do próprio marido?",
+    "opcoes": ["Catarina de Aragão", "Maria Stuart", "Ana Bolena", "Elizabeth I"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual matemático grego foi morto por um soldado romano durante o cerco de Siracusa?",
+    "opcoes": ["Arquimedes", "Euclides", "Pitágoras", "Hipócrates"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual rei da Inglaterra foi decapitado em 1649 após uma guerra civil?",
+    "opcoes": ["Henrique VIII", "Eduardo III", "João Sem Terra", "Carlos I"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual tratado de 1494 dividiu as terras descobertas entre Espanha e Portugal?",
+    "opcoes": ["Tratado de Versalhes", "Tratado de Tordesilhas", "Tratado de Utrecht", "Acordo de Munique"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual sacerdotisa grega falava em nome de Apolo e influenciava decisões políticas?",
+    "opcoes": ["Sibila", "Vestal", "Pítia", "Druidesa"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual inventor chinês criou um aparelho com dragões que soltavam bolas para detectar terremotos?",
+    "opcoes": ["Shen Kuo", "Cai Lun", "Bi Sheng", "Zhang Heng"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país do Sudeste Asiático é conhecido como o arquipélago das mil ilhas?",
+    "opcoes": ["Filipinas", "Indonésia", "Noruega", "Maldivas"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual lago salgado é tão denso que permite flutuar sem esforço?",
+    "opcoes": ["Lago Titicaca", "Lago Baikal", "Mar Morto", "Grande Lago Salgado"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é o maior deserto do mundo se forem incluídas as regiões polares?",
+    "opcoes": ["Saara", "Gobi", "Atacama", "Antártida"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual rio europeu passa por mais capitais nacionais do que qualquer outro?",
+    "opcoes": ["Amazonas", "Danúbio", "Ganges", "Mississippi"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual montanha é o ponto mais alto da América do Sul?",
+    "opcoes": ["Aconcágua", "Denali", "Everest", "K2"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual arquipélago ficou famoso por suas tartarugas gigantes e inspirou teorias de Darwin?",
+    "opcoes": ["Tahiti", "Havaí", "Madagascar", "Galápagos"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual cidade brasileira é cortada pela linha do Equador e tem um monumento marcando o ponto?",
+    "opcoes": ["Belém", "Macapá", "Santarém", "Manaus"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país possui o maior número de fusos horários oficiais?",
+    "opcoes": ["Rússia", "Estados Unidos", "China", "Canadá"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a maior ilha do mundo, maior até que o estado de São Paulo?",
+    "opcoes": ["Nova Guiné", "Bornéu", "Madagascar", "Groenlândia"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país escandinavo é famoso por fiordes tão profundos que abrigam cidades inteiras?",
+    "opcoes": ["Noruega", "Islândia", "Suécia", "Finlândia"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme misturava uma cena de reality show com um gato sentado calmamente à mesa?",
+    "opcoes": ["Doge", "Dancing Baby", "Woman Yelling at a Cat", "Grumpy Cat"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme clássico mostrava um bebê dançando em preto e branco antes de voltar à moda nos anos 2000?",
+    "opcoes": ["Dancing Baby", "Rickroll", "Chewbacca Mom", "Troll Face"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual desenho simples de rosto com sorriso torto virou símbolo da ironia na internet?",
+    "opcoes": ["Pepe the Frog", "Troll Face", "Doge", "Grumpy Cat"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual sapo antropomórfico se espalhou pelo mundo e apareceu até em protestos?",
+    "opcoes": ["Kermit", "Toad", "Pepe the Frog", "Frogger"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostrava um homem desviando o olhar enquanto a namorada olhava com raiva?",
+    "opcoes": ["Distracted Boyfriend", "Woman Yelling at a Cat", "Troll Face", "This Is Fine"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual rapper estampa o meme em que uma imagem aprova e a outra rejeita?",
+    "opcoes": ["Kanye West", "Drake", "Eminem", "Travis Scott"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra um cachorro calmamente sentado em uma sala que está pegando fogo?",
+    "opcoes": ["Doge", "Grumpy Cat", "This Is Fine", "Dancing Baby"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual vídeo viral mostrava uma mãe rindo sem parar ao abrir um presente barulhento?",
+    "opcoes": ["Chewbacca Mom", "Dancing Baby", "Troll Face", "This Is Fine"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual frase de gato virou um dos primeiros grandes memes da internet com 'I can has...'?",
+    "opcoes": ["Rickroll", "I Can Has Cheezburger?", "Troll Face", "Doge"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual desafio viral pedia que todos ficassem imóveis como estátuas enquanto a câmera passava?",
+    "opcoes": ["Mannequin Challenge", "Ice Bucket Challenge", "Harlem Shake", "Planking"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual grupo de animais tem coração com quatro câmaras, como o dos humanos?",
+    "opcoes": ["Anfíbios", "Peixes", "Aves", "Lagartos"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual item era tão valioso na antiguidade que chegou a funcionar como moeda?",
+    "opcoes": ["Pimenta", "Açúcar", "Café", "Sal"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual planeta tem um dia mais longo do que o próprio ano?",
+    "opcoes": ["Marte", "Vênus", "Júpiter", "Mercúrio"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual documento medieval de 1215 limitou o poder do rei da Inglaterra?",
+    "opcoes": ["Declaração da Independência", "Constituição de 1988", "Tratado de Versalhes", "Magna Carta"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual especiaria era chamada de ouro vermelho e valia mais que prata na Idade Média?",
+    "opcoes": ["Canela", "Cravo", "Pimenta-do-reino", "Açafrão"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual número foi introduzido na Europa pelos matemáticos árabes e revolucionou a contagem?",
+    "opcoes": ["Um", "Zero", "Dez", "Cem"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual inventor popularizou a imprensa de tipos móveis na Europa no século XV?",
+    "opcoes": ["Leonardo da Vinci", "Johannes Gutenberg", "Galileu Galilei", "Isaac Newton"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é a estrela mais próxima da Terra depois do Sol?",
+    "opcoes": ["Sirius", "Betelgeuse", "Polaris", "Próxima Centauri"],
+    "respostaCorreta": 3
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual doença foi erradicada mundialmente e declarada eliminada pela OMS em 1980?",
+    "opcoes": ["Pólio", "Sarampo", "Varíola", "Cólera"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual invenção de uso diário surgiu acidentalmente de uma cola que não grudava direito?",
+    "opcoes": ["Post-it", "Micro-ondas", "Teflon", "Velcro"],
+    "respostaCorreta": 0
   }
 ]

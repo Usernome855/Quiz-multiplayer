@@ -1,6 +1,8 @@
 # quizzi — party game de perguntas em tempo real
 
-Jogo de perguntas estilo "Perguntados"/"Kahoot" feito com **Node.js + Express + Socket.io** no backend e **HTML, CSS e JavaScript puro** no frontend. Visual vibrante sobre fundo escuro, temas com emojis, botões coloridos animados, barra de tempo que muda de cor e confetes no pódio. Funciona em celular e PC.
+Jogo de perguntas estilo "Perguntados"/"Kahoot" feito com **Node.js + Express + Socket.io** no backend e **HTML, CSS e JavaScript puro** no frontend. Visual vibrante sobre fundo escuro, menu de temas votado pela sala, plano de fundo que muda conforme o tema, botões coloridos animados, barra de tempo que muda de cor e confetes no pódio. Funciona em celular e PC.
+
+O canto inferior direito mostra um badge discreto com a **versão** e o **estado da conexão** (🟢 conectado / 🔴 desconectado). Tanto o servidor quanto o navegador emitem logs padronizados (`[SISTEMA]`, `[SALA]`, `[SOCKET]`) para conferir entradas, saídas, início e fim de partida.
 
 ## Como executar
 
@@ -14,20 +16,41 @@ Acesse **http://localhost:3000** (o terminal também mostra os IPs da rede local
 
 Variável opcional: `PORT=4000 npm start` para trocar a porta.
 
+## Versão (fonte única)
+
+O número de versão fica **apenas em `package.json`**:
+
+```json
+"version": "1.0.1"
+```
+
+O servidor lê esse valor no boot, publica `window.APP_VERSION` em `/version.js` e o cliente exibe o badge. Para atualizar: mude só esse número (ex.: `1.0.2`), envie ao GitHub e deixe o Render fazer o redeploy. Não existe outra constante para editar.
+
+Para confirmar que o deploy atualizou:
+
+- badge no canto inferior direito mostrando `v1.0.2`;
+- `https://SEU-LINK.onrender.com/health` → `{ "ok": true, "versao": "v1.0.2", "perguntas": 152, ... }`;
+- console do servidor no Render: `[SISTEMA] Versão v1.0.2 carregada.`;
+- console do navegador (F12): `[SISTEMA] Cliente v1.0.2 carregado.`
+
+Logs usados: `[SISTEMA]` (boot/versão), `[SALA]` (criar/entrar/sair/votar/iniciar/finalizar/nova partida) e `[SOCKET]` (conectar/desconectar/reconectar).
+
 ## Como jogar
 
 1. Digite um apelido e escolha um avatar genérico (🦊 🐼 🐸 🦁 🐯 🐻 🐵 🐙 🐨 🦄 🐲 🤖).
 2. Clique em **Criar sala** para gerar um código de 4 letras, ou informe um código em **Entrar na sala**.
-3. No lobby, todos os jogadores aparecem em tempo real. Somente o anfitrião vê **Iniciar partida**.
-4. **Fase 1:** 5 rodadas, um tema sorteado por rodada, 15 segundos por pergunta. Acierto = 100 pontos + 10 pontos por segundo restante.
-5. **Final:** 3 perguntas exclusivas de Conhecimentos Gerais valendo o dobro (200 pontos + 20 por segundo restante).
-6. **Pódio:** ranking com 1º, 2º e 3º lugar. O anfitrião pode iniciar uma nova partida com **Jogar novamente**.
+3. No lobby, todos os jogadores aparecem em tempo real e **todos podem votar no tema** clicando em um dos cards: 🎬 Filmes, 🎨 Arte, ⭐ Celebridades, 🏛️ História, 🌍 Geografia, 😂 Memes ou 🎯 Geral. O voto pode ser trocado até o início. Vence o mais votado; em empate, vale o voto do anfitrião. O fundo e as cores da sala acompanham o tema escolhido. Somente o anfitrião vê **Iniciar partida**.
+4. **Fase 1:** 5 perguntas do tema escolhido (`Geral` mistura todas as categorias), 15 segundos por pergunta. Acerto = 100 pontos + 10 pontos por segundo restante.
+5. **Final:** 3 perguntas gerais valendo o dobro (200 pontos + 20 por segundo restante), sem repetir as perguntas da fase 1.
+6. **Revelação:** ninguém vê se acertou na hora. A correção aparece para todos quando todos responderem ou quando o tempo acabar. O placar mostra a ordem (✓ 1º, ✓ 2º...), as opções recebem os avatares de quem escolheu cada uma e a tela destaca quem acertou mais rápido.
+7. **Som:** tique suave até 5 segundos restantes, tique mais rápido e forte no fim. O botão 🔊/🔇 no topo da partida ativa/desativa e salva a preferência no navegador.
+8. **Pódio:** ranking com 1º, 2º e 3º lugar. O anfitrião pode iniciar uma nova partida com **Jogar novamente** (os votos voltam para `Geral`).
 
 ## Estrutura
 
 ```
 quiz-multiplayer/
-├── perguntas.json       # 50 perguntas verificadas em 6 categorias
+├── perguntas.json       # 152 perguntas em 10 categorias (7 temas de jogo)
 ├── server.js            # Express + Socket.io, salas, rodadas e pontuação
 ├── package.json
 ├── render.yaml          # configuração de deploy (opcional)
@@ -49,10 +72,42 @@ No Render:
 - **Start Command:** `npm start`
 - **Instance Type:** Free
 
-Para diagnosticar, abra `https://SEU-LINK.onrender.com/diagnostico`. O JSON mostra `__dirname`, o diretório de arquivos estáticos detectado e se `index.html` foi encontrado. A rota `/health` confirma que as 50 perguntas carregaram.
+Para diagnosticar, abra `https://SEU-LINK.onrender.com/diagnostico`. O JSON mostra a `versao`, `__dirname`, o diretório de arquivos estáticos detectado e se `index.html` foi encontrado. A rota `/health` confirma a versão, as 152 perguntas e os 7 temas carregados.
 
 O `server.js` detecta automaticamente `index.html` dentro de `public/` ou na raiz, então funciona nos dois layouts de repositório.
 
 ## Banco de perguntas
 
-50 perguntas factuais em português, distribuídas em: História (9), Ciência (9), Games (8), Filmes e Séries (8), Esportes (8) e Conhecimentos Gerais (8). Cada objeto possui `categoria`, `pergunta`, `opcoes` (4 alternativas) e `respostaCorreta` (índice de 0 a 3). Edite `perguntas.json` para adicionar ou alterar perguntas; reinicie o servidor após modificações.
+152 perguntas em português, no estilo Kahoot/Perguntados (curiosidades, bastidores, fatos bizarros e cultura pop), distribuídas em: História (19), Ciência (9), Games (8), Filmes e Séries (18), Esportes (8), Conhecimentos Gerais (18), Geografia (18), Arte (18), Celebridades (18) e Memes (18). Foram 70 perguntas novas: exatamente 10 para cada um dos 7 temas. Os temas do lobby usam essas categorias:
+
+- 🎬 Filmes → Filmes e Séries
+- 🎨 Arte → Arte
+- ⭐ Celebridades → Celebridades
+- 🏛️ História → História
+- 🌍 Geografia → Geografia
+- 😂 Memes → Memes
+- 🎯 Geral → todas as categorias misturadas
+
+Cada objeto possui `categoria`, `pergunta`, `opcoes` (4 alternativas) e `respostaCorreta` (índice de 0 a 3). Edite `perguntas.json` para adicionar ou alterar perguntas; reinicie o servidor após modificações. Para criar um novo tema, adicione a categoria em `perguntas.json`, no mapa `TEMAS` de `server.js` e na lista `TEMAS` de `public/client.js` (com cor em `public/style.css`).
+
+## Linhas para enviar ao GitHub
+
+Rode no terminal, **dentro da pasta `quiz-multiplayer`** (onde está o `.git`):
+
+```bash
+cd "C:\Users\Mrl10\Documents\Projeto Padrão\quiz-multiplayer"
+git add server.js package.json perguntas.json README.md public/index.html public/style.css public/client.js
+git commit -m "v1.0.1: +70 perguntas, badge de versao/conexao e logs"
+git push
+```
+
+Se, em outro computador, o repositório estiver na pasta pai (a que contém `quiz-multiplayer/`), use:
+
+```bash
+cd "C:\Users\Mrl10\Documents\Projeto Padrão"
+git add quiz-multiplayer/server.js quiz-multiplayer/package.json quiz-multiplayer/perguntas.json quiz-multiplayer/README.md quiz-multiplayer/public/index.html quiz-multiplayer/public/style.css quiz-multiplayer/public/client.js
+git commit -m "v1.0.1: +70 perguntas, badge de versao/conexao e logs"
+git push
+```
+
+Depois do `push`, o Render inicia o deploy automaticamente. Confira o badge `v1.0.1` no site e o `/health`.

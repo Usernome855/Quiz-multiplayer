@@ -1,6 +1,6 @@
 {
   "name": "quizzi-multiplayer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "quizzi — party game de perguntas em tempo real com Node.js, Express e Socket.io",
   "main": "server.js",

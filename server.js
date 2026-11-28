@@ -5,6 +5,9 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const perguntas = require('./perguntas.json');
+const { version: VERSAO } = require('./package.json');
+
+console.log(`[SISTEMA] Versão v${VERSAO} carregada.`);
 
 const app = express();
 const server = http.createServer(app);
@@ -14,7 +17,18 @@ const PORT = Number(process.env.PORT) || 3000;
 const TEMPO_PERGUNTA = 15;
 const TEMPO_REVELACAO = 3200;
 const MAX_JOGADORES = 12;
-const CATEGORIAS_FASE_1 = ['História', 'Ciência', 'Games', 'Filmes e Séries', 'Esportes'];
+const TEMA_PADRAO = 'geral';
+// categorias: null = usa todas as perguntas (modo "Geral").
+const TEMAS = {
+  filmes: { nome: 'Filmes', categorias: ['Filmes e Séries'] },
+  arte: { nome: 'Arte', categorias: ['Arte'] },
+  celebridades: { nome: 'Celebridades', categorias: ['Celebridades'] },
+  historia: { nome: 'História', categorias: ['História'] },
+  geografia: { nome: 'Geografia', categorias: ['Geografia'] },
+  memes: { nome: 'Memes', categorias: ['Memes'] },
+  geral: { nome: 'Geral', categorias: null }
+};
+const IDS_TEMAS = Object.keys(TEMAS);
 
 // Alguns deploys enviam index.html na raiz do repo, outros dentro de public/.
 // Detecta o layout para que a rota "/" funcione nos dois casos.
@@ -28,6 +42,14 @@ const PUBLIC_DIR =
   CANDIDATOS_PUBLIC.find((diretorio) => fs.existsSync(path.join(diretorio, 'index.html'))) ||
   path.join(__dirname, 'public');
 const INDEX_FILE = path.join(PUBLIC_DIR, 'index.html');
+
+// Fonte única da versão: altere apenas package.json e o cliente acompanha automaticamente.
+app.get('/version.js', (_req, res) => {
+  res
+    .type('application/javascript')
+    .set('Cache-Control', 'no-store')
+    .send(`window.APP_VERSION = ${JSON.stringify(VERSAO)};`);
+});
 
 app.use(express.static(PUBLIC_DIR, { index: false }));
 app.get('/', (_req, res) => {
@@ -43,9 +65,12 @@ app.get('/', (_req, res) => {
     <p>Acesse <a href="/diagnostico">/diagnostico</a> para ver os caminhos.</p>
   `);
 });
-app.get('/health', (_req, res) => res.json({ ok: true, perguntas: perguntas.length }));
+app.get('/health', (_req, res) =>
+  res.json({ ok: true, versao: `v${VERSAO}`, perguntas: perguntas.length, temas: IDS_TEMAS })
+);
 app.get('/diagnostico', (_req, res) =>
   res.json({
+    versao: `v${VERSAO}`,
     __dirname,
     cwd: process.cwd(),
     publicDir: PUBLIC_DIR,
@@ -72,15 +97,6 @@ function sortear(lista) {
   return lista[Math.floor(Math.random() * lista.length)];
 }
 
-function embaralhar(lista) {
-  const copia = [...lista];
-  for (let i = copia.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copia[i], copia[j]] = [copia[j], copia[i]];
-  }
-  return copia;
-}
-
 function limparTimers(sala) {
   sala.timers.forEach(clearTimeout);
   sala.timers = [];
@@ -101,12 +117,50 @@ function ranking(sala) {
   );
 }
 
+function novoJogador(socket, dados) {
+  return {
+    id: socket.id,
+    nome: dados.nome,
+    avatar: dados.avatar,
+    pontos: 0,
+    respondido: false,
+    ordemResposta: 0,
+    ultimaGanha: 0,
+    votoTema: TEMA_PADRAO
+  };
+}
+
+function contarVotos(sala) {
+  const votos = {};
+  IDS_TEMAS.forEach((id) => (votos[id] = 0));
+  sala.jogadores.forEach((j) => {
+    if (TEMAS[j.votoTema]) votos[j.votoTema] += 1;
+  });
+  return votos;
+}
+
+function definirTema(sala, votos = contarVotos(sala)) {
+  const host = sala.jogadores.get(sala.hostId);
+  const preferenciaHost = host && TEMAS[host.votoTema] ? host.votoTema : TEMA_PADRAO;
+
+  return [...IDS_TEMAS].sort(
+    (a, b) =>
+      votos[b] - votos[a] ||
+      Number(b === preferenciaHost) - Number(a === preferenciaHost) ||
+      IDS_TEMAS.indexOf(a) - IDS_TEMAS.indexOf(b)
+  )[0];
+}
+
 function enviarEstado(sala) {
   const lista = sala.fase === 'lobby' ? [...sala.jogadores.values()] : ranking(sala);
+  const votos = contarVotos(sala);
+
   io.to(sala.codigo).emit('estadoSala', {
     codigo: sala.codigo,
     fase: sala.fase,
     hostId: sala.hostId,
+    tema: definirTema(sala, votos),
+    votos,
     jogadores: lista.map((j) => ({
       id: j.id,
       nome: j.nome,
@@ -114,7 +168,8 @@ function enviarEstado(sala) {
       pontos: j.pontos,
       respondido: j.respondido,
       ordemResposta: j.ordemResposta || 0,
-      ultimaGanha: j.ultimaGanha
+      ultimaGanha: j.ultimaGanha,
+      votoTema: j.votoTema || TEMA_PADRAO
     }))
   });
 }
@@ -132,17 +187,12 @@ function criarSala(codigo, socket, dados) {
     revelando: false,
     timers: [],
     inicioDaPergunta: 0,
-    fimDaPergunta: 0
+    fimDaPergunta: 0,
+    tema: TEMA_PADRAO,
+    temaDaPartida: TEMA_PADRAO,
+    usadas: new Set()
   };
-  sala.jogadores.set(socket.id, {
-    id: socket.id,
-    nome: dados.nome,
-    avatar: dados.avatar,
-    pontos: 0,
-    respondido: false,
-    ordemResposta: 0,
-    ultimaGanha: 0
-  });
+  sala.jogadores.set(socket.id, novoJogador(socket, dados));
   salas.set(codigo, sala);
   socket.join(codigo);
   socket.data.codigoSala = codigo;
@@ -156,10 +206,23 @@ function normalizarDados(dados) {
   return { nome, avatar };
 }
 
-function mountedFase1() {
-  return embaralhar(CATEGORIAS_FASE_1).map((categoria) =>
-    sortear(perguntas.filter((p) => p.categoria === categoria))
-  );
+function poolDoTema(tema) {
+  const config = TEMAS[tema] || TEMAS[TEMA_PADRAO];
+  return config.categorias
+    ? perguntas.filter((p) => config.categorias.includes(p.categoria))
+    : perguntas;
+}
+
+function sortearUnico(pool, sala) {
+  const disponiveis = pool.filter((p) => !sala.usadas.has(perguntas.indexOf(p)));
+  const escolhida = sortear(disponiveis.length ? disponiveis : pool);
+  sala.usadas.add(perguntas.indexOf(escolhida));
+  return escolhida;
+}
+
+function mountedFase1(sala) {
+  const pool = poolDoTema(sala.temaDaPartida);
+  return Array.from({ length: 5 }, () => sortearUnico(pool, sala));
 }
 
 function enviarPergunta(sala) {
@@ -184,6 +247,7 @@ function enviarPergunta(sala) {
     opcoes: pergunta.opcoes,
     duracao: TEMPO_PERGUNTA,
     fase: sala.fase,
+    tema: sala.temaDaPartida || TEMA_PADRAO,
     multiplicador: sala.fase === 'final' ? 2 : 1
   });
 
@@ -256,9 +320,7 @@ function agendarRevelacaoSeTodosResponderam(sala) {
 
 function iniciarFinal(sala) {
   sala.fase = 'final';
-  sala.fila = embaralhar(
-    perguntas.filter((p) => p.categoria === 'Conhecimentos Gerais')
-  ).slice(0, 3);
+  sala.fila = Array.from({ length: 3 }, () => sortearUnico(poolDoTema('geral'), sala));
   sala.indice = 0;
   sala.perguntaAtual = null;
   sala.respostas = new Map();
@@ -270,6 +332,7 @@ function iniciarFinal(sala) {
   });
   limparTimers(sala);
 
+  console.log(`[SALA] Fase final iniciada em ${sala.codigo}.`);
   io.to(sala.codigo).emit('faseFinal', { total: sala.fila.length });
   enviarEstado(sala);
   agendar(sala, () => enviarPergunta(sala), 2600);
@@ -280,6 +343,7 @@ function finalizar(sala) {
   sala.perguntaAtual = null;
   sala.revelando = false;
   limparTimers(sala);
+  console.log(`[SALA] Partida encerrada em ${sala.codigo}. Vencedor: ${ranking(sala)[0]?.nome || '—'}.`);
   io.to(sala.codigo).emit('podium', {
     ranking: ranking(sala).map((j) => ({
       id: j.id,
@@ -293,15 +357,19 @@ function finalizar(sala) {
 }
 
 function removerJogador(socket, sala) {
+  const jogador = sala.jogadores.get(socket.id);
   sala.jogadores.delete(socket.id);
   sala.respostas.delete(socket.id);
   socket.leave(sala.codigo);
   socket.data.codigoSala = null;
 
+  if (jogador) console.log(`[SALA] ${jogador.nome} saiu de ${sala.codigo}.`);
+
   if (sala.hostId === socket.id) {
     const proximo = sala.jogadores.values().next().value;
     if (proximo) {
       sala.hostId = proximo.id;
+      console.log(`[SALA] ${proximo.nome} agora é o anfitrião de ${sala.codigo}.`);
       io.to(sala.codigo).emit('aviso', `${proximo.nome} agora é o anfitrião.`);
     }
   }
@@ -309,7 +377,7 @@ function removerJogador(socket, sala) {
   if (sala.jogadores.size === 0) {
     limparTimers(sala);
     salas.delete(sala.codigo);
-    console.log(`Sala ${sala.codigo} encerrada (vazia).`);
+    console.log(`[SALA] Sala ${sala.codigo} encerrada (vazia).`);
     return;
   }
 
@@ -326,14 +394,14 @@ function sairDaSalaAtual(socket) {
 }
 
 io.on('connection', (socket) => {
-  console.log(`Conectado: ${socket.id}`);
+  console.log(`[SOCKET] Conectado: ${socket.id}`);
 
   socket.on('criarSala', (dados, ack) => {
     sairDaSalaAtual(socket);
     const jogador = normalizarDados(dados);
     const codigo = gerarCodigo();
     const sala = criarSala(codigo, socket, jogador);
-    console.log(`Sala criada: ${codigo} por ${jogador.nome}`);
+    console.log(`[SALA] Sala ${codigo} criada por ${jogador.nome}.`);
     ack?.({ ok: true, codigo });
     enviarEstado(sala);
   });
@@ -356,19 +424,23 @@ io.on('connection', (socket) => {
 
     sairDaSalaAtual(socket);
     const jogador = normalizarDados(dados);
-    sala.jogadores.set(socket.id, {
-      id: socket.id,
-      nome: jogador.nome,
-      avatar: jogador.avatar,
-      pontos: 0,
-      respondido: false,
-      ordemResposta: 0,
-      ultimaGanha: 0
-    });
+    sala.jogadores.set(socket.id, novoJogador(socket, jogador));
     socket.join(codigo);
     socket.data.codigoSala = codigo;
-    console.log(`${jogador.nome} entrou na sala ${codigo}`);
+    console.log(`[SALA] ${jogador.nome} entrou em ${codigo}.`);
     ack?.({ ok: true, codigo });
+    enviarEstado(sala);
+  });
+
+  socket.on('votarTema', (dados) => {
+    const sala = salas.get(socket.data.codigoSala);
+    if (!sala || sala.fase !== 'lobby' || !sala.jogadores.has(socket.id)) return;
+
+    const tema = String(dados?.tema ?? '');
+    if (!TEMAS[tema]) return;
+
+    sala.jogadores.get(socket.id).votoTema = tema;
+    console.log(`[SALA] ${sala.jogadores.get(socket.id).nome} votou em ${TEMAS[tema].nome} · sala ${sala.codigo}.`);
     enviarEstado(sala);
   });
 
@@ -376,13 +448,18 @@ io.on('connection', (socket) => {
     const sala = salas.get(socket.data.codigoSala);
     if (!sala || sala.fase !== 'lobby' || sala.hostId !== socket.id) return;
     sala.fase = 'quiz';
-    sala.fila = mountedFase1();
+    sala.tema = definirTema(sala);
+    sala.temaDaPartida = sala.tema;
+    sala.usadas = new Set();
+    sala.fila = mountedFase1(sala);
     sala.indice = 0;
     sala.perguntaAtual = null;
     sala.respostas = new Map();
     sala.revelando = false;
     limparTimers(sala);
-    console.log(`Partida iniciada na sala ${sala.codigo}`);
+    console.log(
+      `[SALA] Partida iniciada em ${sala.codigo} · tema: ${TEMAS[sala.tema].nome} · ${sala.jogadores.size} jogador(es).`
+    );
     enviarPergunta(sala);
   });
 
@@ -434,12 +511,17 @@ io.on('connection', (socket) => {
     sala.perguntaAtual = null;
     sala.respostas = new Map();
     sala.revelando = false;
+    sala.tema = TEMA_PADRAO;
+    sala.temaDaPartida = TEMA_PADRAO;
+    sala.usadas = new Set();
     sala.jogadores.forEach((j) => {
       j.pontos = 0;
       j.respondido = false;
       j.ordemResposta = 0;
       j.ultimaGanha = 0;
+      j.votoTema = TEMA_PADRAO;
     });
+    console.log(`[SALA] Nova partida preparada em ${sala.codigo}.`);
     io.to(sala.codigo).emit('voltarAoLobby');
     enviarEstado(sala);
   });
@@ -447,7 +529,7 @@ io.on('connection', (socket) => {
   socket.on('sairSala', () => sairDaSalaAtual(socket));
 
   socket.on('disconnect', () => {
-    console.log(`Desconectado: ${socket.id}`);
+    console.log(`[SOCKET] Desconectado: ${socket.id}`);
     sairDaSalaAtual(socket);
   });
 });
@@ -458,7 +540,9 @@ server.listen(PORT, '0.0.0.0', () => {
     .filter((i) => i && i.family === 'IPv4' && !i.internal)
     .map((i) => i.address);
 
+  console.log(`[SISTEMA] Servidor ouvindo na porta ${PORT}.`);
   console.log('\n  🎯 quizzi — servidor rodando');
+  console.log(`  Versão:     v${VERSAO}`);
   console.log(`  Local:      http://localhost:${PORT}`);
   ips.forEach((ip) => console.log(`  Rede local: http://${ip}:${PORT}`));
   console.log(`  Banco:      ${perguntas.length} perguntas carregadas`);

@@ -15,6 +15,12 @@
   --red: #ff4d6d;
   --radius: 22px;
   --shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+  --tema-1: #7c3aed;
+  --tema-2: #0891b2;
+  --tema-3: #db2777;
+  --temoji: "🎯";
+  --tema-glow-1: #241a52;
+  --tema-glow-2: #102f4d;
 }
 
 * {
@@ -29,8 +35,8 @@ body {
 
 body {
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: radial-gradient(circle at 12% 8%, #241a52 0%, transparent 42%),
-    radial-gradient(circle at 88% 92%, #102f4d 0%, transparent 42%), var(--bg);
+  background: radial-gradient(circle at 12% 8%, var(--tema-glow-1) 0%, transparent 42%),
+    radial-gradient(circle at 88% 92%, var(--tema-glow-2) 0%, transparent 42%), var(--bg);
   color: var(--text);
   min-height: 100vh;
   min-height: 100dvh;
@@ -93,6 +99,148 @@ body {
   }
   to {
     transform: translate3d(40px, -50px, 0) scale(1.15);
+  }
+}
+
+/* ---------- Temas ---------- */
+
+body[data-tema="filmes"],
+.theme-card[data-tema="filmes"] {
+  --tema-1: #7f1d1d;
+  --tema-2: #b45309;
+  --tema-3: #e11d48;
+  --temoji: "🎬";
+}
+
+body[data-tema="arte"],
+.theme-card[data-tema="arte"] {
+  --tema-1: #6d28d9;
+  --tema-2: #be185d;
+  --tema-3: #d97706;
+  --temoji: "🎨";
+}
+
+body[data-tema="celebridades"],
+.theme-card[data-tema="celebridades"] {
+  --tema-1: #be123c;
+  --tema-2: #7e22ce;
+  --tema-3: #ca8a04;
+  --temoji: "⭐";
+}
+
+body[data-tema="historia"],
+.theme-card[data-tema="historia"] {
+  --tema-1: #78350f;
+  --tema-2: #b45309;
+  --tema-3: #a16207;
+  --temoji: "🏛️";
+}
+
+body[data-tema="geografia"],
+.theme-card[data-tema="geografia"] {
+  --tema-1: #065f46;
+  --tema-2: #0e7490;
+  --tema-3: #16a34a;
+  --temoji: "🌍";
+}
+
+body[data-tema="memes"],
+.theme-card[data-tema="memes"] {
+  --tema-1: #a21caf;
+  --tema-2: #d97706;
+  --tema-3: #2563eb;
+  --temoji: "😂";
+}
+
+body[data-tema="geral"],
+.theme-card[data-tema="geral"] {
+  --tema-1: #7c3aed;
+  --tema-2: #0891b2;
+  --tema-3: #db2777;
+  --temoji: "🎯";
+}
+
+body[data-tema="filmes"] {
+  --tema-glow-1: #3b0d0d;
+  --tema-glow-2: #3b2408;
+}
+
+body[data-tema="arte"] {
+  --tema-glow-1: #2a0f4d;
+  --tema-glow-2: #3b0b2a;
+}
+
+body[data-tema="celebridades"] {
+  --tema-glow-1: #3b0a1c;
+  --tema-glow-2: #2c0f45;
+}
+
+body[data-tema="historia"] {
+  --tema-glow-1: #2e1a08;
+  --tema-glow-2: #2a1c05;
+}
+
+body[data-tema="geografia"] {
+  --tema-glow-1: #052e26;
+  --tema-glow-2: #07303a;
+}
+
+body[data-tema="memes"] {
+  --tema-glow-1: #2d0535;
+  --tema-glow-2: #2c1a03;
+}
+
+body[data-tema="geral"] {
+  --tema-glow-1: #241a52;
+  --tema-glow-2: #102f4d;
+}
+
+.orb-1 {
+  background: var(--tema-1);
+}
+
+.orb-2 {
+  background: var(--tema-2);
+}
+
+.orb-3 {
+  background: var(--tema-3);
+}
+
+.theme-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.theme-watermark::before {
+  content: var(--temoji);
+  position: absolute;
+  right: -3vw;
+  top: 5vh;
+  font-size: clamp(7rem, 24vw, 20rem);
+  line-height: 1;
+  opacity: 0.09;
+  transform: rotate(-14deg);
+  animation: watermark-float 12s ease-in-out infinite alternate;
+}
+
+.theme-watermark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 55%, var(--tema-2));
+  opacity: 0.06;
+}
+
+@keyframes watermark-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+  to {
+    transform: translate3d(-30px, 24px, 0) rotate(-6deg);
   }
 }
 
@@ -477,6 +625,101 @@ body {
   margin: 16px 0 4px;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.theme-menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.theme-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 96px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: linear-gradient(155deg, var(--tema-1), var(--tema-2));
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.15s, filter 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.theme-card::before {
+  content: var(--temoji);
+  position: absolute;
+  right: -6px;
+  bottom: -20px;
+  font-size: 4.2rem;
+  line-height: 1;
+  opacity: 0.18;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.theme-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+.theme-card:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.theme-card:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.theme-card.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+.theme-card.winner::after {
+  content: "🏆";
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  font-size: 0.9rem;
+}
+
+.theme-emoji,
+.theme-nome,
+.theme-votos {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.theme-nome {
+  font-weight: 900;
+  font-size: 0.82rem;
+}
+
+.theme-votos {
+  font-size: 0.66rem;
+  font-weight: 800;
+  opacity: 0.86;
+}
+
+.theme-status {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold);
 }
 
 .section-label {
@@ -1360,6 +1603,44 @@ body {
   animation: fade-in 0.2s ease;
 }
 
+/* ---------- Badge de versão e conexão ---------- */
+
+.version-badge {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(11, 10, 31, 0.55);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0.5;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.2s ease;
+}
+
+.version-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18);
+}
+
+.version-badge.online .version-dot {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 880px) {
@@ -1379,6 +1660,13 @@ body {
 @media (max-width: 560px) {
   #app {
     padding: 24px 14px 44px;
+  }
+
+  .version-badge {
+    right: 8px;
+    bottom: 8px;
+    font-size: 0.6rem;
+    opacity: 0.45;
   }
 
   .logo-mark {
@@ -1404,6 +1692,19 @@ body {
 
   .avatar-option {
     font-size: 1.55rem;
+  }
+
+  .theme-menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .theme-card {
+    min-height: 86px;
+  }
+
+  .theme-nome {
+    font-size: 0.78rem;
   }
 
   .join-box {

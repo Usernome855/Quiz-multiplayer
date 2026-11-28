@@ -1,4 +1,7 @@
 const socket = io();
+const VERSAO = window.APP_VERSION || '?';
+
+console.log(`[SISTEMA] Cliente v${VERSAO} carregado.`);
 
 const AVATARES = ['🦊', '🐼', '🐸', '🦁', '🐯', '🐻', '🐵', '🐙', '🐨', '🦄', '🐲', '🤖'];
 const MEDALHAS = ['🥇', '🥈', '🥉'];
@@ -8,8 +11,21 @@ const ICONES_CATEGORIA = {
   'Games': '🎮',
   'Filmes e Séries': '🎬',
   'Esportes': '🏆',
-  'Conhecimentos Gerais': '🌎'
+  'Conhecimentos Gerais': '🌎',
+  'Arte': '🎨',
+  'Celebridades': '⭐',
+  'Geografia': '🌍',
+  'Memes': '😂'
 };
+const TEMAS = [
+  { id: 'filmes', nome: 'Filmes', icone: '🎬' },
+  { id: 'arte', nome: 'Arte', icone: '🎨' },
+  { id: 'celebridades', nome: 'Celebridades', icone: '⭐' },
+  { id: 'historia', nome: 'História', icone: '🏛️' },
+  { id: 'geografia', nome: 'Geografia', icone: '🌍' },
+  { id: 'memes', nome: 'Memes', icone: '😂' },
+  { id: 'geral', nome: 'Geral', icone: '🎯' }
+];
 const CORES_CONFETE = ['#ff4d6d', '#3a86ff', '#ffc233', '#2ec4a6', '#a855f7', '#67e8f9', '#ffffff'];
 
 const $ = (id) => document.getElementById(id);
@@ -25,6 +41,9 @@ const el = {
   roomCodeDisplay: $('roomCodeDisplay'),
   copyBtn: $('copyBtn'),
   lobbyPlayers: $('lobbyPlayers'),
+  themeMenu: $('themeMenu'),
+  themeStatus: $('themeStatus'),
+  themeWatermark: $('themeWatermark'),
   startBtn: $('startBtn'),
   lobbyWaiting: $('lobbyWaiting'),
   leaveLobbyBtn: $('leaveLobbyBtn'),
@@ -53,6 +72,8 @@ const el = {
   podiumWaiting: $('podiumWaiting'),
   leavePodiumBtn: $('leavePodiumBtn'),
   toast: $('toast'),
+  versionBadge: $('versionBadge'),
+  versionText: $('versionText'),
   confettiCanvas: $('confettiCanvas')
 };
 
@@ -68,6 +89,7 @@ let timerId = null;
 let duracaoAtual = 15;
 let primeiraConexao = true;
 let toastTimer = null;
+let faseAnterior = null;
 
 let somAtivo = localStorage.getItem('quizSom') !== 'off';
 let audioCtx = null;
@@ -92,6 +114,14 @@ function toast(mensagem) {
   toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 3200);
 }
 
+function atualizarStatusConexao(conectado) {
+  el.versionText.textContent = `v${VERSAO}`;
+  el.versionBadge.classList.toggle('online', conectado);
+  const status = conectado ? 'conectado' : 'desconectado';
+  el.versionBadge.title = `quizzi v${VERSAO} · ${status}`;
+  el.versionBadge.setAttribute('aria-label', `Versão ${VERSAO}, ${status}`);
+}
+
 function atualizarPreview() {
   el.avatarPreview.textContent = avatarEscolhido;
 }
@@ -114,6 +144,69 @@ function renderAvatares() {
     el.avatarPicker.appendChild(botao);
   });
   atualizarPreview();
+}
+
+/* ---------- Temas ---------- */
+
+function aplicarTema(id) {
+  const temaId = TEMAS.some((tema) => tema.id === id) ? id : 'geral';
+  document.body.dataset.tema = temaId;
+}
+
+function temaDaSala() {
+  if (estado && ['final', 'podium'].includes(estado.fase)) return 'geral';
+  return (estado && estado.tema) || 'geral';
+}
+
+function renderTemas() {
+  el.themeMenu.innerHTML = '';
+
+  const votos = (estado && estado.votos) || {};
+  const eu = estado && estado.jogadores.find((jogador) => jogador.id === socket.id);
+  const meuVoto = eu && eu.votoTema ? eu.votoTema : 'geral';
+  const vencedor = temaDaSala();
+  const podeVotar = Boolean(estado && estado.fase === 'lobby');
+
+  TEMAS.forEach((tema) => {
+    const quantidade = Number(votos[tema.id]) || 0;
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'theme-card';
+    botao.dataset.tema = tema.id;
+    botao.disabled = !podeVotar;
+    botao.classList.toggle('selected', meuVoto === tema.id);
+    botao.classList.toggle('winner', vencedor === tema.id && quantidade > 0);
+    botao.setAttribute('aria-pressed', String(meuVoto === tema.id));
+    botao.setAttribute('aria-label', `Votar no tema ${tema.nome}`);
+
+    const icone = document.createElement('span');
+    icone.className = 'theme-emoji';
+    icone.textContent = tema.icone;
+
+    const nome = document.createElement('span');
+    nome.className = 'theme-nome';
+    nome.textContent = tema.nome;
+
+    const contagem = document.createElement('span');
+    contagem.className = 'theme-votos';
+    contagem.textContent = `${quantidade} voto${quantidade === 1 ? '' : 's'}`;
+
+    botao.append(icone, nome, contagem);
+    botao.addEventListener('click', () => {
+      if (!podeVotar) return;
+      garantirAudio();
+      tocarClique();
+      console.log(`[SALA] Voto registrado: ${tema.nome}.`);
+      socket.emit('votarTema', { tema: tema.id });
+    });
+
+    el.themeMenu.appendChild(botao);
+  });
+
+  const atual = TEMAS.find((tema) => tema.id === vencedor) || TEMAS[TEMAS.length - 1];
+  const totalVotos = Object.values(votos).reduce((soma, valor) => soma + (Number(valor) || 0), 0);
+  el.themeStatus.textContent = `Tema da partida: ${atual.icone} ${atual.nome} · ${totalVotos} voto${totalVotos === 1 ? '' : 's'}`;
+  aplicarTema(vencedor);
 }
 
 /* ---------- Efeitos sonoros ---------- */
@@ -198,6 +291,8 @@ function enviarAcao(evento, dados, aoSucesso) {
       toast((resposta && resposta.erro) || 'Não foi possível entrar na sala.');
       return;
     }
+    if (evento === 'criarSala') console.log(`[SALA] Sala ${resposta.codigo} criada.`);
+    if (evento === 'entrarSala') console.log(`[SALA] Entrou na sala ${resposta.codigo}.`);
     aoSucesso(resposta);
   });
 }
@@ -285,12 +380,15 @@ el.startBtn.addEventListener('click', () => {
 el.againBtn.addEventListener('click', () => socket.emit('jogarNovamente'));
 
 function sairDaSala() {
+  console.log('[SALA] Você saiu da sala.');
   socket.emit('sairSala');
+  faseAnterior = null;
   estado = null;
   pergunta = null;
   respondeu = false;
   revelacaoAtual = null;
   pararTimer();
+  aplicarTema('geral');
   mostrarTela('screen-home');
 }
 
@@ -455,6 +553,8 @@ window.addEventListener('resize', () => {
 /* ---------- Conexão e rodadas ---------- */
 
 socket.on('connect', () => {
+  console.log(`[SOCKET] Conectado ao servidor (${socket.id}).`);
+  atualizarStatusConexao(true);
   if (primeiraConexao) {
     primeiraConexao = false;
   } else {
@@ -462,11 +562,37 @@ socket.on('connect', () => {
   }
 });
 
-socket.on('disconnect', () => toast('Conexão perdida com o servidor.'));
+socket.on('disconnect', (motivo) => {
+  console.warn(`[SOCKET] Desconectado (${motivo || 'motivo desconhecido'}).`);
+  atualizarStatusConexao(false);
+  toast('Conexão perdida com o servidor.');
+});
+
+socket.on('connect_error', (erro) => {
+  console.warn('[SOCKET] Falha na conexão:', erro && erro.message ? erro.message : erro);
+  atualizarStatusConexao(false);
+});
+
+socket.io.on('reconnect_attempt', (tentativa) => {
+  console.log(`[SOCKET] Tentando reconectar (${tentativa}).`);
+});
+
 socket.on('aviso', (mensagem) => toast(mensagem));
 
 socket.on('estadoSala', (novoEstado) => {
   estado = novoEstado;
+
+  if (novoEstado.fase !== faseAnterior) {
+    const titulos = {
+      lobby: 'Lobby',
+      quiz: 'Partida iniciada',
+      final: 'Fase final iniciada',
+      podium: 'Partida encerrada'
+    };
+    console.log(`[SALA] ${titulos[novoEstado.fase] || novoEstado.fase} · sala ${novoEstado.codigo}.`);
+    faseAnterior = novoEstado.fase;
+  }
+
   el.roomCodeDisplay.textContent = novoEstado.codigo;
 
   const souHost = novoEstado.hostId === socket.id;
@@ -481,6 +607,7 @@ socket.on('estadoSala', (novoEstado) => {
     ? `${respondidos}/${novoEstado.jogadores.length} responderam`
     : '0/0 responderam';
 
+  renderTemas();
   renderListaJogadores(el.lobbyPlayers, novoEstado.jogadores, novoEstado.fase);
   renderListaJogadores(el.gamePlayers, novoEstado.jogadores, novoEstado.fase);
 });
@@ -606,6 +733,7 @@ socket.on('pergunta', (dados) => {
   ultimoTickChave = null;
   tickFinalTocou = false;
 
+  aplicarTema(dados.tema || 'geral');
   mostrarTela('screen-game');
   el.revealOverlay.classList.add('hidden');
   el.finalOverlay.classList.add('hidden');
@@ -706,6 +834,7 @@ socket.on('revelar', (dados) => {
 
 socket.on('faseFinal', () => {
   pararTimer();
+  aplicarTema('geral');
   el.revealOverlay.classList.add('hidden');
   el.finalOverlay.classList.remove('hidden');
 });
@@ -775,6 +904,7 @@ function renderPodium(ranking) {
 
 socket.on('podium', (dados) => {
   pararTimer();
+  aplicarTema('geral');
   el.revealOverlay.classList.add('hidden');
   el.finalOverlay.classList.add('hidden');
   renderPodium(dados.ranking);
@@ -786,4 +916,6 @@ socket.on('voltarAoLobby', entrarNaTelaDeSala);
 
 renderAvatares();
 atualizarBotaoSom();
+atualizarStatusConexao(socket.connected);
+aplicarTema('geral');
 mostrarTela('screen-home');

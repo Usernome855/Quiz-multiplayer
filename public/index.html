@@ -16,6 +16,7 @@
       <span class="orb orb-3"></span>
     </div>
 
+    <div class="theme-watermark" id="themeWatermark" aria-hidden="true"></div>
     <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
     <main id="app">
@@ -83,6 +84,10 @@
           </div>
           <p class="lobby-tip">Mande o código para seus amigos. Eles entram sem precisar de link.</p>
 
+          <p class="section-label">Escolha o tema da partida</p>
+          <div class="theme-menu" id="themeMenu" role="group" aria-label="Votar no tema da partida"></div>
+          <p class="theme-status" id="themeStatus">Tema escolhido: 🎯 Geral</p>
+
           <p class="section-label">Jogadores na sala</p>
           <div class="players" id="lobbyPlayers"></div>
 
@@ -149,8 +154,8 @@
           <div class="overlay-card final-card">
             <div class="overlay-icon">🌎</div>
             <p class="eyebrow">FASE FINAL</p>
-            <h2>Conhecimentos Gerais</h2>
-            <p>3 perguntas exclusivas valendo <strong>o dobro dos pontos</strong>.</p>
+            <h2>Perguntas gerais</h2>
+            <p>3 perguntas valendo <strong>o dobro dos pontos</strong>.</p>
             <p class="muted">A primeira pergunta começa já...</p>
           </div>
         </div>
@@ -178,6 +183,12 @@
 
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+    <div class="version-badge" id="versionBadge">
+      <span class="version-dot" aria-hidden="true"></span>
+      <span id="versionText">v…</span>
+    </div>
+
+    <script src="/version.js"></script>
     <script src="/socket.io/socket.io.js"></script>
     <script src="/client.js"></script>
   </body>
