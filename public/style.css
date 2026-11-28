@@ -6,6 +6,9 @@
 :root {
   --cream: #fffdf7;
   --cream-2: #faf6f0;
+  --bg-coral: #ff7f6b;
+  --bg-salmao: #ffb5a7;
+  --bg-creme: #fff5f0;
   --coral: #ff6b6b;
   --coral-strong: #ff5e5b;
   --blue: #70d6ff;
@@ -45,19 +48,64 @@ body {
   min-height: 100%;
 }
 
+html {
+  background: var(--bg-creme);
+}
+
 body {
   font-family: var(--font-body);
   color: var(--ink);
-  background-color: var(--cream);
-  background-image: radial-gradient(circle at 12% 10%, var(--tema-glow-1) 0%, transparent 38%),
-    radial-gradient(circle at 88% 90%, var(--tema-glow-2) 0%, transparent 38%),
-    radial-gradient(circle, rgba(26, 26, 46, 0.055) 1.5px, transparent 1.5px);
-  background-size: auto, auto, 22px 22px;
+  background: transparent;
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.3s ease;
+}
+
+/* Base: gradiente coral quente, suave e dinâmico */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 8% 8%, var(--tema-glow-1) 0%, transparent 55%),
+    radial-gradient(90% 80% at 92% 92%, var(--tema-glow-2) 0%, transparent 60%),
+    linear-gradient(135deg, var(--bg-coral) 0%, #ff9583 34%, var(--bg-salmao) 68%, var(--bg-creme) 100%);
+  background-size: cover;
+}
+
+/* Detalhes: blobs orgânicos e círculos sutis (opacidade 16%–24%) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -6%;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(ellipse 34% 26% at 8% 12%, rgba(255, 214, 102, 0.22) 0%, rgba(255, 214, 102, 0) 72%),
+    radial-gradient(circle at 90% 16%, rgba(112, 214, 255, 0.2) 0 7%, rgba(112, 214, 255, 0) 7.4%),
+    radial-gradient(ellipse 28% 24% at 96% 82%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 12% 86%, rgba(255, 255, 255, 0.18) 0 5%, rgba(255, 255, 255, 0) 5.4%),
+    radial-gradient(circle at 70% 94%, rgba(255, 214, 102, 0.18) 0 3.4%, rgba(255, 214, 102, 0) 3.8%),
+    radial-gradient(ellipse 22% 30% at 48% -4%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 72%);
+  animation: fundoDeriva 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes fundoDeriva {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(1.5%, -1.5%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
 }
 
 button,
@@ -208,6 +256,12 @@ body[data-tema="caos"] {
 
 .theme-watermark::before {
   content: var(--temoji);
+}
+
+/* O novo fundo substitui a aurora e a marca d'água antiga. */
+.aurora,
+.theme-watermark {
+  display: none;
 }
 
 .confetti-canvas {
