@@ -33,32 +33,117 @@
     <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
     <main id="app">
-      <!-- TELA INICIAL -->
-      <section class="screen active" id="screen-home">
-        <div class="headline">
-          <div class="logo-mark">🎯</div>
-          <p class="eyebrow">O PARTY GAME DAS PERGUNTAS</p>
-          <h1 class="brand">quiz<span>zi</span></h1>
-          <p class="subtitle">Crie uma sala, chame a galera e descubra quem manda no conhecimento.</p>
-        </div>
-
-        <div class="card home-card">
-          <label class="field-label" for="nickname">Como você se chama?</label>
-          <div class="nickname-row">
-            <div class="avatar-preview" id="avatarPreview" aria-hidden="true">🦊</div>
-            <input
-              id="nickname"
-              class="input"
-              type="text"
-              maxlength="16"
-              autocomplete="off"
-              placeholder="Digite seu apelido"
+      <!-- LOGO OFICIAL -->
+      <header class="site-header">
+        <svg
+          class="logo-oficial"
+          viewBox="0 0 230 130"
+          role="img"
+          aria-labelledby="logoOficialTitulo logoOficialDescricao"
+        >
+          <title id="logoOficialTitulo">quizzi multiplayer</title>
+          <desc id="logoOficialDescricao">Logo sticker pop com nuvem amarela, QUIZ em coral e MULTIPLAYER em azul-marinho.</desc>
+          <defs>
+            <path
+              id="nuvemQuizzi"
+              d="M62 22 C62 10 76 4 88 9 C98 -3 118 -3 128 9 C142 3 156 13 156 27 C172 27 180 41 172 53 C184 65 174 83 158 83 C152 97 134 101 122 92 C110 104 90 102 80 90 C62 94 48 82 50 66 C36 60 38 40 52 36 C48 29 53 22 62 22 Z"
             />
+          </defs>
+          <g transform="translate(6 6)" fill="#1A1A2E" stroke="#1A1A2E" stroke-width="3">
+            <use href="#nuvemQuizzi" />
+            <circle cx="184" cy="30" r="16" />
+            <text x="109" y="66" text-anchor="middle" font-family="Fredoka, Poppins, sans-serif" font-size="46" font-weight="700">QUIZ</text>
+            <text x="109" y="90" text-anchor="middle" font-family="Fredoka, Poppins, sans-serif" font-size="14" font-weight="700" letter-spacing="2.5">MULTIPLAYER</text>
+          </g>
+          <use href="#nuvemQuizzi" fill="#FFD166" stroke="#1A1A2E" stroke-width="3" stroke-linejoin="round" />
+          <text
+            x="109"
+            y="66"
+            text-anchor="middle"
+            font-family="Fredoka, Poppins, sans-serif"
+            font-size="46"
+            font-weight="700"
+            fill="#FF6B6B"
+            stroke="#1A1A2E"
+            stroke-width="3"
+            paint-order="stroke"
+          >QUIZ</text>
+          <text
+            x="109"
+            y="90"
+            text-anchor="middle"
+            font-family="Fredoka, Poppins, sans-serif"
+            font-size="14"
+            font-weight="700"
+            letter-spacing="2.5"
+            fill="#1A1A2E"
+          >MULTIPLAYER</text>
+          <circle cx="178" cy="24" r="16" fill="#70D6FF" stroke="#1A1A2E" stroke-width="3" />
+          <text
+            x="178"
+            y="32"
+            text-anchor="middle"
+            font-family="Fredoka, Poppins, sans-serif"
+            font-size="25"
+            font-weight="700"
+            fill="#1A1A2E"
+          >?</text>
+        </svg>
+      </header>
+
+      <!-- PERFIL / PRIMEIRA ENTRADA -->
+      <section class="screen active" id="screen-profile">
+        <div class="card profile-card">
+          <p class="eyebrow">CRIE SEU PERFIL</p>
+          <h1 class="profile-title">Quem vai jogar?</h1>
+          <p class="subtitle">Nome e avatar ficam salvos neste navegador.</p>
+
+          <label class="field-label" for="profileName">Nome de jogador</label>
+          <input
+            id="profileName"
+            class="input"
+            type="text"
+            maxlength="16"
+            autocomplete="off"
+            placeholder="Digite seu nome"
+          />
+
+          <p class="field-label">Escolha seu avatar</p>
+          <div class="avatar-carousel-wrap">
+            <button class="carousel-arrow" id="avatarPrev" type="button" aria-label="Avatar anterior">‹</button>
+            <div class="avatar-carousel" id="avatarCarousel" role="group" aria-label="Carrossel de avatares">
+              <div class="avatar-track" id="avatarTrack"></div>
+            </div>
+            <button class="carousel-arrow" id="avatarNext" type="button" aria-label="Próximo avatar">›</button>
           </div>
 
-          <label class="field-label">Escolha seu avatar</label>
-          <div class="avatar-picker" id="avatarPicker" role="group" aria-label="Escolha seu avatar"></div>
+          <div class="profile-preview">
+            <span class="profile-preview-avatar" id="profileAvatarPreview" aria-hidden="true"></span>
+            <div>
+              <strong id="profilePreviewName">Jogador</strong>
+              <span>Seu avatar está pronto!</span>
+            </div>
+          </div>
 
+          <button class="btn primary big" id="profileConfirmBtn" type="button" disabled>
+            ✨ Criar perfil e continuar
+          </button>
+          <button class="btn ghost small hidden" id="profileBackBtn" type="button">← Voltar ao menu</button>
+        </div>
+      </section>
+
+      <!-- MENU / SALAS -->
+      <section class="screen" id="screen-home">
+        <div class="profile-chip">
+          <span class="chip-avatar" id="homeAvatar" aria-hidden="true"></span>
+          <span class="chip-name" id="homeName">Jogador</span>
+          <button class="btn ghost small" id="editProfileBtn" type="button">✏️ Editar perfil</button>
+        </div>
+
+        <p class="section-label">Escolha a categoria da partida</p>
+        <div class="home-categories" id="homeCategories" role="group" aria-label="Categoria inicial do quiz"></div>
+
+        <div class="card home-card">
           <div class="home-actions">
             <button class="btn primary" id="createBtn" type="button">✨ Criar sala</button>
             <div class="join-box">
@@ -79,7 +164,7 @@
         </div>
 
         <div class="rules">
-          <div class="rule"><span>🧠</span><strong>5 rodadas</strong><p>temas sorteados</p></div>
+          <div class="rule"><span>🧠</span><strong>5 rodadas</strong><p>categoria escolhida</p></div>
           <div class="rule"><span>⏱️</span><strong>15 segundos</strong><p>por pergunta</p></div>
           <div class="rule"><span>💥</span><strong>Final em dobro</strong><p>3 perguntas decisivas</p></div>
         </div>

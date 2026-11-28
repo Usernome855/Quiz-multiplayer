@@ -910,5 +910,215 @@
     "pergunta": "Qual invenção de uso diário surgiu acidentalmente de uma cola que não grudava direito?",
     "opcoes": ["Post-it", "Micro-ondas", "Teflon", "Velcro"],
     "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual empresa desenvolveu o sistema operacional Android?",
+    "opcoes": ["Apple", "Google", "Microsoft", "Samsung"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "O que significa a sigla URL?",
+    "opcoes": ["Uniform Resource Locator", "Universal Resource Link", "Unified Reading Language", "User Router Line"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual linguagem é mais usada para estilizar páginas web?",
+    "opcoes": ["HTML", "CSS", "Python", "SQL"],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual dispositivo converte sinais analógicos em digitais?",
+    "opcoes": ["Modem", "Monitor", "Impressora", "Teclado"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Quem criou o World Wide Web?",
+    "opcoes": ["Tim Berners-Lee", "Alan Turing", "Bill Gates", "Steve Jobs"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual unidade mede a capacidade de armazenamento de um arquivo?",
+    "opcoes": ["Byte", "Hertz", "Watt", "Newton"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "O que é um firewall?",
+    "opcoes": ["Programa que bloqueia acessos não autorizados", "Tipo de vírus", "Cabo de rede", "Processador gráfico"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual empresa fabrica os chips da série Ryzen?",
+    "opcoes": ["AMD", "NVIDIA", "Intel", "Qualcomm"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual protocolo é usado para enviar e-mails?",
+    "opcoes": ["SMTP", "HTTP", "FTP", "DNS"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual tecnologia permite pagamentos por aproximação?",
+    "opcoes": ["NFC", "Bluetooth", "USB", "HDMI"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual organela produz energia (ATP) na célula?",
+    "opcoes": ["Mitocôndria", "Núcleo", "Ribossomo", "Lisossomo"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual molécula carrega a informação genética?",
+    "opcoes": ["DNA", "RNA", "ATP", "Glicose"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Como se chama o processo de divisão celular que gera gametas?",
+    "opcoes": ["Meiose", "Mitose", "Difusão", "Fagocitose"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual é o maior órgão do corpo humano?",
+    "opcoes": ["Pele", "Fígado", "Coração", "Pulmão"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual tipo de sangue é considerado doador universal?",
+    "opcoes": ["O-", "O+", "AB+", "A-"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual gás as plantas absorvem na fotossíntese?",
+    "opcoes": ["CO₂", "O₂", "N₂", "H₂"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Como se chama o estudo dos animais?",
+    "opcoes": ["Zoologia", "Botânica", "Geologia", "Anatomia"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Quantas câmaras tem o coração humano?",
+    "opcoes": ["2", "3", "4", "5"],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual família de animais inclui os felinos?",
+    "opcoes": ["Felidae", "Canidae", "Ursidae", "Equidae"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual vitamina o corpo produz com a exposição ao sol?",
+    "opcoes": ["Vitamina D", "Vitamina C", "Vitamina A", "Vitamina B12"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual é a estrela mais próxima da Terra?",
+    "opcoes": ["Sol", "Sirius", "Alpha Centauri", "Vega"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta é conhecido como Planeta Vermelho?",
+    "opcoes": ["Marte", "Vênus", "Júpiter", "Mercúrio"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual galáxia contém o Sistema Solar?",
+    "opcoes": ["Via Láctea", "Andrômeda", "Triângulo", "Sombrero"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "O que é uma estrela cadente?",
+    "opcoes": ["Meteorito em combustão na atmosfera", "Planeta em órbita", "Cometa congelado", "Satélite artificial"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta tem os anéis mais visíveis?",
+    "opcoes": ["Saturno", "Urano", "Netuno", "Terra"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual unidade usamos para medir distâncias entre estrelas?",
+    "opcoes": ["Ano-luz", "Quilômetro", "Hertz", "Pascal"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual fenômeno ocorre quando a Lua passa entre a Terra e o Sol?",
+    "opcoes": ["Eclipse solar", "Eclipse lunar", "Lua cheia", "Maré alta"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta é o maior do Sistema Solar?",
+    "opcoes": ["Júpiter", "Saturno", "Terra", "Vênus"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Como se chama a grande explosão que originou o universo?",
+    "opcoes": ["Big Bang", "Supernova", "Buraco Negro", "Era glacial"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta demora mais tempo para orbitar o Sol?",
+    "opcoes": ["Netuno", "Urano", "Saturno", "Júpiter"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país tem a bandeira com um losango amarelo sobre fundo verde?",
+    "opcoes": ["Brasil", "Portugal", "Espanha", "México"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "A bandeira do Japão tem qual símbolo no centro?",
+    "opcoes": ["Círculo vermelho", "Estrela amarela", "Lua crescente", "Cruz azul"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Quais são as cores da bandeira da França?",
+    "opcoes": ["Azul, branco e vermelho", "Verde, branco e vermelho", "Amarelo, azul e branco", "Preto, vermelho e dourado"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país é representado pela bandeira com uma folha de maple vermelha?",
+    "opcoes": ["Canadá", "Estados Unidos", "Austrália", "Nova Zelândia"],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "A bandeira da Índia possui qual símbolo central?",
+    "opcoes": ["Roda azul (Chakra Ashoka)", "Estrela vermelha", "Sol amarelo", "Crescente branco"],
+    "respostaCorreta": 0
   }
 ]

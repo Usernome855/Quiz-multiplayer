@@ -10,7 +10,7 @@
   const LISTA = [
     {
       id: 'urso-disco',
-      nome: 'Urso de pelúcia com óculos de disco',
+      nome: 'Urso de pelúcia com óculos de discoteca',
       cor: '#FFD166',
       desenho: `
         <circle cx="15" cy="16" r="9" fill="#B9784B" stroke="#1A1A2E" stroke-width="2.5"/>
@@ -32,7 +32,7 @@
     },
     {
       id: 'alien',
-      nome: 'Alien',
+      nome: 'Alienígena verde',
       cor: '#06D6A0',
       desenho: `
         <path d="M32 12 V5" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/>
@@ -49,7 +49,7 @@
     },
     {
       id: 'yeti',
-      nome: 'Yeti, o pé-grande das neves',
+      nome: 'Yeti fofo, o pé-grande das neves',
       cor: '#70D6FF',
       desenho: `
         <path d="M18 16 L13 8 M46 16 L51 8 M15 45 L8 50 M49 45 L56 50" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/>
@@ -65,7 +65,7 @@
     },
     {
       id: 'cachorro',
-      nome: 'Cachorro',
+      nome: 'Cachorro estilizado',
       cor: '#FFB3A7',
       desenho: `
         <ellipse cx="13" cy="31" rx="7" ry="13" fill="#B9784B" stroke="#1A1A2E" stroke-width="2.5" transform="rotate(-18 13 31)"/>
@@ -81,7 +81,7 @@
     },
     {
       id: 'gato',
-      nome: 'Gato',
+      nome: 'Gato com fones de ouvido',
       cor: '#FFD166',
       desenho: `
         <path d="M12 25 L14 8 L26 18 Z" fill="#FFB3A7" stroke="#1A1A2E" stroke-width="2.5" stroke-linejoin="round"/>
@@ -92,29 +92,35 @@
         <path d="M29 41 L35 41 L32 44 Z" fill="#EF476F"/>
         <path d="M30 46 Q32 49 34 46" fill="none" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"/>
         <path d="M18 42 H7 M18 46 H9 M46 42 H57 M46 46 H55" fill="none" stroke="#1A1A2E" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11 34 Q32 4 53 34" fill="none" stroke="#1A1A2E" stroke-width="4" stroke-linecap="round"/>
+        <rect x="7" y="31" width="10" height="15" rx="4" fill="#70D6FF" stroke="#1A1A2E" stroke-width="2.5"/>
+        <rect x="47" y="31" width="10" height="15" rx="4" fill="#70D6FF" stroke="#1A1A2E" stroke-width="2.5"/>
+        <circle cx="12" cy="38" r="2" fill="#FFFFFF"/>
+        <circle cx="52" cy="38" r="2" fill="#FFFFFF"/>
       `
     },
     {
       id: 'robo',
-      nome: 'Robô',
+      nome: 'Robô futurista',
       cor: '#6BCBFF',
       desenho: `
         <path d="M32 16 V9" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/>
         <circle cx="32" cy="7" r="3.6" fill="#FF6B6B" stroke="#1A1A2E" stroke-width="2.5"/>
         <path d="M13 31 H7 M51 31 H57" fill="none" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/>
         <rect x="12" y="16" width="40" height="37" rx="10" fill="#70D6FF" stroke="#1A1A2E" stroke-width="2.5"/>
-        <rect x="19" y="27" width="10" height="9" rx="3" fill="#1A1A2E"/>
-        <rect x="35" y="27" width="10" height="9" rx="3" fill="#1A1A2E"/>
-        <circle cx="23" cy="31" r="2" fill="#06D6A0"/>
-        <circle cx="39" cy="31" r="2" fill="#06D6A0"/>
-        <rect x="23" y="41" width="18" height="5" rx="2.5" fill="#1A1A2E"/>
-        <circle cx="15" cy="43" r="2" fill="#FFD166"/>
-        <circle cx="49" cy="43" r="2" fill="#FFD166"/>
+        <rect x="18" y="25" width="28" height="14" rx="7" fill="#1A1A2E"/>
+        <rect x="21" y="28" width="22" height="8" rx="4" fill="#06D6A0"/>
+        <circle cx="27" cy="32" r="2" fill="#FFFFFF" opacity="0.9"/>
+        <circle cx="37" cy="32" r="2" fill="#FFFFFF" opacity="0.9"/>
+        <rect x="23" y="43" width="18" height="5" rx="2.5" fill="#1A1A2E"/>
+        <path d="M26 45.5 H38" stroke="#FFD166" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="15" cy="44" r="2" fill="#FFD166"/>
+        <circle cx="49" cy="44" r="2" fill="#FFD166"/>
       `
     },
     {
       id: 'garota',
-      nome: 'Garota',
+      nome: 'Garota cartoon',
       cor: '#EF476F',
       desenho: `
         <path d="M13 42 C9 23 18 10 32 10 C46 10 55 23 51 42 L48 56 H16 Z" fill="#6C4AB6" stroke="#1A1A2E" stroke-width="2.5" stroke-linejoin="round"/>
@@ -130,7 +136,7 @@
     },
     {
       id: 'garoto',
-      nome: 'Garoto',
+      nome: 'Garoto cartoon',
       cor: '#FF6B6B',
       desenho: `
         <path d="M11 25 Q32 6 53 25 Z" fill="#EF476F" stroke="#1A1A2E" stroke-width="2.5" stroke-linejoin="round"/>

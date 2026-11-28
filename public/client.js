@@ -9,9 +9,12 @@ const MEDALHAS = ['🥇', '🥈', '🥉'];
 const ICONES_CATEGORIA = {
   'História': '🏛️',
   'Ciência': '🔬',
+  'Tecnologia': '💻',
+  'Biologia': '🧬',
+  'Astronomia': '🚀',
   'Games': '🎮',
   'Filmes e Séries': '🎬',
-  'Esportes': '🏆',
+  'Esportes': '⚽',
   'Conhecimentos Gerais': '🌎',
   'Arte': '🎨',
   'Celebridades': '⭐',
@@ -19,13 +22,13 @@ const ICONES_CATEGORIA = {
   'Memes': '😂'
 };
 const TEMAS = [
-  { id: 'filmes', nome: 'Filmes', icone: '🎬' },
-  { id: 'arte', nome: 'Arte', icone: '🎨' },
-  { id: 'celebridades', nome: 'Celebridades', icone: '⭐' },
-  { id: 'historia', nome: 'História', icone: '🏛️' },
-  { id: 'geografia', nome: 'Geografia', icone: '🌍' },
-  { id: 'memes', nome: 'Memes', icone: '😂' },
-  { id: 'geral', nome: 'Geral', icone: '🎯' }
+  { id: 'tecnologia', nome: 'Tecnologia', icone: '💻' },
+  { id: 'biologia', nome: 'Biologia', icone: '🧬' },
+  { id: 'jogos', nome: 'Jogos', icone: '🎮' },
+  { id: 'astronomia', nome: 'Astronomia', icone: '🚀' },
+  { id: 'esportes', nome: 'Esportes', icone: '⚽' },
+  { id: 'cultura', nome: 'Cultura Pop & Cinema', icone: '🎬' },
+  { id: 'geografia', nome: 'Geografia & Bandeiras', icone: '🌍' }
 ];
 const CORES_CONFETE = ['#ff4d6d', '#3a86ff', '#ffc233', '#2ec4a6', '#a855f7', '#67e8f9', '#ffffff'];
 
@@ -33,9 +36,19 @@ const $ = (id) => document.getElementById(id);
 
 const el = {
   screens: document.querySelectorAll('.screen'),
-  nickname: $('nickname'),
-  avatarPreview: $('avatarPreview'),
-  avatarPicker: $('avatarPicker'),
+  profileName: $('profileName'),
+  avatarCarousel: $('avatarCarousel'),
+  avatarTrack: $('avatarTrack'),
+  avatarPrev: $('avatarPrev'),
+  avatarNext: $('avatarNext'),
+  profileAvatarPreview: $('profileAvatarPreview'),
+  profilePreviewName: $('profilePreviewName'),
+  profileConfirmBtn: $('profileConfirmBtn'),
+  profileBackBtn: $('profileBackBtn'),
+  homeAvatar: $('homeAvatar'),
+  homeName: $('homeName'),
+  editProfileBtn: $('editProfileBtn'),
+  homeCategories: $('homeCategories'),
   createBtn: $('createBtn'),
   joinBtn: $('joinBtn'),
   roomCode: $('roomCode'),
@@ -79,8 +92,14 @@ const el = {
   confettiCanvas: $('confettiCanvas')
 };
 
-let avatarEscolhido = localStorage.getItem('quizAvatar') || IDS_AVATARES[0];
-if (!IDS_AVATARES.includes(avatarEscolhido)) avatarEscolhido = IDS_AVATARES[0];
+let nomeJogador = localStorage.getItem('quizNickname') || '';
+let avatarEscolhido = localStorage.getItem('quizAvatar') || '';
+if (!IDS_AVATARES.includes(avatarEscolhido)) avatarEscolhido = '';
+let perfilSalvo = Boolean(nomeJogador.trim() && avatarEscolhido);
+let temaEscolhido = localStorage.getItem('quizTema');
+if (!TEMAS.some((tema) => tema.id === temaEscolhido)) temaEscolhido = TEMAS[0].id;
+let editandoPerfil = false;
+let perfilAntesDaEdicao = null;
 
 let estado = null;
 let pergunta = null;
@@ -97,8 +116,6 @@ let somAtivo = localStorage.getItem('quizSom') !== 'off';
 let audioCtx = null;
 let ultimoTickChave = null;
 let tickFinalTocou = false;
-
-el.nickname.value = localStorage.getItem('quizNickname') || '';
 
 /* ---------- Avatares ilustrados ---------- */
 
@@ -149,29 +166,207 @@ function atualizarStatusConexao(conectado) {
   el.versionBadge.setAttribute('aria-label', `Versão ${VERSAO}, ${status}`);
 }
 
-function atualizarPreview() {
-  preencherAvatar(el.avatarPreview, avatarEscolhido);
+/* ---------- Perfil: carrossel de avatares ---------- */
+
+function perfilValido() {
+  return Boolean(el.profileName.value.trim() && avatarEscolhido);
 }
 
-function renderAvatares() {
-  el.avatarPicker.innerHTML = '';
-  AVATARES.forEach((avatar) => {
+function atualizarPreviewPerfil() {
+  preencherAvatar(el.profileAvatarPreview, avatarEscolhido || IDS_AVATARES[0]);
+  el.profileAvatarPreview.classList.toggle('is-empty', !avatarEscolhido);
+  el.profilePreviewName.textContent = el.profileName.value.trim() || 'Jogador';
+}
+
+function atualizarBotaoPerfil() {
+  el.profileConfirmBtn.disabled = !perfilValido();
+}
+
+function centralizarAvatar(indice) {
+  const cartao = el.avatarTrack.children[indice];
+  if (!cartao) return;
+  const alvo =
+    cartao.offsetLeft -
+    el.avatarTrack.offsetLeft -
+    (el.avatarCarousel.clientWidth - cartao.offsetWidth) / 2;
+  el.avatarCarousel.scrollTo({ left: Math.max(0, alvo), behavior: 'smooth' });
+}
+
+function selecionarAvatar(id, indice) {
+  avatarEscolhido = id;
+  [...el.avatarTrack.children].forEach((cartao, posicao) => {
+    const selecionado = cartao.dataset.avatar === id;
+    cartao.classList.toggle('selected', selecionado);
+    cartao.setAttribute('aria-pressed', String(selecionado));
+    if (selecionado) centralizarAvatar(posicao);
+  });
+  atualizarPreviewPerfil();
+  atualizarBotaoPerfil();
+}
+
+function renderCarrosselAvatares() {
+  el.avatarTrack.innerHTML = '';
+  AVATARES.forEach((avatar, indice) => {
+    const cartao = document.createElement('button');
+    cartao.type = 'button';
+    cartao.className = 'avatar-card' + (avatar.id === avatarEscolhido ? ' selected' : '');
+    cartao.dataset.avatar = avatar.id;
+    cartao.style.setProperty('--avatar-cor', avatar.cor);
+    cartao.setAttribute('aria-label', `Avatar ${avatar.nome}`);
+    cartao.setAttribute('aria-pressed', String(avatar.id === avatarEscolhido));
+    cartao.appendChild(criarAvatarGrafico(avatar.id));
+
+    const nome = document.createElement('span');
+    nome.className = 'avatar-card-name';
+    nome.textContent = avatar.nome;
+    cartao.appendChild(nome);
+
+    cartao.addEventListener('click', () => {
+      if (arrastouCarrossel) return;
+      selecionarAvatar(avatar.id, indice);
+    });
+    el.avatarTrack.appendChild(cartao);
+  });
+
+  const selecionado = Math.max(0, AVATARES.findIndex((avatar) => avatar.id === avatarEscolhido));
+  requestAnimationFrame(() => centralizarAvatar(selecionado));
+}
+
+let arrastandoCarrossel = false;
+let arrastouCarrossel = false;
+let inicioArrasteX = 0;
+let scrollInicial = 0;
+
+el.avatarCarousel.addEventListener('pointerdown', (evento) => {
+  if (evento.pointerType === 'mouse' && evento.button !== 0) return;
+  arrastandoCarrossel = true;
+  arrastouCarrossel = false;
+  inicioArrasteX = evento.clientX;
+  scrollInicial = el.avatarCarousel.scrollLeft;
+  el.avatarCarousel.classList.add('dragging');
+});
+
+el.avatarCarousel.addEventListener('pointermove', (evento) => {
+  if (!arrastandoCarrossel) return;
+  const delta = evento.clientX - inicioArrasteX;
+  if (Math.abs(delta) > 5) {
+    arrastouCarrossel = true;
+    el.avatarCarousel.scrollLeft = scrollInicial - delta;
+  }
+});
+
+function finalizarArraste() {
+  if (!arrastandoCarrossel) return;
+  arrastandoCarrossel = false;
+  el.avatarCarousel.classList.remove('dragging');
+  if (arrastouCarrossel) setTimeout(() => (arrastouCarrossel = false), 60);
+}
+el.avatarCarousel.addEventListener('pointerup', finalizarArraste);
+el.avatarCarousel.addEventListener('pointercancel', finalizarArraste);
+el.avatarCarousel.addEventListener('pointerleave', finalizarArraste);
+
+el.avatarPrev.addEventListener('click', () => {
+  const atual = AVATARES.findIndex((avatar) => avatar.id === avatarEscolhido);
+  const proximo = (atual <= 0 ? AVATARES.length : atual) - 1;
+  selecionarAvatar(AVATARES[proximo].id, proximo);
+});
+
+el.avatarNext.addEventListener('click', () => {
+  const atual = AVATARES.findIndex((avatar) => avatar.id === avatarEscolhido);
+  const proximo = (atual + 1) % AVATARES.length;
+  selecionarAvatar(AVATARES[proximo].id, proximo);
+});
+
+function abrirPerfil(editando) {
+  editandoPerfil = editando;
+  if (editando && perfilSalvo) {
+    perfilAntesDaEdicao = { nome: nomeJogador, avatar: avatarEscolhido };
+  }
+  el.profileName.value = nomeJogador;
+  el.profileBackBtn.classList.toggle('hidden', !(editando && perfilSalvo));
+  renderCarrosselAvatares();
+  atualizarPreviewPerfil();
+  atualizarBotaoPerfil();
+  mostrarTela('screen-profile');
+  if (editando || !perfilSalvo) setTimeout(() => el.profileName.focus(), 80);
+}
+
+function confirmarPerfil() {
+  const nome = el.profileName.value.trim();
+  if (!nome) {
+    toast('Digite seu nome de jogador.');
+    el.profileName.focus();
+    return;
+  }
+  if (!IDS_AVATARES.includes(avatarEscolhido)) {
+    toast('Escolha um avatar para continuar.');
+    return;
+  }
+
+  nomeJogador = nome;
+  localStorage.setItem('quizNickname', nome);
+  localStorage.setItem('quizAvatar', avatarEscolhido);
+  perfilSalvo = true;
+  atualizarChipPerfil();
+  mostrarTela('screen-home');
+  toast(editandoPerfil ? 'Perfil atualizado! ✨' : 'Perfil salvo! Bora jogar? 🎉');
+  editandoPerfil = false;
+  perfilAntesDaEdicao = null;
+}
+
+function atualizarChipPerfil() {
+  preencherAvatar(el.homeAvatar, avatarEscolhido || IDS_AVATARES[0]);
+  el.homeName.textContent = nomeJogador || 'Jogador';
+}
+
+el.profileName.addEventListener('input', () => {
+  atualizarPreviewPerfil();
+  atualizarBotaoPerfil();
+});
+
+el.profileName.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter' && perfilValido()) confirmarPerfil();
+});
+
+el.profileConfirmBtn.addEventListener('click', confirmarPerfil);
+el.editProfileBtn.addEventListener('click', () => abrirPerfil(true));
+el.profileBackBtn.addEventListener('click', () => {
+  if (perfilAntesDaEdicao) {
+    nomeJogador = perfilAntesDaEdicao.nome;
+    avatarEscolhido = perfilAntesDaEdicao.avatar;
+    perfilAntesDaEdicao = null;
+    atualizarChipPerfil();
+  }
+  editandoPerfil = false;
+  mostrarTela('screen-home');
+});
+
+/* ---------- Categorias iniciais ---------- */
+
+function renderCategoriasHome() {
+  el.homeCategories.innerHTML = '';
+  TEMAS.forEach((tema) => {
     const botao = document.createElement('button');
     botao.type = 'button';
-    botao.className = 'avatar-option' + (avatar.id === avatarEscolhido ? ' selected' : '');
-    botao.style.setProperty('--avatar-cor', avatar.cor);
-    botao.appendChild(criarAvatarGrafico(avatar.id));
-    botao.setAttribute('aria-label', `Avatar ${avatar.nome}`);
-    botao.setAttribute('aria-pressed', String(avatar.id === avatarEscolhido));
+    botao.className = 'home-category' + (tema.id === temaEscolhido ? ' selected' : '');
+    botao.dataset.tema = tema.id;
+    botao.setAttribute('aria-pressed', String(tema.id === temaEscolhido));
+
+    const icone = document.createElement('span');
+    icone.className = 'home-category-icon';
+    icone.textContent = tema.icone;
+    const nome = document.createElement('span');
+    nome.textContent = tema.nome;
+    botao.append(icone, nome);
+
     botao.addEventListener('click', () => {
-      avatarEscolhido = avatar.id;
-      localStorage.setItem('quizAvatar', avatar.id);
-      atualizarPreview();
-      renderAvatares();
+      temaEscolhido = tema.id;
+      localStorage.setItem('quizTema', tema.id);
+      aplicarTema(tema.id);
+      renderCategoriasHome();
     });
-    el.avatarPicker.appendChild(botao);
+    el.homeCategories.appendChild(botao);
   });
-  atualizarPreview();
 }
 
 /* ---------- Temas ---------- */
@@ -191,7 +386,9 @@ function renderTemas() {
 
   const votos = (estado && estado.votos) || {};
   const eu = estado && estado.jogadores.find((jogador) => jogador.id === socket.id);
-  const meuVoto = eu && eu.votoTema ? eu.votoTema : 'geral';
+  const meuVoto = eu && eu.votoTema && TEMAS.some((tema) => tema.id === eu.votoTema)
+    ? eu.votoTema
+    : TEMAS[0].id;
   const vencedor = temaDaSala();
   const podeVotar = Boolean(estado && estado.fase === 'lobby');
 
@@ -326,14 +523,12 @@ function enviarAcao(evento, dados, aoSucesso) {
 }
 
 function dadosJogador() {
-  const nome = el.nickname.value.trim();
-  if (!nome) {
-    toast('Digite seu apelido para continuar.');
-    el.nickname.focus();
+  if (!perfilSalvo || !nomeJogador.trim() || !IDS_AVATARES.includes(avatarEscolhido)) {
+    toast('Crie seu perfil para entrar na sala.');
+    abrirPerfil(false);
     return null;
   }
-  localStorage.setItem('quizNickname', nome);
-  return { nome, avatar: avatarEscolhido };
+  return { nome: nomeJogador, avatar: avatarEscolhido, tema: temaEscolhido };
 }
 
 function entrarNaTelaDeSala() {
@@ -374,10 +569,6 @@ el.soundBtn.addEventListener('click', () => {
   localStorage.setItem('quizSom', somAtivo ? 'on' : 'off');
   if (somAtivo) garantirAudio();
   atualizarBotaoSom();
-});
-
-el.nickname.addEventListener('keydown', (evento) => {
-  if (evento.key === 'Enter') el.createBtn.click();
 });
 
 el.roomCode.addEventListener('keydown', (evento) => {
@@ -983,8 +1174,10 @@ socket.on('podium', (dados) => {
 
 socket.on('voltarAoLobby', entrarNaTelaDeSala);
 
-renderAvatares();
+renderCategoriasHome();
+atualizarChipPerfil();
+abrirPerfil(false);
+if (perfilSalvo) mostrarTela('screen-home');
 atualizarBotaoSom();
 atualizarStatusConexao(socket.connected);
-aplicarTema('geral');
-mostrarTela('screen-home');
+aplicarTema(perfilSalvo ? temaEscolhido : 'geral');

@@ -17,15 +17,19 @@ const PORT = Number(process.env.PORT) || 3000;
 const TEMPO_PERGUNTA = 15;
 const TEMPO_REVELACAO = 3200;
 const MAX_JOGADORES = 12;
-const TEMA_PADRAO = 'geral';
-// categorias: null = usa todas as perguntas (modo "Geral").
+const TEMA_PADRAO = 'tecnologia';
+// categorias: null = usa todas as perguntas (pool interno da fase final).
 const TEMAS = {
-  filmes: { nome: 'Filmes', categorias: ['Filmes e Séries'] },
-  arte: { nome: 'Arte', categorias: ['Arte'] },
-  celebridades: { nome: 'Celebridades', categorias: ['Celebridades'] },
-  historia: { nome: 'História', categorias: ['História'] },
-  geografia: { nome: 'Geografia', categorias: ['Geografia'] },
-  memes: { nome: 'Memes', categorias: ['Memes'] },
+  tecnologia: { nome: 'Tecnologia', categorias: ['Tecnologia'] },
+  biologia: { nome: 'Biologia', categorias: ['Biologia'] },
+  jogos: { nome: 'Jogos', categorias: ['Games'] },
+  astronomia: { nome: 'Astronomia', categorias: ['Astronomia'] },
+  esportes: { nome: 'Esportes', categorias: ['Esportes'] },
+  cultura: {
+    nome: 'Cultura Pop & Cinema',
+    categorias: ['Filmes e Séries', 'Celebridades', 'Arte', 'Memes']
+  },
+  geografia: { nome: 'Geografia & Bandeiras', categorias: ['Geografia'] },
   geral: { nome: 'Geral', categorias: null }
 };
 const IDS_TEMAS = Object.keys(TEMAS);
@@ -69,7 +73,12 @@ app.get('/', (_req, res) => {
   `);
 });
 app.get('/health', (_req, res) =>
-  res.json({ ok: true, versao: `v${VERSAO}`, perguntas: perguntas.length, temas: IDS_TEMAS })
+  res.json({
+    ok: true,
+    versao: `v${VERSAO}`,
+    perguntas: perguntas.length,
+    temas: IDS_TEMAS.filter((id) => id !== 'geral')
+  })
 );
 app.get('/diagnostico', (_req, res) =>
   res.json({
@@ -129,7 +138,7 @@ function novoJogador(socket, dados) {
     respondido: false,
     ordemResposta: 0,
     ultimaGanha: 0,
-    votoTema: TEMA_PADRAO
+    votoTema: dados.tema || TEMA_PADRAO
   };
 }
 
@@ -206,7 +215,8 @@ function normalizarDados(dados) {
   const raw = dados && typeof dados === 'object' ? dados : {};
   const nome = String(raw.nome ?? '').trim().slice(0, 16) || 'Jogador';
   const avatar = IDS_AVATARES.includes(String(raw.avatar)) ? String(raw.avatar) : AVATAR_PADRAO;
-  return { nome, avatar };
+  const tema = TEMAS[String(raw.tema)] && String(raw.tema) !== 'geral' ? String(raw.tema) : TEMA_PADRAO;
+  return { nome, avatar, tema };
 }
 
 function poolDoTema(tema) {
@@ -250,7 +260,7 @@ function enviarPergunta(sala) {
     opcoes: pergunta.opcoes,
     duracao: TEMPO_PERGUNTA,
     fase: sala.fase,
-    tema: sala.temaDaPartida || TEMA_PADRAO,
+    tema: sala.fase === 'final' ? 'geral' : sala.temaDaPartida || TEMA_PADRAO,
     multiplicador: sala.fase === 'final' ? 2 : 1
   });
 
@@ -440,7 +450,7 @@ io.on('connection', (socket) => {
     if (!sala || sala.fase !== 'lobby' || !sala.jogadores.has(socket.id)) return;
 
     const tema = String(dados?.tema ?? '');
-    if (!TEMAS[tema]) return;
+    if (!TEMAS[tema] || tema === 'geral') return;
 
     sala.jogadores.get(socket.id).votoTema = tema;
     console.log(`[SALA] ${sala.jogadores.get(socket.id).nome} votou em ${TEMAS[tema].nome} · sala ${sala.codigo}.`);
