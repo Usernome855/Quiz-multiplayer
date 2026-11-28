@@ -396,10 +396,9 @@ body[data-tema="caos"] {
 
 .logo-oficial {
   display: block;
-  width: min(230px, 68vw);
+  width: min(250px, 72vw);
   height: auto;
   transform: rotate(-2deg);
-  filter: drop-shadow(2px 3px 0 rgba(26, 26, 46, 0.16));
 }
 
 /* ---------- Perfil / carrossel ---------- */
@@ -1964,7 +1963,7 @@ body[data-tema="caos"] {
   }
 
   .logo-oficial {
-    width: min(200px, 66vw);
+    width: min(215px, 68vw);
   }
 
   .profile-title {
