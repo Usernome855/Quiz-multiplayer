@@ -1,6 +1,6 @@
 # quizzi — party game de perguntas em tempo real
 
-Jogo de perguntas estilo "Perguntados"/"Kahoot" feito com **Node.js + Express + Socket.io** no backend e **HTML, CSS e JavaScript puro** no frontend. Visual **pop, vibrante e tátil** (neo-brutalismo colorido): fundo creme com pontinhos, cards e botões 3D com borda escura e sombra dura que "afundam" ao toque, fontes arredondadas, avatares como stickers levemente inclinados e confetes no pódio. Menu de temas votado pela sala, plano de fundo que muda conforme o tema e barra de tempo que muda de cor. Funciona em celular e PC.
+Jogo de perguntas estilo "Perguntados"/"Kahoot" feito com **Node.js + Express + Socket.io** no backend e **HTML, CSS e JavaScript puro** no frontend. Visual **pop, vibrante e tátil** (neo-brutalismo colorido): fundo creme com pontinhos, cards e botões 3D com borda escura e sombra dura que "afundam" ao toque, fontes arredondadas, **8 avatares ilustrados em SVG** (sem emojis de usuário) e confetes no pódio. Menu de temas votado pela sala, fundo que muda conforme o tema, avatares aparecendo na linha do tempo do timer e revelação das respostas **na própria tela da pergunta**, sem modal. Funciona em celular e PC.
 
 O canto inferior direito mostra um badge discreto com a **versão** e o **estado da conexão** (🟢 conectado / 🔴 desconectado). Tanto o servidor quanto o navegador emitem logs padronizados (`[SISTEMA]`, `[SALA]`, `[SOCKET]`) para conferir entradas, saídas, início e fim de partida.
 
@@ -27,10 +27,10 @@ Variável opcional: `PORT=4000 npm start` para trocar a porta.
 O número de versão fica **apenas em `package.json`**:
 
 ```json
-"version": "1.0.1"
+"version": "1.0.2"
 ```
 
-O servidor lê esse valor no boot, publica `window.APP_VERSION` em `/version.js` e o cliente exibe o badge. Para atualizar: mude só esse número (ex.: `1.0.2`), envie ao GitHub e deixe o Render fazer o redeploy. Não existe outra constante para editar.
+O servidor lê esse valor no boot, publica `window.APP_VERSION` em `/version.js` e o cliente exibe o badge. Para atualizar: mude só esse número (ex.: `1.0.3`), envie ao GitHub e deixe o Render fazer o redeploy. Não existe outra constante para editar.
 
 Para confirmar que o deploy atualizou:
 
@@ -43,14 +43,15 @@ Logs usados: `[SISTEMA]` (boot/versão), `[SALA]` (criar/entrar/sair/votar/inici
 
 ## Como jogar
 
-1. Digite um apelido e escolha um avatar genérico (🦊 🐼 🐸 🦁 🐯 🐻 🐵 🐙 🐨 🦄 🐲 🤖).
+1. Digite um apelido e escolha um dos 8 avatares ilustrados: urso de pelúcia com óculos de disco, alien, yeti, cachorro, gato, robô, garota ou garoto. São SVGs locais, sem depender de emojis ou imagens externas.
 2. Clique em **Criar sala** para gerar um código de 4 letras, ou informe um código em **Entrar na sala**.
 3. No lobby, todos os jogadores aparecem em tempo real e **todos podem votar no tema** clicando em um dos cards: 🎬 Filmes, 🎨 Arte, ⭐ Celebridades, 🏛️ História, 🌍 Geografia, 😂 Memes ou 🎯 Geral. O voto pode ser trocado até o início. Vence o mais votado; em empate, vale o voto do anfitrião. O fundo e as cores da sala acompanham o tema escolhido. Somente o anfitrião vê **Iniciar partida**.
 4. **Fase 1:** 5 perguntas do tema escolhido (`Geral` mistura todas as categorias), 15 segundos por pergunta. Acerto = 100 pontos + 10 pontos por segundo restante.
-5. **Final:** 3 perguntas gerais valendo o dobro (200 pontos + 20 por segundo restante), sem repetir as perguntas da fase 1.
-6. **Revelação:** ninguém vê se acertou na hora. A correção aparece para todos quando todos responderem ou quando o tempo acabar. O placar mostra a ordem (✓ 1º, ✓ 2º...), as opções recebem os avatares de quem escolheu cada uma e a tela destaca quem acertou mais rápido.
-7. **Som:** tique suave até 5 segundos restantes, tique mais rápido e forte no fim. O botão 🔊/🔇 no topo da partida ativa/desativa e salva a preferência no navegador.
-8. **Pódio:** ranking com 1º, 2º e 3º lugar. O anfitrião pode iniciar uma nova partida com **Jogar novamente** (os votos voltam para `Geral`).
+5. **Ao responder:** o servidor emite `respostaJogador` para a sala e o avatar do jogador aparece imediatamente na linha do tempo do timer, com o tempo em que respondeu. O evento não informa se a resposta estava certa.
+6. **Final:** 3 perguntas gerais valendo o dobro (200 pontos + 20 por segundo restante), sem repetir as perguntas da fase 1. O aviso da fase final é um faixa dentro da própria tela, sem modal.
+7. **Revelação:** ninguém vê se acertou na hora. Quando todos respondem ou o tempo acaba, a correção aparece na mesma tela: os avatares de quem escolheu cada alternativa são colados na borda da opção, com borda amarela vibrante; o mais rápido recebe o selo **Faster** abaixo do avatar. Não existe mais tela/modal intermediário de resultado.
+8. **Som:** tique suave até 5 segundos restantes, tique mais rápido e forte no fim. O botão 🔊/🔇 no topo da partida ativa/desativa e salva a preferência no navegador.
+9. **Pódio:** ranking com 1º, 2º e 3º lugar. O anfitrião pode iniciar uma nova partida com **Jogar novamente** (os votos voltam para `Geral`).
 
 ## Estrutura
 
@@ -64,6 +65,7 @@ quiz-multiplayer/
 └── public/              # precisa ser enviada ao GitHub junto com server.js
     ├── index.html       # telas: início, lobby, jogo e pódio
     ├── style.css        # identidade visual pop/tátil + layout responsivo
+    ├── avatars.js       # 8 avatares ilustrados em SVG
     └── client.js        # interface e eventos Socket.io
 ```
 
@@ -102,8 +104,8 @@ Rode no terminal, **dentro da pasta `quiz-multiplayer`** (onde está o `.git`):
 
 ```bash
 cd "C:\Users\Mrl10\Documents\Projeto Padrão\quiz-multiplayer"
-git add README.md public/index.html public/style.css public/client.js
-git commit -m "Novo visual Pop vibrante"
+git add package.json README.md public/index.html public/style.css public/avatars.js public/client.js
+git commit -m "v1.0.2: avatares SVG e respostas reveladas na mesma tela"
 git push origin main:master
 git push --force origin main
 ```
@@ -112,12 +114,12 @@ Se, em outro computador, o repositório estiver na pasta pai (a que contém `qui
 
 ```bash
 cd "C:\Users\Mrl10\Documents\Projeto Padrão"
-git add quiz-multiplayer/README.md quiz-multiplayer/public/index.html quiz-multiplayer/public/style.css quiz-multiplayer/public/client.js
-git commit -m "Novo visual Pop vibrante"
+git add quiz-multiplayer/package.json quiz-multiplayer/README.md quiz-multiplayer/public/index.html quiz-multiplayer/public/style.css quiz-multiplayer/public/avatars.js quiz-multiplayer/public/client.js
+git commit -m "v1.0.2: avatares SVG e respostas reveladas na mesma tela"
 git push origin main:master
 git push --force origin main
 ```
 
 > A branch local se chama `main`, mas o Render acompanha `master`. Por isso o push vai `main:master`, seguido de `--force origin main` para alinhar a branch remota. Não use `git push` sozinho.
 
-Depois do `push`, o Render inicia o deploy automaticamente. Confira o badge `v1.0.1` no site e o `/health`.
+Depois do `push`, o Render inicia o deploy automaticamente. Confira o badge `v1.0.2` no site e o `/health`.

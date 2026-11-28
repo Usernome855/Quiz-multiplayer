@@ -3,7 +3,8 @@ const VERSAO = window.APP_VERSION || '?';
 
 console.log(`[SISTEMA] Cliente v${VERSAO} carregado.`);
 
-const AVATARES = ['🦊', '🐼', '🐸', '🦁', '🐯', '🐻', '🐵', '🐙', '🐨', '🦄', '🐲', '🤖'];
+const AVATARES = (window.QuizziAvatares && window.QuizziAvatares.LISTA) || [];
+const IDS_AVATARES = AVATARES.map((avatar) => avatar.id);
 const MEDALHAS = ['🥇', '🥈', '🥉'];
 const ICONES_CATEGORIA = {
   'História': '🏛️',
@@ -52,6 +53,7 @@ const el = {
   timerBox: $('timerBox'),
   timerValue: $('timerValue'),
   timerBar: $('timerBar'),
+  timerMarks: $('timerMarks'),
   questionCategory: $('questionCategory'),
   multiplierBadge: $('multiplierBadge'),
   questionText: $('questionText'),
@@ -59,13 +61,13 @@ const el = {
   feedback: $('feedback'),
   gamePlayers: $('gamePlayers'),
   answeredCount: $('answeredCount'),
-  revealOverlay: $('revealOverlay'),
+  revealStrip: $('revealStrip'),
   revealIcon: $('revealIcon'),
   revealEyebrow: $('revealEyebrow'),
   revealTitle: $('revealTitle'),
   revealAnswer: $('revealAnswer'),
   revealFastest: $('revealFastest'),
-  finalOverlay: $('finalOverlay'),
+  phaseBanner: $('phaseBanner'),
   podium: $('podium'),
   fullRanking: $('fullRanking'),
   againBtn: $('againBtn'),
@@ -77,8 +79,8 @@ const el = {
   confettiCanvas: $('confettiCanvas')
 };
 
-let avatarEscolhido = localStorage.getItem('quizAvatar') || AVATARES[0];
-if (!AVATARES.includes(avatarEscolhido)) avatarEscolhido = AVATARES[0];
+let avatarEscolhido = localStorage.getItem('quizAvatar') || IDS_AVATARES[0];
+if (!IDS_AVATARES.includes(avatarEscolhido)) avatarEscolhido = IDS_AVATARES[0];
 
 let estado = null;
 let pergunta = null;
@@ -98,11 +100,36 @@ let tickFinalTocou = false;
 
 el.nickname.value = localStorage.getItem('quizNickname') || '';
 
+/* ---------- Avatares ilustrados ---------- */
+
+function avatarInfo(id) {
+  return AVATARES.find((avatar) => avatar.id === id) || AVATARES[0];
+}
+
+function criarAvatarGrafico(id, classeExtra = '') {
+  const info = avatarInfo(id);
+  const span = document.createElement('span');
+  span.className = `avatar-graphic${classeExtra ? ` ${classeExtra}` : ''}`;
+  span.dataset.avatar = info.id;
+  span.style.setProperty('--avatar-cor', info.cor);
+  span.setAttribute('role', 'img');
+  span.setAttribute('aria-label', info.nome);
+  span.title = info.nome;
+  span.innerHTML = window.QuizziAvatares.svg(info.id);
+  return span;
+}
+
+function preencherAvatar(container, id, classeExtra = '') {
+  container.innerHTML = '';
+  container.appendChild(criarAvatarGrafico(id, classeExtra));
+  return container;
+}
+
 function mostrarTela(id) {
   el.screens.forEach((tela) => tela.classList.toggle('active', tela.id === id));
   if (id !== 'screen-game') {
-    el.revealOverlay.classList.add('hidden');
-    el.finalOverlay.classList.add('hidden');
+    el.revealStrip.classList.add('hidden');
+    el.phaseBanner.classList.add('hidden');
   }
   if (id !== 'screen-podium') pararConfetes();
 }
@@ -123,7 +150,7 @@ function atualizarStatusConexao(conectado) {
 }
 
 function atualizarPreview() {
-  el.avatarPreview.textContent = avatarEscolhido;
+  preencherAvatar(el.avatarPreview, avatarEscolhido);
 }
 
 function renderAvatares() {
@@ -131,13 +158,14 @@ function renderAvatares() {
   AVATARES.forEach((avatar) => {
     const botao = document.createElement('button');
     botao.type = 'button';
-    botao.className = 'avatar-option' + (avatar === avatarEscolhido ? ' selected' : '');
-    botao.textContent = avatar;
-    botao.setAttribute('aria-label', `Avatar ${avatar}`);
-    botao.setAttribute('aria-pressed', String(avatar === avatarEscolhido));
+    botao.className = 'avatar-option' + (avatar.id === avatarEscolhido ? ' selected' : '');
+    botao.style.setProperty('--avatar-cor', avatar.cor);
+    botao.appendChild(criarAvatarGrafico(avatar.id));
+    botao.setAttribute('aria-label', `Avatar ${avatar.nome}`);
+    botao.setAttribute('aria-pressed', String(avatar.id === avatarEscolhido));
     botao.addEventListener('click', () => {
-      avatarEscolhido = avatar;
-      localStorage.setItem('quizAvatar', avatar);
+      avatarEscolhido = avatar.id;
+      localStorage.setItem('quizAvatar', avatar.id);
       atualizarPreview();
       renderAvatares();
     });
@@ -314,8 +342,9 @@ function entrarNaTelaDeSala() {
   indiceEscolhido = -1;
   revelacaoAtual = null;
   pararTimer();
-  el.revealOverlay.classList.add('hidden');
-  el.finalOverlay.classList.add('hidden');
+  el.revealStrip.classList.add('hidden');
+  el.phaseBanner.classList.add('hidden');
+  el.timerMarks.innerHTML = '';
   el.feedback.classList.add('hidden');
   mostrarTela('screen-lobby');
 }
@@ -404,7 +433,7 @@ function renderListaJogadores(container, jogadores, fase) {
 
     const avatar = document.createElement('span');
     avatar.className = 'player-avatar';
-    avatar.textContent = jogador.avatar;
+    preencherAvatar(avatar, jogador.avatar);
 
     const nome = document.createElement('span');
     nome.className = 'player-name';
@@ -579,6 +608,12 @@ socket.io.on('reconnect_attempt', (tentativa) => {
 
 socket.on('aviso', (mensagem) => toast(mensagem));
 
+// Chega noinstante em que cada jogador responde (antes da correção).
+socket.on('respostaJogador', (dados) => {
+  if (!pergunta) return;
+  adicionarMarcaNoTimer(dados);
+});
+
 socket.on('estadoSala', (novoEstado) => {
   estado = novoEstado;
 
@@ -665,6 +700,30 @@ function pararTimer() {
   tickFinalTocou = false;
 }
 
+function adicionarMarcaNoTimer(dados) {
+  if (!el.timerMarks) return;
+  const jaExiste = Array.from(el.timerMarks.children).some((no) => no.dataset.id === dados.id);
+  if (jaExiste) return;
+
+  const marca = document.createElement('span');
+  marca.className = 'timer-mark';
+  marca.dataset.id = dados.id;
+
+  const duracaoMs = Math.max(1, duracaoAtual * 1000);
+  const posicao = Math.max(3, Math.min(97, (Number(dados.tempoMs) / duracaoMs) * 100));
+  marca.style.setProperty('--pos', `${posicao}%`);
+  marca.style.setProperty('--stack', String(el.timerMarks.children.length % 2));
+  marca.title = `${dados.nome} respondeu em ${dados.tempoSegundos}s`;
+
+  const avatar = criarAvatarGrafico(dados.avatar, 'mark-avatar');
+  const tempo = document.createElement('span');
+  tempo.className = 'mark-time';
+  tempo.textContent = `${dados.tempoSegundos}s`;
+
+  marca.append(avatar, tempo);
+  el.timerMarks.appendChild(marca);
+}
+
 function destacarOpcoes(correta, escolha, acertou, respostas = {}, maisRapido = null) {
   el.options.querySelectorAll('.option').forEach((botao, indice) => {
     botao.disabled = true;
@@ -688,26 +747,29 @@ function destacarOpcoes(correta, escolha, acertou, respostas = {}, maisRapido = 
 
     Object.values(respostas)
       .filter((resposta) => resposta.indice === indice)
+      .sort((a, b) => (a.ordem || 0) - (b.ordem || 0))
       .forEach((resposta, posicao) => {
+        const ehMaisRapido = Boolean(maisRapido && maisRapido.id === resposta.id);
         const chip = document.createElement('span');
-        chip.className = 'answer-avatar';
-        chip.textContent = resposta.avatar;
-        chip.title = `${resposta.nome} escolheu esta opção`;
+        chip.className = `answer-avatar${ehMaisRapido ? ' is-fastest' : ''}`;
         chip.style.animationDelay = `${posicao * 55}ms`;
+        chip.title = `${resposta.nome} · ${resposta.tempoSegundos ?? '?'}s${
+          ehMaisRapido ? ' · mais rápido' : ''
+        }`;
+        chip.appendChild(criarAvatarGrafico(resposta.avatar));
+
+        if (ehMaisRapido) {
+          const selo = document.createElement('span');
+          selo.className = 'faster-label';
+          selo.textContent = 'Faster';
+          chip.appendChild(selo);
+        }
+
         avatares.appendChild(chip);
       });
 
     meta.appendChild(avatares);
-
-    let selo = null;
-    if (maisRapido && maisRapido.indice === indice) {
-      selo = document.createElement('span');
-      selo.className = 'fastest-badge';
-      selo.textContent = `⚡ ${maisRapido.avatar} ${maisRapido.nome} · ${maisRapido.tempoSegundos}s`;
-      meta.appendChild(selo);
-    }
-
-    if (avatares.children.length || selo) botao.appendChild(meta);
+    if (avatares.children.length) botao.appendChild(meta);
   });
 }
 
@@ -735,11 +797,12 @@ socket.on('pergunta', (dados) => {
 
   aplicarTema(dados.tema || 'geral');
   mostrarTela('screen-game');
-  el.revealOverlay.classList.add('hidden');
-  el.finalOverlay.classList.add('hidden');
+  el.revealStrip.classList.add('hidden');
+  el.phaseBanner.classList.add('hidden');
+  el.timerMarks.innerHTML = '';
   el.feedback.classList.add('hidden');
   el.feedback.textContent = '';
-  el.revealFastest.textContent = '';
+  el.revealFastest.innerHTML = '';
   el.revealFastest.classList.add('vazio');
 
   const ehFinal = dados.fase === 'final';
@@ -816,15 +879,19 @@ socket.on('revelar', (dados) => {
   el.revealTitle.textContent = 'Resposta correta';
   el.revealAnswer.textContent = dados.textoCorreta;
 
+  el.revealFastest.innerHTML = '';
   if (dados.maisRapido) {
-    el.revealFastest.textContent = `⚡ Mais rápido na certa: ${dados.maisRapido.avatar} ${dados.maisRapido.nome} · ${dados.maisRapido.tempoSegundos}s`;
+    el.revealFastest.appendChild(criarAvatarGrafico(dados.maisRapido.avatar, 'fast-avatar'));
+    const textoMaisRapido = document.createElement('span');
+    textoMaisRapido.textContent = `Faster · ${dados.maisRapido.nome} · ${dados.maisRapido.tempoSegundos}s`;
+    el.revealFastest.appendChild(textoMaisRapido);
     el.revealFastest.classList.remove('vazio');
   } else {
-    el.revealFastest.textContent = '😕 Ninguém acertou dessa vez';
+    el.revealFastest.textContent = 'Ninguém acertou dessa vez';
     el.revealFastest.classList.add('vazio');
   }
 
-  el.revealOverlay.classList.remove('hidden');
+  el.revealStrip.classList.remove('hidden');
 
   if (acertou) tocarAcerto();
   else tocarErro();
@@ -835,8 +902,9 @@ socket.on('revelar', (dados) => {
 socket.on('faseFinal', () => {
   pararTimer();
   aplicarTema('geral');
-  el.revealOverlay.classList.add('hidden');
-  el.finalOverlay.classList.remove('hidden');
+  el.revealStrip.classList.add('hidden');
+  el.timerMarks.innerHTML = '';
+  el.phaseBanner.classList.remove('hidden');
 });
 
 function renderPodium(ranking) {
@@ -854,7 +922,7 @@ function renderPodium(ranking) {
     if (jogador) {
       const avatar = document.createElement('span');
       avatar.className = 'p-avatar';
-      avatar.textContent = jogador.avatar;
+      preencherAvatar(avatar, jogador.avatar);
 
       const nome = document.createElement('span');
       nome.className = 'p-name';
@@ -887,7 +955,7 @@ function renderPodium(ranking) {
 
     const avatar = document.createElement('span');
     avatar.className = 'r-avatar';
-    avatar.textContent = jogador.avatar;
+    preencherAvatar(avatar, jogador.avatar);
 
     const nome = document.createElement('span');
     nome.className = 'r-name';
@@ -905,8 +973,9 @@ function renderPodium(ranking) {
 socket.on('podium', (dados) => {
   pararTimer();
   aplicarTema('geral');
-  el.revealOverlay.classList.add('hidden');
-  el.finalOverlay.classList.add('hidden');
+  el.revealStrip.classList.add('hidden');
+  el.phaseBanner.classList.add('hidden');
+  el.timerMarks.innerHTML = '';
   renderPodium(dados.ranking);
   mostrarTela('screen-podium');
   iniciarConfetes();

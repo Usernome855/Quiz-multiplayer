@@ -29,6 +29,9 @@ const TEMAS = {
   geral: { nome: 'Geral', categorias: null }
 };
 const IDS_TEMAS = Object.keys(TEMAS);
+// Avatares ilustrados (IDs compartilhados com public/avatars.js).
+const IDS_AVATARES = ['urso-disco', 'alien', 'yeti', 'cachorro', 'gato', 'robo', 'garota', 'garoto'];
+const AVATAR_PADRAO = IDS_AVATARES[0];
 
 // Alguns deploys enviam index.html na raiz do repo, outros dentro de public/.
 // Detecta o layout para que a rota "/" funcione nos dois casos.
@@ -202,7 +205,7 @@ function criarSala(codigo, socket, dados) {
 function normalizarDados(dados) {
   const raw = dados && typeof dados === 'object' ? dados : {};
   const nome = String(raw.nome ?? '').trim().slice(0, 16) || 'Jogador';
-  const avatar = String(raw.avatar ?? '🙂').slice(0, 8) || '🙂';
+  const avatar = IDS_AVATARES.includes(String(raw.avatar)) ? String(raw.avatar) : AVATAR_PADRAO;
   return { nome, avatar };
 }
 
@@ -480,6 +483,8 @@ io.on('connection', (socket) => {
     const correto = indice === sala.perguntaAtual.respostaCorreta;
     const pontos = correto ? (100 + restante * 10) * multiplicador : 0;
     const ordem = sala.respostas.size + 1;
+    const tempoMs = Math.max(0, agora - sala.inicioDaPergunta);
+    const tempoSegundos = Number((tempoMs / 1000).toFixed(1));
 
     jogador.respondido = true;
     jogador.ordemResposta = ordem;
@@ -493,7 +498,20 @@ io.on('connection', (socket) => {
       correto,
       pontos,
       ordem,
-      tempoMs: Math.max(0, agora - sala.inicioDaPergunta)
+      tempoMs,
+      tempoSegundos
+    });
+
+    // Sinaliza ao vivo quem já respondeu, sem revelar se acertou.
+    // O cliente usa isso para posicionar o avatar na linha do tempo do timer.
+    io.to(sala.codigo).emit('respostaJogador', {
+      id: socket.id,
+      nome: jogador.nome,
+      avatar: jogador.avatar,
+      indice,
+      ordem,
+      tempoMs,
+      tempoSegundos
     });
 
     // Nenhum feedback individual: a correção aparece para todos no evento "revelar".

@@ -126,14 +126,36 @@
                 </div>
               </div>
             </header>
-            <div class="timer-track"><div class="timer-fill" id="timerBar"></div></div>
+            <div class="timer-progress">
+              <div class="timer-marks" id="timerMarks" aria-live="polite" aria-label="Jogadores que já responderam"></div>
+              <div class="timer-track"><div class="timer-fill" id="timerBar"></div></div>
+            </div>
 
             <div class="card question-card">
+              <div class="phase-banner hidden" id="phaseBanner">
+                <div class="phase-banner-icon">🌎</div>
+                <div>
+                  <p class="eyebrow">FASE FINAL</p>
+                  <strong>Perguntas gerais · pontuação em dobro</strong>
+                </div>
+              </div>
+
               <div class="question-top">
                 <span class="category" id="questionCategory">Categoria</span>
                 <span class="multiplier" id="multiplierBadge">PONTUAÇÃO NORMAL</span>
               </div>
               <h2 id="questionText">Carregando pergunta...</h2>
+
+              <div class="reveal-strip hidden" id="revealStrip">
+                <span class="reveal-icon" id="revealIcon">🎯</span>
+                <div class="reveal-strip-body">
+                  <p class="eyebrow" id="revealEyebrow">FIM DO TEMPO</p>
+                  <strong id="revealTitle">Resposta correta</strong>
+                  <span class="reveal-answer" id="revealAnswer"></span>
+                  <span class="reveal-fastest" id="revealFastest"></span>
+                </div>
+              </div>
+
               <div class="options" id="options"></div>
               <div class="feedback hidden" id="feedback"></div>
             </div>
@@ -150,27 +172,6 @@
             <div class="players" id="gamePlayers"></div>
             <p class="score-note">⚡ Acerte rápido: +10 pontos por segundo restante.</p>
           </aside>
-        </div>
-
-        <div class="overlay hidden" id="revealOverlay">
-          <div class="overlay-card">
-            <div class="overlay-icon" id="revealIcon">🎯</div>
-            <p class="eyebrow" id="revealEyebrow">FIM DO TEMPO</p>
-            <h2 id="revealTitle">Resposta correta</h2>
-            <p class="reveal-answer" id="revealAnswer"></p>
-            <p class="reveal-fastest" id="revealFastest"></p>
-            <p class="muted">Próxima pergunta em instantes...</p>
-          </div>
-        </div>
-
-        <div class="overlay hidden" id="finalOverlay">
-          <div class="overlay-card final-card">
-            <div class="overlay-icon">🌎</div>
-            <p class="eyebrow">FASE FINAL</p>
-            <h2>Perguntas gerais</h2>
-            <p>3 perguntas valendo <strong>o dobro dos pontos</strong>.</p>
-            <p class="muted">A primeira pergunta começa já...</p>
-          </div>
         </div>
       </section>
 
@@ -203,6 +204,7 @@
 
     <script src="/version.js"></script>
     <script src="/socket.io/socket.io.js"></script>
+    <script src="/avatars.js"></script>
     <script src="/client.js"></script>
   </body>
 </html>
