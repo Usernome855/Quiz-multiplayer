@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 124" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">quizzi</title>
+  <desc id="logoDesc">Logotipo vetorial monocromático da palavra quizzi, com letras inclinadas em azul-marinho, sobre fundo transparente.</desc>
+
+  <defs>
+    <circle id="q-bowl" cx="0" cy="-8" r="16" fill="none" />
+    <path id="q-stem" d="M14 -6 V22 q0 12 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="u" d="M-18 -18 V12 a18 18 0 0 0 36 0 V-18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="i" d="M0 -8 V32" fill="none" stroke-linecap="round" />
+    <path id="z" d="M-18 -18 H18 L-18 32 H18" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </defs>
+
+  <g fill="#1A1A2E" stroke="#1A1A2E">
+    <!-- q -->
+    <g transform="translate(38 68) rotate(-8)" fill="none" stroke-width="18">
+      <use href="#q-bowl" />
+      <use href="#q-stem" />
+    </g>
+
+    <!-- u -->
+    <g transform="translate(116 58) rotate(6)">
+      <use href="#u" stroke-width="18" />
+    </g>
+
+    <!-- i com pingo redondo -->
+    <g transform="translate(173 52) rotate(-12)">
+      <use href="#i" stroke-width="18" />
+      <circle cx="0" cy="-30" r="9" />
+    </g>
+
+    <!-- z -->
+    <g transform="translate(230 58) rotate(7)">
+      <use href="#z" stroke-width="18" />
+    </g>
+
+    <!-- z -->
+    <g transform="translate(298 68) rotate(-6)">
+      <use href="#z" stroke-width="18" />
+    </g>
+
+    <!-- i com estrela inclinada -->
+    <g transform="translate(356 60) rotate(10)">
+      <use href="#i" stroke-width="18" />
+      <g transform="translate(0 -30) rotate(-15)">
+        <path
+          d="M0 -11 L2.9 -4 L10.5 -3.4 L4.8 1.5 L6.5 8.9 L0 5 L-6.5 8.9 L-4.8 1.5 L-10.5 -3.4 L-2.9 -4 Z"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+  </g>
+</svg>
