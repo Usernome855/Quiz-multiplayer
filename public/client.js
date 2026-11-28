@@ -54,7 +54,7 @@ const el = {
   roomCode: $('roomCode'),
   roomCodeDisplay: $('roomCodeDisplay'),
   copyBtn: $('copyBtn'),
-  shareBtn: $('shareBtn'),
+  copyLinkBtn: $('copyLinkBtn'),
   lobbyPlayers: $('lobbyPlayers'),
   themeMenu: $('themeMenu'),
   themeStatus: $('themeStatus'),
@@ -665,25 +665,12 @@ el.copyBtn.addEventListener('click', async () => {
   toast(copiado ? 'Código copiado! 🎉' : `Código da sala: ${codigo}`);
 });
 
-el.shareBtn.addEventListener('click', async () => {
+el.copyLinkBtn.addEventListener('click', async () => {
   const codigo = el.roomCodeDisplay.textContent.trim();
   if (!/^[A-Z]{4}$/.test(codigo)) return;
 
-  const link = linkDaSala(codigo);
-  const texto = `Venha jogar quizzi comigo! Entre na sala ${codigo}: ${link}`;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'quizzi', text: 'Venha jogar quizzi comigo!', url: link });
-      console.log('[SALA] Convite compartilhado.');
-      return;
-    } catch (erro) {
-      if (erro && erro.name === 'AbortError') return;
-    }
-  }
-
-  const copiado = await copiarTexto(texto);
-  toast(copiado ? 'Link copiado! Manda no zap 🎉' : texto);
+  const copiado = await copiarTexto(linkDaSala(codigo));
+  toast(copiado ? 'Link da sala copiado! 🎉' : `Link da sala: ${linkDaSala(codigo)}`);
 });
 
 el.startBtn.addEventListener('click', () => {
