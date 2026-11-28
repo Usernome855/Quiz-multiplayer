@@ -396,7 +396,7 @@ body[data-tema="caos"] {
 
 .logo-oficial {
   display: block;
-  width: min(250px, 72vw);
+  width: min(290px, 82vw);
   height: auto;
   transform: rotate(-2deg);
 }
@@ -833,7 +833,7 @@ body[data-tema="caos"] {
 }
 
 .theme-card::before {
-  content: var(--temoji);
+  content: var(--card-emoji, "🎯");
   position: absolute;
   right: 8px;
   bottom: -14px;
@@ -844,17 +844,7 @@ body[data-tema="caos"] {
   pointer-events: none;
 }
 
-.theme-card:nth-child(3n + 1) {
-  background: var(--cream-2);
-}
-
-.theme-card:nth-child(3n + 2) {
-  background: #fff;
-}
-
-.theme-card:nth-child(3n) {
-  background: rgba(112, 214, 255, 0.28);
-}
+/* Todos os cards começam iguais: nenhum fundo azulado é aplicado por posição. */
 
 .theme-card:hover:not(:disabled) {
   transform: translateY(-3px) rotate(-1deg);
@@ -871,8 +861,9 @@ body[data-tema="caos"] {
   opacity: 0.72;
 }
 
-.theme-card.selected {
-  background: var(--blue);
+.theme-card.selected,
+.theme-card.voted {
+  background: var(--card-cor, var(--blue));
   box-shadow: 6px 6px 0 var(--ink);
   transform: rotate(-1deg);
 }
@@ -1963,7 +1954,7 @@ body[data-tema="caos"] {
   }
 
   .logo-oficial {
-    width: min(215px, 68vw);
+    width: min(235px, 76vw);
   }
 
   .profile-title {

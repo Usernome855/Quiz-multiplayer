@@ -22,13 +22,13 @@ const ICONES_CATEGORIA = {
   'Memes': '😂'
 };
 const TEMAS = [
-  { id: 'tecnologia', nome: 'Tecnologia', icone: '💻' },
-  { id: 'biologia', nome: 'Biologia', icone: '🧬' },
-  { id: 'jogos', nome: 'Jogos', icone: '🎮' },
-  { id: 'astronomia', nome: 'Astronomia', icone: '🚀' },
-  { id: 'esportes', nome: 'Esportes', icone: '⚽' },
-  { id: 'cultura', nome: 'Cultura Pop & Cinema', icone: '🎬' },
-  { id: 'geografia', nome: 'Geografia & Bandeiras', icone: '🌍' }
+  { id: 'tecnologia', nome: 'Tecnologia', icone: '💻', cor: '#70d6ff' },
+  { id: 'biologia', nome: 'Biologia', icone: '🧬', cor: '#06d6a0' },
+  { id: 'jogos', nome: 'Jogos', icone: '🎮', cor: '#ff6b6b' },
+  { id: 'astronomia', nome: 'Astronomia', icone: '🚀', cor: '#b083f0' },
+  { id: 'esportes', nome: 'Esportes', icone: '⚽', cor: '#ffd166' },
+  { id: 'cultura', nome: 'Cultura Pop & Cinema', icone: '🎬', cor: '#ef476f' },
+  { id: 'geografia', nome: 'Geografia & Bandeiras', icone: '🌍', cor: '#2ec4b6' }
 ];
 const CORES_CONFETE = ['#ff4d6d', '#3a86ff', '#ffc233', '#2ec4a6', '#a855f7', '#67e8f9', '#ffffff'];
 
@@ -403,7 +403,11 @@ function renderTemas() {
     botao.className = 'theme-card';
     botao.dataset.tema = tema.id;
     botao.disabled = !podeVotar;
+    // Cada card carrega sua própria cor/emoji: nada depende do tema global do body.
+    botao.style.setProperty('--card-cor', tema.cor);
+    botao.style.setProperty('--card-emoji', `"${tema.icone}"`);
     botao.classList.toggle('selected', meuVoto === tema.id);
+    botao.classList.toggle('voted', meuVoto === tema.id);
     botao.classList.toggle('winner', vencedor === tema.id && quantidade > 0);
     botao.setAttribute('aria-pressed', String(meuVoto === tema.id));
     botao.setAttribute('aria-label', `Votar no tema ${tema.nome}`);
@@ -439,7 +443,8 @@ function renderTemas() {
     const atual = TEMAS.find((tema) => tema.id === vencedor) || TEMAS[TEMAS.length - 1];
     el.themeStatus.textContent = `Tema da partida: ${atual.icone} ${atual.nome} · ${totalVotos} voto${totalVotos === 1 ? '' : 's'}`;
   }
-  aplicarTema(vencedor);
+  // O tema global só muda na escolha inicial (home) e no início da partida.
+  // Aqui o voto altera apenas o card correspondente.
 }
 
 /* ---------- Efeitos sonoros ---------- */
