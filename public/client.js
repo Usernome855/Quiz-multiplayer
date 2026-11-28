@@ -1,0 +1,789 @@
+const socket = io();
+
+const AVATARES = ['🦊', '🐼', '🐸', '🦁', '🐯', '🐻', '🐵', '🐙', '🐨', '🦄', '🐲', '🤖'];
+const MEDALHAS = ['🥇', '🥈', '🥉'];
+const ICONES_CATEGORIA = {
+  'História': '🏛️',
+  'Ciência': '🔬',
+  'Games': '🎮',
+  'Filmes e Séries': '🎬',
+  'Esportes': '🏆',
+  'Conhecimentos Gerais': '🌎'
+};
+const CORES_CONFETE = ['#ff4d6d', '#3a86ff', '#ffc233', '#2ec4a6', '#a855f7', '#67e8f9', '#ffffff'];
+
+const $ = (id) => document.getElementById(id);
+
+const el = {
+  screens: document.querySelectorAll('.screen'),
+  nickname: $('nickname'),
+  avatarPreview: $('avatarPreview'),
+  avatarPicker: $('avatarPicker'),
+  createBtn: $('createBtn'),
+  joinBtn: $('joinBtn'),
+  roomCode: $('roomCode'),
+  roomCodeDisplay: $('roomCodeDisplay'),
+  copyBtn: $('copyBtn'),
+  lobbyPlayers: $('lobbyPlayers'),
+  startBtn: $('startBtn'),
+  lobbyWaiting: $('lobbyWaiting'),
+  leaveLobbyBtn: $('leaveLobbyBtn'),
+  phaseLabel: $('phaseLabel'),
+  soundBtn: $('soundBtn'),
+  timerBox: $('timerBox'),
+  timerValue: $('timerValue'),
+  timerBar: $('timerBar'),
+  questionCategory: $('questionCategory'),
+  multiplierBadge: $('multiplierBadge'),
+  questionText: $('questionText'),
+  options: $('options'),
+  feedback: $('feedback'),
+  gamePlayers: $('gamePlayers'),
+  answeredCount: $('answeredCount'),
+  revealOverlay: $('revealOverlay'),
+  revealIcon: $('revealIcon'),
+  revealEyebrow: $('revealEyebrow'),
+  revealTitle: $('revealTitle'),
+  revealAnswer: $('revealAnswer'),
+  revealFastest: $('revealFastest'),
+  finalOverlay: $('finalOverlay'),
+  podium: $('podium'),
+  fullRanking: $('fullRanking'),
+  againBtn: $('againBtn'),
+  podiumWaiting: $('podiumWaiting'),
+  leavePodiumBtn: $('leavePodiumBtn'),
+  toast: $('toast'),
+  confettiCanvas: $('confettiCanvas')
+};
+
+let avatarEscolhido = localStorage.getItem('quizAvatar') || AVATARES[0];
+if (!AVATARES.includes(avatarEscolhido)) avatarEscolhido = AVATARES[0];
+
+let estado = null;
+let pergunta = null;
+let respondeu = false;
+let indiceEscolhido = -1;
+let revelacaoAtual = null;
+let timerId = null;
+let duracaoAtual = 15;
+let primeiraConexao = true;
+let toastTimer = null;
+
+let somAtivo = localStorage.getItem('quizSom') !== 'off';
+let audioCtx = null;
+let ultimoTickChave = null;
+let tickFinalTocou = false;
+
+el.nickname.value = localStorage.getItem('quizNickname') || '';
+
+function mostrarTela(id) {
+  el.screens.forEach((tela) => tela.classList.toggle('active', tela.id === id));
+  if (id !== 'screen-game') {
+    el.revealOverlay.classList.add('hidden');
+    el.finalOverlay.classList.add('hidden');
+  }
+  if (id !== 'screen-podium') pararConfetes();
+}
+
+function toast(mensagem) {
+  el.toast.textContent = mensagem;
+  el.toast.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.add('hidden'), 3200);
+}
+
+function atualizarPreview() {
+  el.avatarPreview.textContent = avatarEscolhido;
+}
+
+function renderAvatares() {
+  el.avatarPicker.innerHTML = '';
+  AVATARES.forEach((avatar) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'avatar-option' + (avatar === avatarEscolhido ? ' selected' : '');
+    botao.textContent = avatar;
+    botao.setAttribute('aria-label', `Avatar ${avatar}`);
+    botao.setAttribute('aria-pressed', String(avatar === avatarEscolhido));
+    botao.addEventListener('click', () => {
+      avatarEscolhido = avatar;
+      localStorage.setItem('quizAvatar', avatar);
+      atualizarPreview();
+      renderAvatares();
+    });
+    el.avatarPicker.appendChild(botao);
+  });
+  atualizarPreview();
+}
+
+/* ---------- Efeitos sonoros ---------- */
+
+function atualizarBotaoSom() {
+  el.soundBtn.textContent = somAtivo ? '🔊' : '🔇';
+  el.soundBtn.classList.toggle('muted', !somAtivo);
+  el.soundBtn.setAttribute('aria-pressed', String(somAtivo));
+  el.soundBtn.setAttribute(
+    'aria-label',
+    somAtivo ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'
+  );
+}
+
+function garantirAudio() {
+  if (!somAtivo) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  if (!audioCtx) audioCtx = new AudioContextClass();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+
+function tocarSom(frequencia, duracao, volume, tipo = 'sine', atraso = 0) {
+  if (!somAtivo || !audioCtx || audioCtx.state !== 'running') return;
+
+  const inicio = audioCtx.currentTime + atraso;
+  const osc = audioCtx.createOscillator();
+  const ganho = audioCtx.createGain();
+
+  osc.type = tipo;
+  osc.frequency.setValueAtTime(frequencia, inicio);
+  ganho.gain.setValueAtTime(0.0001, inicio);
+  ganho.gain.exponentialRampToValueAtTime(Math.max(volume, 0.0002), inicio + 0.008);
+  ganho.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao);
+
+  osc.connect(ganho);
+  ganho.connect(audioCtx.destination);
+  osc.start(inicio);
+  osc.stop(inicio + duracao + 0.03);
+}
+
+function tocarTick(urgente) {
+  if (urgente) {
+    tocarSom(1180, 0.055, 0.055, 'triangle');
+  } else {
+    tocarSom(760, 0.04, 0.016, 'sine');
+  }
+}
+
+function tocarFimTempo() {
+  tocarSom(420, 0.12, 0.05, 'sawtooth');
+}
+
+function tocarClique() {
+  tocarSom(560, 0.045, 0.025, 'triangle');
+}
+
+function tocarAcerto() {
+  tocarSom(660, 0.1, 0.05, 'sine', 0);
+  tocarSom(880, 0.12, 0.05, 'sine', 0.09);
+}
+
+function tocarErro() {
+  tocarSom(220, 0.16, 0.045, 'square');
+}
+
+/* ---------- Ações da sala ---------- */
+
+function enviarAcao(evento, dados, aoSucesso) {
+  el.createBtn.disabled = true;
+  el.joinBtn.disabled = true;
+
+  socket.timeout(6000).emit(evento, dados, (erro, resposta) => {
+    el.createBtn.disabled = false;
+    el.joinBtn.disabled = false;
+
+    if (erro) {
+      toast('O servidor não respondeu. Tente novamente.');
+      return;
+    }
+    if (!resposta || !resposta.ok) {
+      toast((resposta && resposta.erro) || 'Não foi possível entrar na sala.');
+      return;
+    }
+    aoSucesso(resposta);
+  });
+}
+
+function dadosJogador() {
+  const nome = el.nickname.value.trim();
+  if (!nome) {
+    toast('Digite seu apelido para continuar.');
+    el.nickname.focus();
+    return null;
+  }
+  localStorage.setItem('quizNickname', nome);
+  return { nome, avatar: avatarEscolhido };
+}
+
+function entrarNaTelaDeSala() {
+  pergunta = null;
+  respondeu = false;
+  indiceEscolhido = -1;
+  revelacaoAtual = null;
+  pararTimer();
+  el.revealOverlay.classList.add('hidden');
+  el.finalOverlay.classList.add('hidden');
+  el.feedback.classList.add('hidden');
+  mostrarTela('screen-lobby');
+}
+
+el.createBtn.addEventListener('click', () => {
+  garantirAudio();
+  const dados = dadosJogador();
+  if (!dados) return;
+  enviarAcao('criarSala', dados, entrarNaTelaDeSala);
+});
+
+el.joinBtn.addEventListener('click', () => {
+  garantirAudio();
+  const dados = dadosJogador();
+  if (!dados) return;
+  const codigo = el.roomCode.value.trim().toUpperCase();
+  if (codigo.length !== 4) {
+    toast('Digite o código de 4 letras da sala.');
+    el.roomCode.focus();
+    return;
+  }
+  enviarAcao('entrarSala', { ...dados, codigo }, entrarNaTelaDeSala);
+});
+
+el.soundBtn.addEventListener('click', () => {
+  somAtivo = !somAtivo;
+  localStorage.setItem('quizSom', somAtivo ? 'on' : 'off');
+  if (somAtivo) garantirAudio();
+  atualizarBotaoSom();
+});
+
+el.nickname.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter') el.createBtn.click();
+});
+
+el.roomCode.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Enter') el.joinBtn.click();
+});
+
+el.roomCode.addEventListener('input', (evento) => {
+  evento.target.value = evento.target.value
+    .toUpperCase()
+    .replace(/[^A-Z]/g, '')
+    .slice(0, 4);
+});
+
+el.copyBtn.addEventListener('click', async () => {
+  const codigo = el.roomCodeDisplay.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(codigo);
+    toast('Código copiado! 🎉');
+  } catch (_erro) {
+    toast(`Código da sala: ${codigo}`);
+  }
+});
+
+el.startBtn.addEventListener('click', () => {
+  garantirAudio();
+  socket.emit('iniciarPartida');
+});
+
+el.againBtn.addEventListener('click', () => socket.emit('jogarNovamente'));
+
+function sairDaSala() {
+  socket.emit('sairSala');
+  estado = null;
+  pergunta = null;
+  respondeu = false;
+  revelacaoAtual = null;
+  pararTimer();
+  mostrarTela('screen-home');
+}
+
+el.leaveLobbyBtn.addEventListener('click', sairDaSala);
+el.leavePodiumBtn.addEventListener('click', sairDaSala);
+
+function renderListaJogadores(container, jogadores, fase) {
+  container.innerHTML = '';
+
+  jogadores.forEach((jogador) => {
+    const linha = document.createElement('div');
+    linha.className = 'player-row' + (jogador.id === socket.id ? ' is-me' : '');
+
+    const avatar = document.createElement('span');
+    avatar.className = 'player-avatar';
+    avatar.textContent = jogador.avatar;
+
+    const nome = document.createElement('span');
+    nome.className = 'player-name';
+    nome.textContent = jogador.nome;
+    if (estado && jogador.id === estado.hostId) {
+      const badge = document.createElement('span');
+      badge.className = 'badge-host';
+      badge.textContent = '👑 HOST';
+      nome.appendChild(badge);
+    }
+
+    const pontos = document.createElement('span');
+    pontos.className = 'player-score';
+    pontos.textContent = `${jogador.pontos} pts`;
+
+    linha.append(avatar, nome);
+
+    if (fase === 'quiz' || fase === 'final') {
+      const resposta = revelacaoAtual && revelacaoAtual.respostas
+        ? revelacaoAtual.respostas[jogador.id]
+        : null;
+
+      const status = document.createElement('span');
+      if (resposta) {
+        status.className = resposta.correto ? 'player-check order' : 'player-check wrong';
+        status.textContent = `${resposta.correto ? '✓' : '✗'} ${jogador.ordemResposta}º`;
+      } else if (jogador.respondido) {
+        status.className = 'player-check order';
+        status.textContent = `✓ ${jogador.ordemResposta}º`;
+      } else if (revelacaoAtual) {
+        status.className = 'player-check waiting';
+        status.textContent = '⏰';
+      } else {
+        status.className = 'player-check waiting';
+        status.textContent = '···';
+      }
+      linha.appendChild(status);
+    } else if (jogador.id === socket.id) {
+      const voce = document.createElement('span');
+      voce.className = 'player-check';
+      voce.textContent = 'você';
+      linha.appendChild(voce);
+    }
+
+    linha.appendChild(pontos);
+    container.appendChild(linha);
+  });
+}
+
+/* ---------- Confetes ---------- */
+
+const ctx = el.confettiCanvas.getContext ? el.confettiCanvas.getContext('2d') : null;
+let confetes = [];
+let confetiFrame = null;
+let inicioConfete = 0;
+
+function ajustarCanvas() {
+  const escala = Math.min(window.devicePixelRatio || 1, 2);
+  el.confettiCanvas.width = Math.floor(window.innerWidth * escala);
+  el.confettiCanvas.height = Math.floor(window.innerHeight * escala);
+  ctx.setTransform(escala, 0, 0, escala, 0, 0);
+}
+
+function criarConfete(x, y, explosao) {
+  return {
+    x,
+    y,
+    vx: explosao ? (Math.random() - 0.5) * 16 : (Math.random() - 0.5) * 2.4,
+    vy: explosao ? -(9 + Math.random() * 13) : 2 + Math.random() * 3.5,
+    gravidade: explosao ? 0.45 : 0.055,
+    tamanho: 5 + Math.random() * 8,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.32,
+    cor: CORES_CONFETE[Math.floor(Math.random() * CORES_CONFETE.length)],
+    forma: Math.random() > 0.45 ? 'retangulo' : 'circulo'
+  };
+}
+
+function animarConfetes() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  confetes = confetes.filter((c) => c.y < window.innerHeight + 60);
+
+  confetes.forEach((c) => {
+    c.vy += c.gravidade;
+    c.vx *= 0.995;
+    c.x += c.vx;
+    c.y += c.vy;
+    c.rot += c.vr;
+
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.rotate(c.rot);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (window.innerHeight + 40 - c.y) / 130));
+    ctx.fillStyle = c.cor;
+
+    if (c.forma === 'retangulo') {
+      ctx.fillRect(-c.tamanho / 2, -c.tamanho / 3, c.tamanho, c.tamanho * 0.66);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, c.tamanho / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  });
+
+  if (confetes.length && Date.now() - inicioConfete < 9000) {
+    confetiFrame = requestAnimationFrame(animarConfetes);
+  } else {
+    pararConfetes();
+  }
+}
+
+function pararConfetes() {
+  if (confetiFrame) cancelAnimationFrame(confetiFrame);
+  confetiFrame = null;
+  confetes = [];
+  if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  el.confettiCanvas.classList.remove('visible');
+}
+
+function iniciarConfetes() {
+  if (!ctx) return;
+  pararConfetes();
+  ajustarCanvas();
+
+  const largura = window.innerWidth;
+  const altura = window.innerHeight;
+
+  for (let i = 0; i < 130; i++) {
+    confetes.push(criarConfete(Math.random() * largura, -Math.random() * altura * 0.8, false));
+  }
+  for (let i = 0; i < 70; i++) {
+    confetes.push(criarConfete(largura / 2 + (Math.random() - 0.5) * 150, altura * 0.72, true));
+  }
+
+  inicioConfete = Date.now();
+  el.confettiCanvas.classList.add('visible');
+  animarConfetes();
+}
+
+window.addEventListener('resize', () => {
+  if (confetiFrame && ctx) ajustarCanvas();
+});
+
+/* ---------- Conexão e rodadas ---------- */
+
+socket.on('connect', () => {
+  if (primeiraConexao) {
+    primeiraConexao = false;
+  } else {
+    toast('Reconectado ao servidor.');
+  }
+});
+
+socket.on('disconnect', () => toast('Conexão perdida com o servidor.'));
+socket.on('aviso', (mensagem) => toast(mensagem));
+
+socket.on('estadoSala', (novoEstado) => {
+  estado = novoEstado;
+  el.roomCodeDisplay.textContent = novoEstado.codigo;
+
+  const souHost = novoEstado.hostId === socket.id;
+  el.startBtn.classList.toggle('hidden', !(novoEstado.fase === 'lobby' && souHost));
+  el.lobbyWaiting.classList.toggle('hidden', !(novoEstado.fase === 'lobby' && !souHost));
+  el.againBtn.classList.toggle('hidden', !(novoEstado.fase === 'podium' && souHost));
+  el.podiumWaiting.classList.toggle('hidden', !(novoEstado.fase === 'podium' && !souHost));
+
+  const emPergunta = novoEstado.fase === 'quiz' || novoEstado.fase === 'final';
+  const respondidos = novoEstado.jogadores.filter((j) => j.respondido).length;
+  el.answeredCount.textContent = emPergunta
+    ? `${respondidos}/${novoEstado.jogadores.length} responderam`
+    : '0/0 responderam';
+
+  renderListaJogadores(el.lobbyPlayers, novoEstado.jogadores, novoEstado.fase);
+  renderListaJogadores(el.gamePlayers, novoEstado.jogadores, novoEstado.fase);
+});
+
+function iniciarTimer(duracao) {
+  pararTimer();
+  garantirAudio();
+  duracaoAtual = duracao;
+  const fim = Date.now() + duracao * 1000;
+
+  const atualizar = () => {
+    const agora = Date.now();
+    const restanteExato = Math.max(0, (fim - agora) / 1000);
+    const restante = Math.ceil(restanteExato);
+    const proporcao = restante / duracaoAtual;
+    const aviso = proporcao <= 0.5 && proporcao > 0.2;
+    const perigo = proporcao <= 0.2;
+
+    el.timerValue.textContent = String(restante);
+    el.timerBar.style.width = `${proporcao * 100}%`;
+
+    el.timerBar.classList.toggle('warning', aviso);
+    el.timerBar.classList.toggle('danger', perigo);
+    el.timerBox.classList.toggle('warning', aviso);
+    el.timerBox.classList.toggle('danger', perigo);
+
+    const chaveTick =
+      restanteExato <= 0
+        ? 'fim'
+        : restanteExato <= 5
+          ? `urgente-${Math.floor(restanteExato * 2)}`
+          : `suave-${Math.ceil(restanteExato)}`;
+
+    if (chaveTick !== ultimoTickChave) {
+      ultimoTickChave = chaveTick;
+      if (restanteExato > 0.12) {
+        tocarTick(restanteExato <= 5);
+      } else if (!tickFinalTocou) {
+        tickFinalTocou = true;
+        tocarFimTempo();
+      }
+    }
+
+    if (restante === 0) pararTimer();
+  };
+
+  atualizar();
+  timerId = setInterval(atualizar, 100);
+}
+
+function pararTimer() {
+  if (timerId) clearInterval(timerId);
+  timerId = null;
+  ultimoTickChave = null;
+  tickFinalTocou = false;
+}
+
+function destacarOpcoes(correta, escolha, acertou, respostas = {}, maisRapido = null) {
+  el.options.querySelectorAll('.option').forEach((botao, indice) => {
+    botao.disabled = true;
+    botao.classList.remove('correct', 'wrong', 'dimmed');
+
+    if (indice === correta) {
+      botao.classList.add('correct');
+    } else if (indice === escolha && !acertou) {
+      botao.classList.add('wrong');
+    } else {
+      botao.classList.add('dimmed');
+    }
+
+    const anterior = botao.querySelector('.answer-meta');
+    if (anterior) anterior.remove();
+
+    const meta = document.createElement('span');
+    meta.className = 'answer-meta';
+    const avatares = document.createElement('span');
+    avatares.className = 'answer-avatars';
+
+    Object.values(respostas)
+      .filter((resposta) => resposta.indice === indice)
+      .forEach((resposta, posicao) => {
+        const chip = document.createElement('span');
+        chip.className = 'answer-avatar';
+        chip.textContent = resposta.avatar;
+        chip.title = `${resposta.nome} escolheu esta opção`;
+        chip.style.animationDelay = `${posicao * 55}ms`;
+        avatares.appendChild(chip);
+      });
+
+    meta.appendChild(avatares);
+
+    let selo = null;
+    if (maisRapido && maisRapido.indice === indice) {
+      selo = document.createElement('span');
+      selo.className = 'fastest-badge';
+      selo.textContent = `⚡ ${maisRapido.avatar} ${maisRapido.nome} · ${maisRapido.tempoSegundos}s`;
+      meta.appendChild(selo);
+    }
+
+    if (avatares.children.length || selo) botao.appendChild(meta);
+  });
+}
+
+function responder(indice) {
+  if (respondeu || !pergunta) return;
+  respondeu = true;
+  indiceEscolhido = indice;
+
+  const botao = el.options.querySelector(`[data-index="${indice}"]`);
+  if (botao) botao.classList.add('clicked');
+
+  garantirAudio();
+  tocarClique();
+  socket.emit('responder', { indice });
+  el.options.querySelectorAll('.option').forEach((item) => (item.disabled = true));
+}
+
+socket.on('pergunta', (dados) => {
+  pergunta = dados;
+  respondeu = false;
+  indiceEscolhido = -1;
+  revelacaoAtual = null;
+  ultimoTickChave = null;
+  tickFinalTocou = false;
+
+  mostrarTela('screen-game');
+  el.revealOverlay.classList.add('hidden');
+  el.finalOverlay.classList.add('hidden');
+  el.feedback.classList.add('hidden');
+  el.feedback.textContent = '';
+  el.revealFastest.textContent = '';
+  el.revealFastest.classList.add('vazio');
+
+  const ehFinal = dados.fase === 'final';
+  el.phaseLabel.textContent = ehFinal
+    ? `🌎 FINAL · PERGUNTA ${dados.numero}/${dados.total} · PONTUAÇÃO DOBRO`
+    : `🧠 FASE 1 · RODADA ${dados.numero}/${dados.total}`;
+
+  el.questionCategory.innerHTML = '';
+  const icone = document.createElement('span');
+  icone.className = 'cat-icon';
+  icone.textContent = ICONES_CATEGORIA[dados.categoria] || '🎯';
+  const nomeCategoria = document.createElement('span');
+  nomeCategoria.textContent = ehFinal ? `FINAL · ${dados.categoria}` : dados.categoria;
+  el.questionCategory.append(icone, nomeCategoria);
+  el.questionCategory.classList.toggle('final', ehFinal);
+
+  el.multiplierBadge.textContent = ehFinal ? '💥 PONTUAÇÃO EM DOBRO' : 'PONTUAÇÃO NORMAL';
+  el.multiplierBadge.classList.toggle('dobra', ehFinal);
+
+  el.questionText.textContent = dados.texto;
+
+  el.options.innerHTML = '';
+  dados.opcoes.forEach((opcao, indice) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'option';
+    botao.dataset.index = String(indice);
+
+    const letra = document.createElement('span');
+    letra.className = 'letter';
+    letra.textContent = 'ABCD'[indice];
+
+    const texto = document.createElement('span');
+    texto.className = 'option-text';
+    texto.textContent = opcao;
+
+    botao.append(letra, texto);
+    botao.addEventListener('click', () => responder(indice));
+    el.options.appendChild(botao);
+  });
+
+  iniciarTimer(dados.duracao);
+});
+
+socket.on('revelar', (dados) => {
+  pararTimer();
+  garantirAudio();
+  revelacaoAtual = dados;
+
+  const minha = dados.respostas[socket.id];
+  const acertou = Boolean(minha && minha.correto);
+
+  destacarOpcoes(
+    dados.respostaCorreta,
+    indiceEscolhido,
+    acertou,
+    dados.respostas,
+    dados.maisRapido
+  );
+
+  if (minha) {
+    el.feedback.textContent = acertou
+      ? `🎉 Correto! +${minha.pontos} pontos · ${minha.ordem}º a responder`
+      : `😕 Incorreto! Você foi o ${minha.ordem}º. A resposta era: ${dados.textoCorreta}`;
+    el.feedback.className = 'feedback ' + (acertou ? 'ok' : 'fail');
+  } else {
+    el.feedback.textContent = `⏰ Tempo esgotado! A resposta era: ${dados.textoCorreta}`;
+    el.feedback.className = 'feedback fail';
+  }
+  el.feedback.classList.remove('hidden');
+
+  el.revealIcon.textContent = ICONES_CATEGORIA[pergunta && pergunta.categoria] || '🎯';
+  el.revealEyebrow.textContent = dados.motivo === 'todos' ? 'TODOS RESPONDERAM' : 'FIM DO TEMPO';
+  el.revealTitle.textContent = 'Resposta correta';
+  el.revealAnswer.textContent = dados.textoCorreta;
+
+  if (dados.maisRapido) {
+    el.revealFastest.textContent = `⚡ Mais rápido na certa: ${dados.maisRapido.avatar} ${dados.maisRapido.nome} · ${dados.maisRapido.tempoSegundos}s`;
+    el.revealFastest.classList.remove('vazio');
+  } else {
+    el.revealFastest.textContent = '😕 Ninguém acertou dessa vez';
+    el.revealFastest.classList.add('vazio');
+  }
+
+  el.revealOverlay.classList.remove('hidden');
+
+  if (acertou) tocarAcerto();
+  else tocarErro();
+
+  if (estado) renderListaJogadores(el.gamePlayers, estado.jogadores, estado.fase);
+});
+
+socket.on('faseFinal', () => {
+  pararTimer();
+  el.revealOverlay.classList.add('hidden');
+  el.finalOverlay.classList.remove('hidden');
+});
+
+function renderPodium(ranking) {
+  el.podium.innerHTML = '';
+
+  [0, 1, 2].forEach((posicao) => {
+    const jogador = ranking[posicao];
+    const bloco = document.createElement('div');
+    bloco.className = `podium-place ${['first', 'second', 'third'][posicao]}`;
+
+    const medalha = document.createElement('span');
+    medalha.className = 'medal';
+    medalha.textContent = MEDALHAS[posicao];
+
+    if (jogador) {
+      const avatar = document.createElement('span');
+      avatar.className = 'p-avatar';
+      avatar.textContent = jogador.avatar;
+
+      const nome = document.createElement('span');
+      nome.className = 'p-name';
+      nome.textContent = jogador.nome;
+
+      const pontos = document.createElement('span');
+      pontos.className = 'p-points';
+      pontos.textContent = `${jogador.pontos} pts`;
+
+      bloco.append(medalha, avatar, nome, pontos);
+    } else {
+      const vazio = document.createElement('span');
+      vazio.className = 'p-name muted';
+      vazio.textContent = '—';
+      bloco.append(medalha, vazio);
+    }
+
+    el.podium.appendChild(bloco);
+  });
+
+  el.fullRanking.innerHTML = '';
+  ranking.forEach((jogador, indice) => {
+    const linha = document.createElement('div');
+    linha.className = 'rank-row' + (jogador.id === socket.id ? ' is-me' : '');
+    linha.style.animationDelay = `${indice * 60}ms`;
+
+    const posicao = document.createElement('span');
+    posicao.className = 'position';
+    posicao.textContent = `${indice + 1}º`;
+
+    const avatar = document.createElement('span');
+    avatar.className = 'r-avatar';
+    avatar.textContent = jogador.avatar;
+
+    const nome = document.createElement('span');
+    nome.className = 'r-name';
+    nome.textContent = jogador.nome + (jogador.id === socket.id ? ' (você)' : '');
+
+    const pontos = document.createElement('span');
+    pontos.className = 'r-points';
+    pontos.textContent = `${jogador.pontos} pts`;
+
+    linha.append(posicao, avatar, nome, pontos);
+    el.fullRanking.appendChild(linha);
+  });
+}
+
+socket.on('podium', (dados) => {
+  pararTimer();
+  el.revealOverlay.classList.add('hidden');
+  el.finalOverlay.classList.add('hidden');
+  renderPodium(dados.ranking);
+  mostrarTela('screen-podium');
+  iniciarConfetes();
+});
+
+socket.on('voltarAoLobby', entrarNaTelaDeSala);
+
+renderAvatares();
+atualizarBotaoSom();
+mostrarTela('screen-home');

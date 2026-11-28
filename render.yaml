@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: quizzi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    # rootDirectory: quiz-multiplayer  # descomente se o repositório tiver a pasta pai como raiz
+    envVars:
+      - key: NODE_ENV
+        value: production

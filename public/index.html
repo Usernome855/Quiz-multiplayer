@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a1f" />
+    <meta name="description" content="quizzi — o party game de perguntas em tempo real. Crie uma sala e jogue com seus amigos!" />
+    <title>quizzi — party game de perguntas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <main id="app">
+      <!-- TELA INICIAL -->
+      <section class="screen active" id="screen-home">
+        <div class="headline">
+          <div class="logo-mark">🎯</div>
+          <p class="eyebrow">O PARTY GAME DAS PERGUNTAS</p>
+          <h1 class="brand">quiz<span>zi</span></h1>
+          <p class="subtitle">Crie uma sala, chame a galera e descubra quem manda no conhecimento.</p>
+        </div>
+
+        <div class="card home-card">
+          <label class="field-label" for="nickname">Como você se chama?</label>
+          <div class="nickname-row">
+            <div class="avatar-preview" id="avatarPreview" aria-hidden="true">🦊</div>
+            <input
+              id="nickname"
+              class="input"
+              type="text"
+              maxlength="16"
+              autocomplete="off"
+              placeholder="Digite seu apelido"
+            />
+          </div>
+
+          <label class="field-label">Escolha seu avatar</label>
+          <div class="avatar-picker" id="avatarPicker" role="group" aria-label="Escolha seu avatar"></div>
+
+          <div class="home-actions">
+            <button class="btn primary" id="createBtn" type="button">✨ Criar sala</button>
+            <div class="join-box">
+              <input
+                id="roomCode"
+                class="input code-input"
+                type="text"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="CÓDIGO"
+                aria-label="Código da sala"
+              />
+              <button class="btn secondary" id="joinBtn" type="button">Entrar</button>
+            </div>
+          </div>
+
+          <p class="hint">Dica: o código tem 4 letras. Quem cria a sala controla a partida.</p>
+        </div>
+
+        <div class="rules">
+          <div class="rule"><span>🧠</span><strong>5 rodadas</strong><p>temas sorteados</p></div>
+          <div class="rule"><span>⏱️</span><strong>15 segundos</strong><p>por pergunta</p></div>
+          <div class="rule"><span>💥</span><strong>Final em dobro</strong><p>3 perguntas decisivas</p></div>
+        </div>
+      </section>
+
+      <!-- LOBBY -->
+      <section class="screen" id="screen-lobby">
+        <div class="card lobby-card">
+          <div class="ticket">
+            <div>
+              <p class="eyebrow">CÓDIGO DA SALA</p>
+              <h2 class="room-code" id="roomCodeDisplay">----</h2>
+            </div>
+            <button class="btn ghost small" id="copyBtn" type="button">📋 Copiar</button>
+          </div>
+          <p class="lobby-tip">Mande o código para seus amigos. Eles entram sem precisar de link.</p>
+
+          <p class="section-label">Jogadores na sala</p>
+          <div class="players" id="lobbyPlayers"></div>
+
+          <div class="lobby-footer">
+            <button class="btn primary big hidden" id="startBtn" type="button">🚀 Iniciar partida</button>
+            <p class="muted hidden" id="lobbyWaiting">Aguardando o anfitrião iniciar a partida...</p>
+            <button class="btn ghost" id="leaveLobbyBtn" type="button">Sair da sala</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOGO -->
+      <section class="screen" id="screen-game">
+        <div class="game-layout">
+          <div class="quiz-main">
+            <header class="quiz-header">
+              <div class="phase-pill" id="phaseLabel">FASE 1 · RODADA 1/5</div>
+              <div class="timer-actions">
+                <button class="sound-btn" id="soundBtn" type="button" aria-label="Alternar efeitos sonoros" title="Alternar som">🔊</button>
+                <div class="timer" id="timerBox">
+                  <span class="timer-icon">⏱️</span>
+                  <span id="timerValue">15</span><small>s</small>
+                </div>
+              </div>
+            </header>
+            <div class="timer-track"><div class="timer-fill" id="timerBar"></div></div>
+
+            <div class="card question-card">
+              <div class="question-top">
+                <span class="category" id="questionCategory">Categoria</span>
+                <span class="multiplier" id="multiplierBadge">PONTUAÇÃO NORMAL</span>
+              </div>
+              <h2 id="questionText">Carregando pergunta...</h2>
+              <div class="options" id="options"></div>
+              <div class="feedback hidden" id="feedback"></div>
+            </div>
+          </div>
+
+          <aside class="card scoreboard">
+            <div class="scoreboard-head">
+              <h3>🏆 Placar</h3>
+              <div class="scoreboard-badges">
+                <span class="answered-count" id="answeredCount">0/0 responderam</span>
+                <span class="live-dot">AO VIVO</span>
+              </div>
+            </div>
+            <div class="players" id="gamePlayers"></div>
+            <p class="score-note">⚡ Acerte rápido: +10 pontos por segundo restante.</p>
+          </aside>
+        </div>
+
+        <div class="overlay hidden" id="revealOverlay">
+          <div class="overlay-card">
+            <div class="overlay-icon" id="revealIcon">🎯</div>
+            <p class="eyebrow" id="revealEyebrow">FIM DO TEMPO</p>
+            <h2 id="revealTitle">Resposta correta</h2>
+            <p class="reveal-answer" id="revealAnswer"></p>
+            <p class="reveal-fastest" id="revealFastest"></p>
+            <p class="muted">Próxima pergunta em instantes...</p>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="finalOverlay">
+          <div class="overlay-card final-card">
+            <div class="overlay-icon">🌎</div>
+            <p class="eyebrow">FASE FINAL</p>
+            <h2>Conhecimentos Gerais</h2>
+            <p>3 perguntas exclusivas valendo <strong>o dobro dos pontos</strong>.</p>
+            <p class="muted">A primeira pergunta começa já...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÓDIO -->
+      <section class="screen" id="screen-podium">
+        <div class="card podium-card">
+          <div class="trophy">🏆</div>
+          <p class="eyebrow">RESULTADO FINAL</p>
+          <h1 class="podium-title">Pódio</h1>
+          <div class="podium" id="podium"></div>
+
+          <h3 class="ranking-title">Classificação completa</h3>
+          <div class="full-ranking" id="fullRanking"></div>
+
+          <div class="lobby-footer">
+            <button class="btn primary big hidden" id="againBtn" type="button">🔁 Jogar novamente</button>
+            <p class="muted hidden" id="podiumWaiting">Aguardando o anfitrião jogar novamente...</p>
+            <button class="btn ghost" id="leavePodiumBtn" type="button">Sair da sala</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
