@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quiz-multiplayer-ih8x.onrender.com/sitemap.xml
