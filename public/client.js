@@ -81,6 +81,9 @@ const el = {
   revealAnswer: $('revealAnswer'),
   revealFastest: $('revealFastest'),
   phaseBanner: $('phaseBanner'),
+  phaseBannerIcon: $('phaseBannerIcon'),
+  phaseBannerEyebrow: $('phaseBannerEyebrow'),
+  phaseBannerText: $('phaseBannerText'),
   podium: $('podium'),
   fullRanking: $('fullRanking'),
   againBtn: $('againBtn'),
@@ -372,12 +375,13 @@ function renderCategoriasHome() {
 /* ---------- Temas ---------- */
 
 function aplicarTema(id) {
-  const temaId = TEMAS.some((tema) => tema.id === id) ? id : 'geral';
+  const temaId = id === 'caos' || TEMAS.some((tema) => tema.id === id) ? id : 'geral';
   document.body.dataset.tema = temaId;
 }
 
 function temaDaSala() {
-  if (estado && ['final', 'podium'].includes(estado.fase)) return 'geral';
+  if (estado && estado.fase === 'final') return 'caos';
+  if (estado && estado.fase === 'podium') return 'geral';
   return (estado && estado.tema) || 'geral';
 }
 
@@ -428,9 +432,13 @@ function renderTemas() {
     el.themeMenu.appendChild(botao);
   });
 
-  const atual = TEMAS.find((tema) => tema.id === vencedor) || TEMAS[TEMAS.length - 1];
   const totalVotos = Object.values(votos).reduce((soma, valor) => soma + (Number(valor) || 0), 0);
-  el.themeStatus.textContent = `Tema da partida: ${atual.icone} ${atual.nome} · ${totalVotos} voto${totalVotos === 1 ? '' : 's'}`;
+  if (vencedor === 'caos') {
+    el.themeStatus.textContent = '🔥 Modo Caos · Conhecimentos Gerais · 3 rodadas finais';
+  } else {
+    const atual = TEMAS.find((tema) => tema.id === vencedor) || TEMAS[TEMAS.length - 1];
+    el.themeStatus.textContent = `Tema da partida: ${atual.icone} ${atual.nome} · ${totalVotos} voto${totalVotos === 1 ? '' : 's'}`;
+  }
   aplicarTema(vencedor);
 }
 
@@ -915,7 +923,14 @@ function adicionarMarcaNoTimer(dados) {
   el.timerMarks.appendChild(marca);
 }
 
-function destacarOpcoes(correta, escolha, acertou, respostas = {}, maisRapido = null) {
+function destacarOpcoes(
+  correta,
+  escolha,
+  acertou,
+  respostas = {},
+  maisRapido = null,
+  segundoMaisRapido = null
+) {
   el.options.querySelectorAll('.option').forEach((botao, indice) => {
     botao.disabled = true;
     botao.classList.remove('correct', 'wrong', 'dimmed');
@@ -941,18 +956,22 @@ function destacarOpcoes(correta, escolha, acertou, respostas = {}, maisRapido = 
       .sort((a, b) => (a.ordem || 0) - (b.ordem || 0))
       .forEach((resposta, posicao) => {
         const ehMaisRapido = Boolean(maisRapido && maisRapido.id === resposta.id);
+        const ehSegundo = Boolean(
+          !ehMaisRapido && segundoMaisRapido && segundoMaisRapido.id === resposta.id
+        );
         const chip = document.createElement('span');
-        chip.className = `answer-avatar${ehMaisRapido ? ' is-fastest' : ''}`;
+        chip.className =
+          `answer-avatar${ehMaisRapido ? ' is-fastest' : ''}${ehSegundo ? ' is-second' : ''}`;
         chip.style.animationDelay = `${posicao * 55}ms`;
-        chip.title = `${resposta.nome} · ${resposta.tempoSegundos ?? '?'}s${
-          ehMaisRapido ? ' · mais rápido' : ''
+        chip.title = `${resposta.nome} · ${resposta.tempoSegundos ?? '?'}s · +${resposta.pontos ?? 0} pts${
+          ehMaisRapido ? ' · Faster' : ehSegundo ? ' · 2º mais rápido' : ''
         }`;
         chip.appendChild(criarAvatarGrafico(resposta.avatar));
 
-        if (ehMaisRapido) {
+        if (ehMaisRapido || ehSegundo) {
           const selo = document.createElement('span');
           selo.className = 'faster-label';
-          selo.textContent = 'Faster';
+          selo.textContent = ehMaisRapido ? 'Faster' : 'Second';
           chip.appendChild(selo);
         }
 
@@ -996,22 +1015,23 @@ socket.on('pergunta', (dados) => {
   el.revealFastest.innerHTML = '';
   el.revealFastest.classList.add('vazio');
 
-  const ehFinal = dados.fase === 'final';
-  el.phaseLabel.textContent = ehFinal
-    ? `🌎 FINAL · PERGUNTA ${dados.numero}/${dados.total} · PONTUAÇÃO DOBRO`
+  const modoCaos = Boolean(dados.modoCaos || dados.fase === 'final');
+  el.phaseLabel.textContent = modoCaos
+    ? `🔥 MODO CAOS · RODADA ${dados.numero}/${dados.total}`
     : `🧠 FASE 1 · RODADA ${dados.numero}/${dados.total}`;
 
   el.questionCategory.innerHTML = '';
   const icone = document.createElement('span');
   icone.className = 'cat-icon';
-  icone.textContent = ICONES_CATEGORIA[dados.categoria] || '🎯';
+  icone.textContent = modoCaos ? '🔥' : ICONES_CATEGORIA[dados.categoria] || '🎯';
   const nomeCategoria = document.createElement('span');
-  nomeCategoria.textContent = ehFinal ? `FINAL · ${dados.categoria}` : dados.categoria;
+  nomeCategoria.textContent = modoCaos ? `MODO CAOS · ${dados.categoria}` : dados.categoria;
   el.questionCategory.append(icone, nomeCategoria);
-  el.questionCategory.classList.toggle('final', ehFinal);
+  el.questionCategory.classList.toggle('final', modoCaos);
 
-  el.multiplierBadge.textContent = ehFinal ? '💥 PONTUAÇÃO EM DOBRO' : 'PONTUAÇÃO NORMAL';
-  el.multiplierBadge.classList.toggle('dobra', ehFinal);
+  el.multiplierBadge.textContent = modoCaos ? '🔥 CONHECIMENTOS GERAIS' : '10 PTS POR ACERTO';
+  el.multiplierBadge.classList.toggle('caos', modoCaos);
+  el.multiplierBadge.classList.toggle('dobra', false);
 
   el.questionText.textContent = dados.texto;
 
@@ -1051,12 +1071,13 @@ socket.on('revelar', (dados) => {
     indiceEscolhido,
     acertou,
     dados.respostas,
-    dados.maisRapido
+    dados.maisRapido,
+    dados.segundoMaisRapido
   );
 
   if (minha) {
     el.feedback.textContent = acertou
-      ? `🎉 Correto! +${minha.pontos} pontos · ${minha.ordem}º a responder`
+      ? `🎉 Correto! +${minha.pontos} pts${minha.bonus ? ' (com bônus de velocidade)' : ''} · ${minha.ordem}º a responder`
       : `😕 Incorreto! Você foi o ${minha.ordem}º. A resposta era: ${dados.textoCorreta}`;
     el.feedback.className = 'feedback ' + (acertou ? 'ok' : 'fail');
   } else {
@@ -1074,8 +1095,22 @@ socket.on('revelar', (dados) => {
   if (dados.maisRapido) {
     el.revealFastest.appendChild(criarAvatarGrafico(dados.maisRapido.avatar, 'fast-avatar'));
     const textoMaisRapido = document.createElement('span');
-    textoMaisRapido.textContent = `Faster · ${dados.maisRapido.nome} · ${dados.maisRapido.tempoSegundos}s`;
+    textoMaisRapido.textContent = `Faster · ${dados.maisRapido.nome} · +${dados.bonusFaster ?? 5} pts`;
     el.revealFastest.appendChild(textoMaisRapido);
+
+    if (dados.segundoMaisRapido) {
+      const separador = document.createElement('span');
+      separador.className = 'reveal-fastest-sep';
+      separador.textContent = '•';
+      el.revealFastest.appendChild(separador);
+      el.revealFastest.appendChild(
+        criarAvatarGrafico(dados.segundoMaisRapido.avatar, 'fast-avatar')
+      );
+      const textoSegundo = document.createElement('span');
+      textoSegundo.textContent = `2º · ${dados.segundoMaisRapido.nome} · +${dados.bonusSegundo ?? 3} pts`;
+      el.revealFastest.appendChild(textoSegundo);
+    }
+
     el.revealFastest.classList.remove('vazio');
   } else {
     el.revealFastest.textContent = 'Ninguém acertou dessa vez';
@@ -1090,11 +1125,19 @@ socket.on('revelar', (dados) => {
   if (estado) renderListaJogadores(el.gamePlayers, estado.jogadores, estado.fase);
 });
 
-socket.on('faseFinal', () => {
+socket.on('faseFinal', (dados = {}) => {
   pararTimer();
-  aplicarTema('geral');
+  aplicarTema('caos');
   el.revealStrip.classList.add('hidden');
   el.timerMarks.innerHTML = '';
+  if (el.phaseBannerIcon) el.phaseBannerIcon.textContent = '🔥';
+  if (el.phaseBannerEyebrow) {
+    el.phaseBannerEyebrow.textContent =
+      dados.inicio && dados.fim ? `RODADAS ${dados.inicio}–${dados.fim}` : 'RETA FINAL';
+  }
+  if (el.phaseBannerText) {
+    el.phaseBannerText.textContent = `Modo Caos: ${dados.categoria || 'Conhecimentos Gerais'}!`;
+  }
   el.phaseBanner.classList.remove('hidden');
 });
 

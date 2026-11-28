@@ -143,6 +143,14 @@ body[data-tema="geral"] {
   --tema-glow-2: rgba(255, 107, 107, 0.26);
 }
 
+body[data-tema="caos"] {
+  --tema-1: #ff6b6b;
+  --tema-2: #ffd166;
+  --temoji: "🔥";
+  --tema-glow-1: rgba(255, 107, 107, 0.42);
+  --tema-glow-2: rgba(255, 209, 102, 0.32);
+}
+
 .aurora {
   position: fixed;
   inset: 0;
@@ -1283,9 +1291,16 @@ body[data-tema="geral"] {
   letter-spacing: 0.06em;
 }
 
-.multiplier.dobra {
+.multiplier.dobra,
+.multiplier.caos {
   background: var(--yellow-light);
   color: var(--coral-strong);
+}
+
+.multiplier.caos {
+  background: var(--coral);
+  color: #fff;
+  border-color: var(--ink);
 }
 
 #questionText {
@@ -1445,6 +1460,15 @@ body[data-tema="geral"] {
 .answer-avatar.is-fastest {
   transform: translateY(-4px) rotate(-6deg);
   box-shadow: 0 0 0 4px var(--yellow), 3px 3px 0 var(--ink);
+}
+
+.answer-avatar.is-second {
+  transform: translateY(-2px) rotate(4deg);
+  box-shadow: 0 0 0 3px var(--blue), 3px 3px 0 var(--ink);
+}
+
+.answer-avatar.is-second .faster-label {
+  background: var(--blue);
 }
 
 .faster-label {
@@ -1663,6 +1687,11 @@ body[data-tema="geral"] {
   padding: 3px 9px;
   background: var(--cream);
   color: #6d6b82;
+}
+
+.reveal-fastest-sep {
+  padding: 0 2px;
+  color: var(--coral-strong);
 }
 
 .fast-avatar {

@@ -2,1123 +2,4203 @@
   {
     "categoria": "História",
     "pergunta": "Em que ano começou a Revolução Francesa?",
-    "opcoes": ["1776", "1789", "1815", "1848"],
+    "opcoes": [
+      "1776",
+      "1789",
+      "1815",
+      "1848"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Quem foi o primeiro presidente do Brasil?",
-    "opcoes": ["Deodoro da Fonseca", "Floriano Peixoto", "Prudente de Morais", "Pedro Álvares Cabral"],
+    "opcoes": [
+      "Deodoro da Fonseca",
+      "Floriano Peixoto",
+      "Prudente de Morais",
+      "Pedro Álvares Cabral"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "História",
     "pergunta": "Qual civilização construiu as pirâmides de Gizé?",
-    "opcoes": ["Romanos", "Egípcios", "Gregos", "Babilônios"],
+    "opcoes": [
+      "Romanos",
+      "Egípcios",
+      "Gregos",
+      "Babilônios"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Em que ano Pedro Álvares Cabral chegou ao território que hoje é o Brasil?",
-    "opcoes": ["1492", "1500", "1532", "1822"],
+    "opcoes": [
+      "1492",
+      "1500",
+      "1532",
+      "1822"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Quem proclamou a Independência do Brasil em 7 de setembro de 1822?",
-    "opcoes": ["Dom Pedro I", "Dom João VI", "Tiradentes", "Simón Bolívar"],
+    "opcoes": [
+      "Dom Pedro I",
+      "Dom João VI",
+      "Tiradentes",
+      "Simón Bolívar"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "História",
     "pergunta": "Em que ano caiu o Muro de Berlim?",
-    "opcoes": ["1961", "1989", "1991", "2001"],
+    "opcoes": [
+      "1961",
+      "1989",
+      "1991",
+      "2001"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Qual imperador romano ordenou o início da construção do Coliseu?",
-    "opcoes": ["Nero", "Vespasiano", "Júlio César", "Adriano"],
+    "opcoes": [
+      "Nero",
+      "Vespasiano",
+      "Júlio César",
+      "Adriano"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Qual tratado encerrou oficialmente a Primeira Guerra Mundial?",
-    "opcoes": ["Tratado de Versalhes", "Tratado de Tordesilhas", "Tratado de Utrecht", "Acordo de Munique"],
+    "opcoes": [
+      "Tratado de Versalhes",
+      "Tratado de Tordesilhas",
+      "Tratado de Utrecht",
+      "Acordo de Munique"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "História",
     "pergunta": "Em qual século começou a Revolução Industrial na Inglaterra?",
-    "opcoes": ["Século XVI", "Século XVII", "Século XVIII", "Século XIX"],
+    "opcoes": [
+      "Século XVI",
+      "Século XVII",
+      "Século XVIII",
+      "Século XIX"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Ciência",
     "pergunta": "Qual é a unidade de força no Sistema Internacional de Unidades?",
-    "opcoes": ["Joule", "Newton", "Watt", "Pascal"],
+    "opcoes": [
+      "Joule",
+      "Newton",
+      "Watt",
+      "Pascal"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Quantos planetas oficiais compõem o Sistema Solar segundo a União Astronômica Internacional?",
-    "opcoes": ["7", "8", "9", "10"],
+    "opcoes": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Qual é o símbolo químico do ouro?",
-    "opcoes": ["Ag", "Au", "Fe", "Cu"],
+    "opcoes": [
+      "Ag",
+      "Au",
+      "Fe",
+      "Cu"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Qual é a velocidade aproximada da luz no vácuo?",
-    "opcoes": ["150.000 km/s", "300.000 km/s", "3.000 km/s", "1.000.000 km/s"],
+    "opcoes": [
+      "150.000 km/s",
+      "300.000 km/s",
+      "3.000 km/s",
+      "1.000.000 km/s"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Qual parte da célula eucariótica contém o material genético?",
-    "opcoes": ["Ribossomo", "Núcleo", "Mitocôndria", "Lisossomo"],
+    "opcoes": [
+      "Ribossomo",
+      "Núcleo",
+      "Mitocôndria",
+      "Lisossomo"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Quem formulou a teoria da relatividade?",
-    "opcoes": ["Isaac Newton", "Albert Einstein", "Galileu Galilei", "Niels Bohr"],
+    "opcoes": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Galileu Galilei",
+      "Niels Bohr"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Qual gás é o mais abundante na atmosfera terrestre?",
-    "opcoes": ["Oxigênio", "Nitrogênio", "Dióxido de carbono", "Hélio"],
+    "opcoes": [
+      "Oxigênio",
+      "Nitrogênio",
+      "Dióxido de carbono",
+      "Hélio"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Ciência",
     "pergunta": "Qual valor de pH é considerado neutro em soluções aquosas a 25 °C?",
-    "opcoes": ["0", "5", "7", "14"],
+    "opcoes": [
+      "0",
+      "5",
+      "7",
+      "14"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Ciência",
     "pergunta": "Como se chama o processo pelo qual as plantas produzem alimento usando luz solar?",
-    "opcoes": ["Respiração celular", "Fotossíntese", "Fermentação", "Transpiração"],
+    "opcoes": [
+      "Respiração celular",
+      "Fotossíntese",
+      "Fermentação",
+      "Transpiração"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Games",
     "pergunta": "Qual empresa criou a franquia Mario?",
-    "opcoes": ["Sega", "Nintendo", "Sony", "Microsoft"],
+    "opcoes": [
+      "Sega",
+      "Nintendo",
+      "Sony",
+      "Microsoft"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Games",
     "pergunta": "Em qual série de jogos o personagem Link é o protagonista?",
-    "opcoes": ["The Legend of Zelda", "Final Fantasy", "Pokémon", "Minecraft"],
+    "opcoes": [
+      "The Legend of Zelda",
+      "Final Fantasy",
+      "Pokémon",
+      "Minecraft"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Games",
     "pergunta": "Qual dragão é o antagonista final da dimensão The End em Minecraft?",
-    "opcoes": ["Ender Dragon", "Wither", "Elder Dragon", "Ghast"],
+    "opcoes": [
+      "Ender Dragon",
+      "Wither",
+      "Elder Dragon",
+      "Ghast"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Games",
     "pergunta": "Em que ano o primeiro console PlayStation foi lançado no Japão?",
-    "opcoes": ["1994", "1995", "1996", "1998"],
+    "opcoes": [
+      "1994",
+      "1995",
+      "1996",
+      "1998"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Games",
     "pergunta": "Quem é o criador da franquia Pokémon?",
-    "opcoes": ["Shigeru Miyamoto", "Satoshi Tajiri", "Hideo Kojima", "Masahiro Sakurai"],
+    "opcoes": [
+      "Shigeru Miyamoto",
+      "Satoshi Tajiri",
+      "Hideo Kojima",
+      "Masahiro Sakurai"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Games",
     "pergunta": "Em qual jogo o personagem Kratos é o protagonista?",
-    "opcoes": ["God of War", "Assassin's Creed", "Dark Souls", "Portal"],
+    "opcoes": [
+      "God of War",
+      "Assassin's Creed",
+      "Dark Souls",
+      "Portal"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Games",
     "pergunta": "Qual é o gênero do jogo Tetris?",
-    "opcoes": ["Corrida", "Puzzle", "FPS", "RPG"],
+    "opcoes": [
+      "Corrida",
+      "Puzzle",
+      "FPS",
+      "RPG"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Games",
     "pergunta": "Qual empresa desenvolveu o jogo Fortnite?",
-    "opcoes": ["Activision", "Epic Games", "Ubisoft", "Electronic Arts"],
+    "opcoes": [
+      "Activision",
+      "Epic Games",
+      "Ubisoft",
+      "Electronic Arts"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Quem dirigiu o filme Titanic, de 1997?",
-    "opcoes": ["Steven Spielberg", "James Cameron", "Christopher Nolan", "Ridley Scott"],
+    "opcoes": [
+      "Steven Spielberg",
+      "James Cameron",
+      "Christopher Nolan",
+      "Ridley Scott"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Em que ano estreou nos cinemas o filme Jurassic Park?",
-    "opcoes": ["1989", "1993", "1997", "2001"],
+    "opcoes": [
+      "1989",
+      "1993",
+      "1997",
+      "2001"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual ator interpretou Tony Stark / Iron Man nos filmes do Marvel Cinematic Universe?",
-    "opcoes": ["Chris Evans", "Robert Downey Jr.", "Mark Ruffalo", "Chris Hemsworth"],
+    "opcoes": [
+      "Chris Evans",
+      "Robert Downey Jr.",
+      "Mark Ruffalo",
+      "Chris Hemsworth"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Em qual cidade fictícia se passa a série animada Os Simpsons?",
-    "opcoes": ["Springfield", "Shelbyville", "Quahog", "South Park"],
+    "opcoes": [
+      "Springfield",
+      "Shelbyville",
+      "Quahog",
+      "South Park"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Quem criou a série Stranger Things?",
-    "opcoes": ["Matt Groening", "Irmãos Duffer", "David Chase", "J. J. Abrams"],
+    "opcoes": [
+      "Matt Groening",
+      "Irmãos Duffer",
+      "David Chase",
+      "J. J. Abrams"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual filme venceu o Oscar de melhor filme na cerimônia de 2020?",
-    "opcoes": ["1917", "Parasita", "Joker", "Era uma Vez em Hollywood"],
+    "opcoes": [
+      "1917",
+      "Parasita",
+      "Joker",
+      "Era uma Vez em Hollywood"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual detetive Benedict Cumberbatch interpreta na série da BBC?",
-    "opcoes": ["Sherlock Holmes", "James Bond", "Hercule Poirot", "Doctor Who"],
+    "opcoes": [
+      "Sherlock Holmes",
+      "James Bond",
+      "Hercule Poirot",
+      "Doctor Who"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual estúdio de animação produziu o filme Toy Story?",
-    "opcoes": ["Pixar", "DreamWorks", "Studio Ghibli", "Illumination"],
+    "opcoes": [
+      "Pixar",
+      "DreamWorks",
+      "Studio Ghibli",
+      "Illumination"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Esportes",
     "pergunta": "Quantos jogadores de cada equipe disputam uma partida de futebol?",
-    "opcoes": ["9", "10", "11", "12"],
+    "opcoes": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Esportes",
     "pergunta": "Com qual periodicidade são realizados os Jogos Olímpicos de Verão?",
-    "opcoes": ["A cada 2 anos", "A cada 3 anos", "A cada 4 anos", "A cada 5 anos"],
+    "opcoes": [
+      "A cada 2 anos",
+      "A cada 3 anos",
+      "A cada 4 anos",
+      "A cada 5 anos"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Esportes",
     "pergunta": "Qual seleção venceu a Copa do Mundo FIFA de 2002?",
-    "opcoes": ["Alemanha", "Brasil", "França", "Itália"],
+    "opcoes": [
+      "Alemanha",
+      "Brasil",
+      "França",
+      "Itália"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Esportes",
     "pergunta": "Qual esporte usa raquetes e uma bola amarela em uma quadra dividida por rede?",
-    "opcoes": ["Tênis", "Basquete", "Vôlei", "Handebol"],
+    "opcoes": [
+      "Tênis",
+      "Basquete",
+      "Vôlei",
+      "Handebol"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Esportes",
     "pergunta": "Quantos pontos vale um touchdown no futebol americano, sem contar a conversão?",
-    "opcoes": ["3", "6", "7", "1"],
+    "opcoes": [
+      "3",
+      "6",
+      "7",
+      "1"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Esportes",
     "pergunta": "Qual jogador brasileiro é o maior artilheiro da história das Copas do Mundo?",
-    "opcoes": ["Pelé", "Ronaldo Nazário", "Romário", "Neymar"],
+    "opcoes": [
+      "Pelé",
+      "Ronaldo Nazário",
+      "Romário",
+      "Neymar"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Esportes",
     "pergunta": "Quantas partidas são disputadas nas quartas de final de um mata-mata com 16 equipes?",
-    "opcoes": ["2", "4", "8", "16"],
+    "opcoes": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Esportes",
     "pergunta": "Qual modalidade olímpica é conhecida como a rainha dos esportes?",
-    "opcoes": ["Natação", "Atletismo", "Ginástica", "Ciclismo"],
+    "opcoes": [
+      "Natação",
+      "Atletismo",
+      "Ginástica",
+      "Ciclismo"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual é o maior oceano da Terra?",
-    "opcoes": ["Oceano Atlântico", "Oceano Índico", "Oceano Pacífico", "Oceano Ártico"],
+    "opcoes": [
+      "Oceano Atlântico",
+      "Oceano Índico",
+      "Oceano Pacífico",
+      "Oceano Ártico"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual é a capital do Japão?",
-    "opcoes": ["Quioto", "Tóquio", "Osaka", "Seul"],
+    "opcoes": [
+      "Quioto",
+      "Tóquio",
+      "Osaka",
+      "Seul"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Quantos dias tem um ano bissexto?",
-    "opcoes": ["365", "366", "360", "367"],
+    "opcoes": [
+      "365",
+      "366",
+      "360",
+      "367"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual é a moeda oficial do Brasil?",
-    "opcoes": ["Dólar", "Real", "Euro", "Peso"],
+    "opcoes": [
+      "Dólar",
+      "Real",
+      "Euro",
+      "Peso"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual é o maior planeta do Sistema Solar?",
-    "opcoes": ["Saturno", "Júpiter", "Terra", "Netuno"],
+    "opcoes": [
+      "Saturno",
+      "Júpiter",
+      "Terra",
+      "Netuno"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual órgão do corpo humano bombeia sangue para todo o organismo?",
-    "opcoes": ["Pulmão", "Coração", "Fígado", "Rim"],
+    "opcoes": [
+      "Pulmão",
+      "Coração",
+      "Fígado",
+      "Rim"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Quantas cores tradicionalmente compõem o arco-íris?",
-    "opcoes": ["5", "6", "7", "8"],
+    "opcoes": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual é o idioma oficial do Brasil?",
-    "opcoes": ["Espanhol", "Português", "Inglês", "Francês"],
+    "opcoes": [
+      "Espanhol",
+      "Português",
+      "Inglês",
+      "Francês"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual é a capital da Austrália?",
-    "opcoes": ["Sydney", "Melbourne", "Camberra", "Perth"],
+    "opcoes": [
+      "Sydney",
+      "Melbourne",
+      "Camberra",
+      "Perth"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual montanha é a mais alta do mundo acima do nível do mar?",
-    "opcoes": ["K2", "Monte Everest", "Kangchenjunga", "Lhotse"],
+    "opcoes": [
+      "K2",
+      "Monte Everest",
+      "Kangchenjunga",
+      "Lhotse"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país é o maior em área territorial?",
-    "opcoes": ["Rússia", "Canadá", "China", "Estados Unidos"],
+    "opcoes": [
+      "Rússia",
+      "Canadá",
+      "China",
+      "Estados Unidos"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual rio atravessa o Egito e é vital para sua agricultura?",
-    "opcoes": ["Amazonas", "Ganges", "Nilo", "Danúbio"],
+    "opcoes": [
+      "Amazonas",
+      "Ganges",
+      "Nilo",
+      "Danúbio"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual é a capital do Canadá?",
-    "opcoes": ["Toronto", "Vancouver", "Montreal", "Ottawa"],
+    "opcoes": [
+      "Toronto",
+      "Vancouver",
+      "Montreal",
+      "Ottawa"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual continente abriga o deserto do Saara?",
-    "opcoes": ["Ásia", "Oceania", "América do Sul", "África"],
+    "opcoes": [
+      "Ásia",
+      "Oceania",
+      "América do Sul",
+      "África"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país é conhecido como Terra do Sol Nascente?",
-    "opcoes": ["Japão", "China", "Coreia do Sul", "Tailândia"],
+    "opcoes": [
+      "Japão",
+      "China",
+      "Coreia do Sul",
+      "Tailândia"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual é o ponto mais baixo da superfície terrestre?",
-    "opcoes": ["Vale da Morte", "Mar Morto", "Depressão de Afar", "Fossa das Marianas"],
+    "opcoes": [
+      "Vale da Morte",
+      "Mar Morto",
+      "Depressão de Afar",
+      "Fossa das Marianas"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Arte",
     "pergunta": "Quem pintou A Noite Estrelada?",
-    "opcoes": ["Pablo Picasso", "Vincent van Gogh", "Claude Monet", "Salvador Dalí"],
+    "opcoes": [
+      "Pablo Picasso",
+      "Vincent van Gogh",
+      "Claude Monet",
+      "Salvador Dalí"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual movimento buscava captar a luz e as cores em cenas cotidianas?",
-    "opcoes": ["Cubismo", "Surrealismo", "Impressionismo", "Barroco"],
+    "opcoes": [
+      "Cubismo",
+      "Surrealismo",
+      "Impressionismo",
+      "Barroco"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Arte",
     "pergunta": "Quem esculpiu a estátua David no Renascimento?",
-    "opcoes": ["Donatello", "Auguste Rodin", "Gian Lorenzo Bernini", "Michelangelo"],
+    "opcoes": [
+      "Donatello",
+      "Auguste Rodin",
+      "Gian Lorenzo Bernini",
+      "Michelangelo"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual destas obras famosas é de Pablo Picasso?",
-    "opcoes": ["Guernica", "A Noite Estrelada", "O Nascimento de Vênus", "Mona Lisa"],
+    "opcoes": [
+      "Guernica",
+      "A Noite Estrelada",
+      "O Nascimento de Vênus",
+      "Mona Lisa"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual técnica de pintura usa pigmentos misturados com gema de ovo?",
-    "opcoes": ["Aquarela", "Têmpera", "Pastel", "Fresco"],
+    "opcoes": [
+      "Aquarela",
+      "Têmpera",
+      "Pastel",
+      "Fresco"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Arte",
     "pergunta": "Em qual museu parisiense fica a Mona Lisa?",
-    "opcoes": ["Musée d'Orsay", "Centre Pompidou", "Louvre", "Petit Palais"],
+    "opcoes": [
+      "Musée d'Orsay",
+      "Centre Pompidou",
+      "Louvre",
+      "Petit Palais"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual movimento começou no Brasil com a Semana de Arte Moderna de 1922?",
-    "opcoes": ["Romantismo", "Neoclassicismo", "Gótico", "Modernismo"],
+    "opcoes": [
+      "Romantismo",
+      "Neoclassicismo",
+      "Gótico",
+      "Modernismo"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Arte",
     "pergunta": "Quem pintou O Nascimento de Vênus?",
-    "opcoes": ["Sandro Botticelli", "Leonardo da Vinci", "Rafael", "Tiziano"],
+    "opcoes": [
+      "Sandro Botticelli",
+      "Leonardo da Vinci",
+      "Rafael",
+      "Tiziano"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual cantora é conhecida como Rainha do Pop?",
-    "opcoes": ["Beyoncé", "Madonna", "Taylor Swift", "Rihanna"],
+    "opcoes": [
+      "Beyoncé",
+      "Madonna",
+      "Taylor Swift",
+      "Rihanna"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual ator interpretou James Bond em Casino Royale?",
-    "opcoes": ["Daniel Craig", "Pierce Brosnan", "Roger Moore", "Sean Connery"],
+    "opcoes": [
+      "Daniel Craig",
+      "Pierce Brosnan",
+      "Roger Moore",
+      "Sean Connery"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual apresentadora comandou o Xou da Xuxa?",
-    "opcoes": ["Angélica", "Marília Gabriela", "Xuxa Meneghel", "Hebe Camargo"],
+    "opcoes": [
+      "Angélica",
+      "Marília Gabriela",
+      "Xuxa Meneghel",
+      "Hebe Camargo"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual jogador de futebol é apelidado de CR7?",
-    "opcoes": ["Lionel Messi", "Neymar", "Cristiano Ronaldo", "Kylian Mbappé"],
+    "opcoes": [
+      "Lionel Messi",
+      "Neymar",
+      "Cristiano Ronaldo",
+      "Kylian Mbappé"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual atriz interpretou Hermione Granger nos filmes de Harry Potter?",
-    "opcoes": ["Emma Watson", "Keira Knightley", "Anne Hathaway", "Scarlett Johansson"],
+    "opcoes": [
+      "Emma Watson",
+      "Keira Knightley",
+      "Anne Hathaway",
+      "Scarlett Johansson"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual artista gravou a música Despacito?",
-    "opcoes": ["Enrique Iglesias", "Shakira", "Luis Fonsi", "Maluma"],
+    "opcoes": [
+      "Enrique Iglesias",
+      "Shakira",
+      "Luis Fonsi",
+      "Maluma"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual atriz interpretou Eleven em Stranger Things?",
-    "opcoes": ["Millie Bobby Brown", "Finn Wolfhard", "Winona Ryder", "David Harbour"],
+    "opcoes": [
+      "Millie Bobby Brown",
+      "Finn Wolfhard",
+      "Winona Ryder",
+      "David Harbour"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual é o nome de nascimento de Freddie Mercury?",
-    "opcoes": ["Brian May", "Roger Taylor", "John Deacon", "Farrokh Bulsara"],
+    "opcoes": [
+      "Brian May",
+      "Roger Taylor",
+      "John Deacon",
+      "Farrokh Bulsara"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual animal é o protagonista do meme Doge?",
-    "opcoes": ["Gato", "Cachorro Shiba Inu", "Raposa", "Coala"],
+    "opcoes": [
+      "Gato",
+      "Cachorro Shiba Inu",
+      "Raposa",
+      "Coala"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual música ficou famosa no meme Rickroll?",
-    "opcoes": ["Never Gonna Give You Up", "Baby Shark", "Gangnam Style", "Despacito"],
+    "opcoes": [
+      "Never Gonna Give You Up",
+      "Baby Shark",
+      "Gangnam Style",
+      "Despacito"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual jogo popularizou o termo sus na internet?",
-    "opcoes": ["Minecraft", "Among Us", "Fortnite", "Roblox"],
+    "opcoes": [
+      "Minecraft",
+      "Among Us",
+      "Fortnite",
+      "Roblox"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual desafio viral usava um balde de água gelada?",
-    "opcoes": ["Harlem Shake", "Planking", "Ice Bucket Challenge", "Mannequin Challenge"],
+    "opcoes": [
+      "Harlem Shake",
+      "Planking",
+      "Ice Bucket Challenge",
+      "Mannequin Challenge"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual gato famoso da internet ficou conhecido pela expressão sempre irritada?",
-    "opcoes": ["Grumpy Cat", "Garfield", "Tom", "Hello Kitty"],
+    "opcoes": [
+      "Grumpy Cat",
+      "Garfield",
+      "Tom",
+      "Hello Kitty"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual rede social popularizou os vídeos curtos de dança que viraram memes?",
-    "opcoes": ["TikTok", "LinkedIn", "Pinterest", "Reddit"],
+    "opcoes": [
+      "TikTok",
+      "LinkedIn",
+      "Pinterest",
+      "Reddit"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "O que significa LOL na linguagem da internet?",
-    "opcoes": ["Lots of Love", "Laughing Out Loud", "Leave on Line", "Lost on Line"],
+    "opcoes": [
+      "Lots of Love",
+      "Laughing Out Loud",
+      "Leave on Line",
+      "Lost on Line"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual personagem dos Simpsons ficou famoso pelo grito D'oh!",
-    "opcoes": ["Marge", "Bart Simpson", "Mr. Burns", "Homer Simpson"],
+    "opcoes": [
+      "Marge",
+      "Bart Simpson",
+      "Mr. Burns",
+      "Homer Simpson"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual ator foi cotado para interpretar Harry Potter antes de Daniel Radcliffe ficar com o papel?",
-    "opcoes": ["Elijah Wood", "Tom Felton", "Matthew Lewis", "Rupert Grint"],
+    "opcoes": [
+      "Elijah Wood",
+      "Tom Felton",
+      "Matthew Lewis",
+      "Rupert Grint"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual filme de Christopher Nolan usou um avião de verdade em uma cena de explosão?",
-    "opcoes": ["Inception", "Tenet", "Interstellar", "Dunkirk"],
+    "opcoes": [
+      "Inception",
+      "Tenet",
+      "Interstellar",
+      "Dunkirk"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual série clássica quase foi cancelada, mas voltou depois de uma campanha de fãs?",
-    "opcoes": ["Friends", "The Office", "Star Trek: The Original Series", "Breaking Bad"],
+    "opcoes": [
+      "Friends",
+      "The Office",
+      "Star Trek: The Original Series",
+      "Breaking Bad"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual continuação da Pixar foi quase descartada e reconstruída pouco antes da estreia?",
-    "opcoes": ["Finding Nemo", "Up", "WALL·E", "Toy Story 2"],
+    "opcoes": [
+      "Finding Nemo",
+      "Up",
+      "WALL·E",
+      "Toy Story 2"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual ator voltou a interpretar Batman em The Flash, quatro décadas depois do filme de 1989?",
-    "opcoes": ["Christian Bale", "Ben Affleck", "Robert Pattinson", "Michael Keaton"],
+    "opcoes": [
+      "Christian Bale",
+      "Ben Affleck",
+      "Robert Pattinson",
+      "Michael Keaton"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual recurso caseiro criou as ondulações na água do copo na cena famosa de Jurassic Park?",
-    "opcoes": ["Um alto-falante vibrando sob o copo", "Um ventilador industrial", "Gelo seco", "Um drone"],
+    "opcoes": [
+      "Um alto-falante vibrando sob o copo",
+      "Um ventilador industrial",
+      "Gelo seco",
+      "Um drone"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual ator quebrou o dedo do pé ao chutar um capacete durante as gravações de O Senhor dos Anéis?",
-    "opcoes": ["Sean Astin", "Elijah Wood", "Viggo Mortensen", "Orlando Bloom"],
+    "opcoes": [
+      "Sean Astin",
+      "Elijah Wood",
+      "Viggo Mortensen",
+      "Orlando Bloom"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual código aparece escondido em praticamente todo filme da Pixar como homenagem à escola de animação?",
-    "opcoes": ["B112", "C114", "A113", "D115"],
+    "opcoes": [
+      "B112",
+      "C114",
+      "A113",
+      "D115"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual veículo aparece escondido em quase todos os filmes da Pixar?",
-    "opcoes": ["Um táxi amarelo", "Um ônibus escolar", "Um caminhão de sorvete", "O caminhão da Pizza Planet"],
+    "opcoes": [
+      "Um táxi amarelo",
+      "Um ônibus escolar",
+      "Um caminhão de sorvete",
+      "O caminhão da Pizza Planet"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Filmes e Séries",
     "pergunta": "Qual série norte-americana foi uma das primeiras a ser filmada com plateia ao vivo em 1951?",
-    "opcoes": ["The Honeymooners", "I Love Lucy", "Friends", "Leave It to Beaver"],
+    "opcoes": [
+      "The Honeymooners",
+      "I Love Lucy",
+      "Friends",
+      "Leave It to Beaver"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Arte",
     "pergunta": "Quem roubou a Mona Lisa do Louvre em 1911?",
-    "opcoes": ["Um visitante armado", "Um funcionário do próprio museu", "Um restaurador de arte", "Um turista distraído"],
+    "opcoes": [
+      "Um visitante armado",
+      "Um funcionário do próprio museu",
+      "Um restaurador de arte",
+      "Um turista distraído"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual obra de Marcel Duchamp transformou um urinol em arte e chocou o mundo em 1917?",
-    "opcoes": ["O Grito", "Guernica", "A Fonte", "A Noite Estrelada"],
+    "opcoes": [
+      "O Grito",
+      "Guernica",
+      "A Fonte",
+      "A Noite Estrelada"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual escultor esculpiu a Pietà quando tinha apenas 24 anos?",
-    "opcoes": ["Gian Lorenzo Bernini", "Donatello", "Auguste Rodin", "Michelangelo"],
+    "opcoes": [
+      "Gian Lorenzo Bernini",
+      "Donatello",
+      "Auguste Rodin",
+      "Michelangelo"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual pintor ficou famoso por pingar tinta diretamente sobre a tela no chão?",
-    "opcoes": ["Jackson Pollock", "Mark Rothko", "Andy Warhol", "Salvador Dalí"],
+    "opcoes": [
+      "Jackson Pollock",
+      "Mark Rothko",
+      "Andy Warhol",
+      "Salvador Dalí"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual obra de Andy Warhol virou símbolo da arte pop com rostos em cores vibrantes?",
-    "opcoes": ["As Meninas", "O Grito", "A Noite Estrelada", "Marilyn Diptych"],
+    "opcoes": [
+      "As Meninas",
+      "O Grito",
+      "A Noite Estrelada",
+      "Marilyn Diptych"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual pintor espanhol criou As Meninas, um dos quadros mais estudados do mundo?",
-    "opcoes": ["Francisco Goya", "Diego Velázquez", "El Greco", "Pablo Picasso"],
+    "opcoes": [
+      "Francisco Goya",
+      "Diego Velázquez",
+      "El Greco",
+      "Pablo Picasso"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual pintor cortou parte da própria orelha em 1888?",
-    "opcoes": ["Paul Gauguin", "Édouard Manet", "Vincent van Gogh", "Henri de Toulouse-Lautrec"],
+    "opcoes": [
+      "Paul Gauguin",
+      "Édouard Manet",
+      "Vincent van Gogh",
+      "Henri de Toulouse-Lautrec"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual escultura de Auguste Rodin foi duramente criticada por parecer inacabada?",
-    "opcoes": ["O Pensador", "O Beijo", "Monumento a Balzac", "A Idade do Bronze"],
+    "opcoes": [
+      "O Pensador",
+      "O Beijo",
+      "Monumento a Balzac",
+      "A Idade do Bronze"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual forma de arte antiga decorava pisos e paredes com milhares de pedrinhas coloridas?",
-    "opcoes": ["Mosaico", "Fresco", "Gravura", "Aquarela"],
+    "opcoes": [
+      "Mosaico",
+      "Fresco",
+      "Gravura",
+      "Aquarela"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Arte",
     "pergunta": "Qual cidade abriga o museu dedicado exclusivamente a Vincent van Gogh?",
-    "opcoes": ["Paris", "Nova York", "Berlim", "Amsterdam"],
+    "opcoes": [
+      "Paris",
+      "Nova York",
+      "Berlim",
+      "Amsterdam"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual cantora começou em um girl group antes de seguir carreira solo?",
-    "opcoes": ["Rihanna", "Taylor Swift", "Beyoncé", "Lady Gaga"],
+    "opcoes": [
+      "Rihanna",
+      "Taylor Swift",
+      "Beyoncé",
+      "Lady Gaga"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual ator contou que baseou Jack Sparrow no estilo do guitarrista Keith Richards?",
-    "opcoes": ["Orlando Bloom", "Johnny Depp", "Brad Pitt", "Javier Bardem"],
+    "opcoes": [
+      "Orlando Bloom",
+      "Johnny Depp",
+      "Brad Pitt",
+      "Javier Bardem"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual apresentadora presenteou toda a plateia com um carro em um episódio histórico?",
-    "opcoes": ["Ellen DeGeneres", "Tyra Banks", "Dr. Phil", "Oprah Winfrey"],
+    "opcoes": [
+      "Ellen DeGeneres",
+      "Tyra Banks",
+      "Dr. Phil",
+      "Oprah Winfrey"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual ator foi o primeiro a interpretar James Bond nos cinemas?",
-    "opcoes": ["Sean Connery", "Roger Moore", "Pierce Brosnan", "Daniel Craig"],
+    "opcoes": [
+      "Sean Connery",
+      "Roger Moore",
+      "Pierce Brosnan",
+      "Daniel Craig"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual cantor é conhecido mundialmente como o Rei do Pop?",
-    "opcoes": ["Prince", "Michael Jackson", "Elvis Presley", "Freddie Mercury"],
+    "opcoes": [
+      "Prince",
+      "Michael Jackson",
+      "Elvis Presley",
+      "Freddie Mercury"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual atriz treinou com arco e flecha para interpretar a Mulher-Maravilha?",
-    "opcoes": ["Brie Larson", "Margot Robbie", "Gal Gadot", "Scarlett Johansson"],
+    "opcoes": [
+      "Brie Larson",
+      "Margot Robbie",
+      "Gal Gadot",
+      "Scarlett Johansson"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual apresentador brasileiro virou sinônimo da frase 'é uma pegadinha do Mallandro'?",
-    "opcoes": ["Gugu Liberato", "Silvio Santos", "Angélica", "Sérgio Mallandro"],
+    "opcoes": [
+      "Gugu Liberato",
+      "Silvio Santos",
+      "Angélica",
+      "Sérgio Mallandro"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual jogadora é a maior goleadora da história da seleção brasileira feminina?",
-    "opcoes": ["Marta", "Cristiane", "Formiga", "Andressa"],
+    "opcoes": [
+      "Marta",
+      "Cristiane",
+      "Formiga",
+      "Andressa"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual comediante e humorista político chegou a ser eleito senador nos Estados Unidos?",
-    "opcoes": ["Jon Stewart", "Stephen Colbert", "Al Franken", "Jimmy Fallon"],
+    "opcoes": [
+      "Jon Stewart",
+      "Stephen Colbert",
+      "Al Franken",
+      "Jimmy Fallon"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Celebridades",
     "pergunta": "Qual atriz mirim recebeu um Oscar honorário aos 6 anos de idade?",
-    "opcoes": ["Jodie Foster", "Drew Barrymore", "Macaulay Culkin", "Shirley Temple"],
+    "opcoes": [
+      "Jodie Foster",
+      "Drew Barrymore",
+      "Macaulay Culkin",
+      "Shirley Temple"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "História",
     "pergunta": "Qual faraó ficou famoso por ter seu túmulo descoberto praticamente intacto em 1922?",
-    "opcoes": ["Ramsés II", "Cleópatra", "Akhenaton", "Tutancâmon"],
+    "opcoes": [
+      "Ramsés II",
+      "Cleópatra",
+      "Akhenaton",
+      "Tutancâmon"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "História",
     "pergunta": "Qual cidade romana foi soterrada por um vulcão e redescoberta séculos depois?",
-    "opcoes": ["Cartago", "Tróia", "Pompeia", "Petra"],
+    "opcoes": [
+      "Cartago",
+      "Tróia",
+      "Pompeia",
+      "Petra"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "História",
     "pergunta": "Qual conflito de 1896 terminou depois de apenas 38 minutos?",
-    "opcoes": ["Guerra do Ópio", "Guerra de Zanzibar", "Guerra das Rosas", "Guerra dos Cem Anos"],
+    "opcoes": [
+      "Guerra do Ópio",
+      "Guerra de Zanzibar",
+      "Guerra das Rosas",
+      "Guerra dos Cem Anos"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Qual navegador nórdico chegou à América cerca de 500 anos antes de Cristóvão Colombo?",
-    "opcoes": ["Leif Erikson", "Marco Polo", "Vasco da Gama", "Fernão de Magalhães"],
+    "opcoes": [
+      "Leif Erikson",
+      "Marco Polo",
+      "Vasco da Gama",
+      "Fernão de Magalhães"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "História",
     "pergunta": "Qual rainha da Inglaterra foi decapitada por ordem do próprio marido?",
-    "opcoes": ["Catarina de Aragão", "Maria Stuart", "Ana Bolena", "Elizabeth I"],
+    "opcoes": [
+      "Catarina de Aragão",
+      "Maria Stuart",
+      "Ana Bolena",
+      "Elizabeth I"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "História",
     "pergunta": "Qual matemático grego foi morto por um soldado romano durante o cerco de Siracusa?",
-    "opcoes": ["Arquimedes", "Euclides", "Pitágoras", "Hipócrates"],
+    "opcoes": [
+      "Arquimedes",
+      "Euclides",
+      "Pitágoras",
+      "Hipócrates"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "História",
     "pergunta": "Qual rei da Inglaterra foi decapitado em 1649 após uma guerra civil?",
-    "opcoes": ["Henrique VIII", "Eduardo III", "João Sem Terra", "Carlos I"],
+    "opcoes": [
+      "Henrique VIII",
+      "Eduardo III",
+      "João Sem Terra",
+      "Carlos I"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "História",
     "pergunta": "Qual tratado de 1494 dividiu as terras descobertas entre Espanha e Portugal?",
-    "opcoes": ["Tratado de Versalhes", "Tratado de Tordesilhas", "Tratado de Utrecht", "Acordo de Munique"],
+    "opcoes": [
+      "Tratado de Versalhes",
+      "Tratado de Tordesilhas",
+      "Tratado de Utrecht",
+      "Acordo de Munique"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "História",
     "pergunta": "Qual sacerdotisa grega falava em nome de Apolo e influenciava decisões políticas?",
-    "opcoes": ["Sibila", "Vestal", "Pítia", "Druidesa"],
+    "opcoes": [
+      "Sibila",
+      "Vestal",
+      "Pítia",
+      "Druidesa"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "História",
     "pergunta": "Qual inventor chinês criou um aparelho com dragões que soltavam bolas para detectar terremotos?",
-    "opcoes": ["Shen Kuo", "Cai Lun", "Bi Sheng", "Zhang Heng"],
+    "opcoes": [
+      "Shen Kuo",
+      "Cai Lun",
+      "Bi Sheng",
+      "Zhang Heng"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país do Sudeste Asiático é conhecido como o arquipélago das mil ilhas?",
-    "opcoes": ["Filipinas", "Indonésia", "Noruega", "Maldivas"],
+    "opcoes": [
+      "Filipinas",
+      "Indonésia",
+      "Noruega",
+      "Maldivas"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual lago salgado é tão denso que permite flutuar sem esforço?",
-    "opcoes": ["Lago Titicaca", "Lago Baikal", "Mar Morto", "Grande Lago Salgado"],
+    "opcoes": [
+      "Lago Titicaca",
+      "Lago Baikal",
+      "Mar Morto",
+      "Grande Lago Salgado"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual é o maior deserto do mundo se forem incluídas as regiões polares?",
-    "opcoes": ["Saara", "Gobi", "Atacama", "Antártida"],
+    "opcoes": [
+      "Saara",
+      "Gobi",
+      "Atacama",
+      "Antártida"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual rio europeu passa por mais capitais nacionais do que qualquer outro?",
-    "opcoes": ["Amazonas", "Danúbio", "Ganges", "Mississippi"],
+    "opcoes": [
+      "Amazonas",
+      "Danúbio",
+      "Ganges",
+      "Mississippi"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual montanha é o ponto mais alto da América do Sul?",
-    "opcoes": ["Aconcágua", "Denali", "Everest", "K2"],
+    "opcoes": [
+      "Aconcágua",
+      "Denali",
+      "Everest",
+      "K2"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual arquipélago ficou famoso por suas tartarugas gigantes e inspirou teorias de Darwin?",
-    "opcoes": ["Tahiti", "Havaí", "Madagascar", "Galápagos"],
+    "opcoes": [
+      "Tahiti",
+      "Havaí",
+      "Madagascar",
+      "Galápagos"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual cidade brasileira é cortada pela linha do Equador e tem um monumento marcando o ponto?",
-    "opcoes": ["Belém", "Macapá", "Santarém", "Manaus"],
+    "opcoes": [
+      "Belém",
+      "Macapá",
+      "Santarém",
+      "Manaus"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país possui o maior número de fusos horários oficiais?",
-    "opcoes": ["Rússia", "Estados Unidos", "China", "Canadá"],
+    "opcoes": [
+      "Rússia",
+      "Estados Unidos",
+      "China",
+      "Canadá"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual é a maior ilha do mundo, maior até que o estado de São Paulo?",
-    "opcoes": ["Nova Guiné", "Bornéu", "Madagascar", "Groenlândia"],
+    "opcoes": [
+      "Nova Guiné",
+      "Bornéu",
+      "Madagascar",
+      "Groenlândia"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país escandinavo é famoso por fiordes tão profundos que abrigam cidades inteiras?",
-    "opcoes": ["Noruega", "Islândia", "Suécia", "Finlândia"],
+    "opcoes": [
+      "Noruega",
+      "Islândia",
+      "Suécia",
+      "Finlândia"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual meme misturava uma cena de reality show com um gato sentado calmamente à mesa?",
-    "opcoes": ["Doge", "Dancing Baby", "Woman Yelling at a Cat", "Grumpy Cat"],
+    "opcoes": [
+      "Doge",
+      "Dancing Baby",
+      "Woman Yelling at a Cat",
+      "Grumpy Cat"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual meme clássico mostrava um bebê dançando em preto e branco antes de voltar à moda nos anos 2000?",
-    "opcoes": ["Dancing Baby", "Rickroll", "Chewbacca Mom", "Troll Face"],
+    "opcoes": [
+      "Dancing Baby",
+      "Rickroll",
+      "Chewbacca Mom",
+      "Troll Face"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual desenho simples de rosto com sorriso torto virou símbolo da ironia na internet?",
-    "opcoes": ["Pepe the Frog", "Troll Face", "Doge", "Grumpy Cat"],
+    "opcoes": [
+      "Pepe the Frog",
+      "Troll Face",
+      "Doge",
+      "Grumpy Cat"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual sapo antropomórfico se espalhou pelo mundo e apareceu até em protestos?",
-    "opcoes": ["Kermit", "Toad", "Pepe the Frog", "Frogger"],
+    "opcoes": [
+      "Kermit",
+      "Toad",
+      "Pepe the Frog",
+      "Frogger"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual meme mostrava um homem desviando o olhar enquanto a namorada olhava com raiva?",
-    "opcoes": ["Distracted Boyfriend", "Woman Yelling at a Cat", "Troll Face", "This Is Fine"],
+    "opcoes": [
+      "Distracted Boyfriend",
+      "Woman Yelling at a Cat",
+      "Troll Face",
+      "This Is Fine"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual rapper estampa o meme em que uma imagem aprova e a outra rejeita?",
-    "opcoes": ["Kanye West", "Drake", "Eminem", "Travis Scott"],
+    "opcoes": [
+      "Kanye West",
+      "Drake",
+      "Eminem",
+      "Travis Scott"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual meme mostra um cachorro calmamente sentado em uma sala que está pegando fogo?",
-    "opcoes": ["Doge", "Grumpy Cat", "This Is Fine", "Dancing Baby"],
+    "opcoes": [
+      "Doge",
+      "Grumpy Cat",
+      "This Is Fine",
+      "Dancing Baby"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual vídeo viral mostrava uma mãe rindo sem parar ao abrir um presente barulhento?",
-    "opcoes": ["Chewbacca Mom", "Dancing Baby", "Troll Face", "This Is Fine"],
+    "opcoes": [
+      "Chewbacca Mom",
+      "Dancing Baby",
+      "Troll Face",
+      "This Is Fine"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual frase de gato virou um dos primeiros grandes memes da internet com 'I can has...'?",
-    "opcoes": ["Rickroll", "I Can Has Cheezburger?", "Troll Face", "Doge"],
+    "opcoes": [
+      "Rickroll",
+      "I Can Has Cheezburger?",
+      "Troll Face",
+      "Doge"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Memes",
     "pergunta": "Qual desafio viral pedia que todos ficassem imóveis como estátuas enquanto a câmera passava?",
-    "opcoes": ["Mannequin Challenge", "Ice Bucket Challenge", "Harlem Shake", "Planking"],
+    "opcoes": [
+      "Mannequin Challenge",
+      "Ice Bucket Challenge",
+      "Harlem Shake",
+      "Planking"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual grupo de animais tem coração com quatro câmaras, como o dos humanos?",
-    "opcoes": ["Anfíbios", "Peixes", "Aves", "Lagartos"],
+    "opcoes": [
+      "Anfíbios",
+      "Peixes",
+      "Aves",
+      "Lagartos"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual item era tão valioso na antiguidade que chegou a funcionar como moeda?",
-    "opcoes": ["Pimenta", "Açúcar", "Café", "Sal"],
+    "opcoes": [
+      "Pimenta",
+      "Açúcar",
+      "Café",
+      "Sal"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual planeta tem um dia mais longo do que o próprio ano?",
-    "opcoes": ["Marte", "Vênus", "Júpiter", "Mercúrio"],
+    "opcoes": [
+      "Marte",
+      "Vênus",
+      "Júpiter",
+      "Mercúrio"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual documento medieval de 1215 limitou o poder do rei da Inglaterra?",
-    "opcoes": ["Declaração da Independência", "Constituição de 1988", "Tratado de Versalhes", "Magna Carta"],
+    "opcoes": [
+      "Declaração da Independência",
+      "Constituição de 1988",
+      "Tratado de Versalhes",
+      "Magna Carta"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual especiaria era chamada de ouro vermelho e valia mais que prata na Idade Média?",
-    "opcoes": ["Canela", "Cravo", "Pimenta-do-reino", "Açafrão"],
+    "opcoes": [
+      "Canela",
+      "Cravo",
+      "Pimenta-do-reino",
+      "Açafrão"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual número foi introduzido na Europa pelos matemáticos árabes e revolucionou a contagem?",
-    "opcoes": ["Um", "Zero", "Dez", "Cem"],
+    "opcoes": [
+      "Um",
+      "Zero",
+      "Dez",
+      "Cem"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual inventor popularizou a imprensa de tipos móveis na Europa no século XV?",
-    "opcoes": ["Leonardo da Vinci", "Johannes Gutenberg", "Galileu Galilei", "Isaac Newton"],
+    "opcoes": [
+      "Leonardo da Vinci",
+      "Johannes Gutenberg",
+      "Galileu Galilei",
+      "Isaac Newton"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual é a estrela mais próxima da Terra depois do Sol?",
-    "opcoes": ["Sirius", "Betelgeuse", "Polaris", "Próxima Centauri"],
+    "opcoes": [
+      "Sirius",
+      "Betelgeuse",
+      "Polaris",
+      "Próxima Centauri"
+    ],
     "respostaCorreta": 3
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual doença foi erradicada mundialmente e declarada eliminada pela OMS em 1980?",
-    "opcoes": ["Pólio", "Sarampo", "Varíola", "Cólera"],
+    "opcoes": [
+      "Pólio",
+      "Sarampo",
+      "Varíola",
+      "Cólera"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Conhecimentos Gerais",
     "pergunta": "Qual invenção de uso diário surgiu acidentalmente de uma cola que não grudava direito?",
-    "opcoes": ["Post-it", "Micro-ondas", "Teflon", "Velcro"],
+    "opcoes": [
+      "Post-it",
+      "Micro-ondas",
+      "Teflon",
+      "Velcro"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual empresa desenvolveu o sistema operacional Android?",
-    "opcoes": ["Apple", "Google", "Microsoft", "Samsung"],
+    "opcoes": [
+      "Apple",
+      "Google",
+      "Microsoft",
+      "Samsung"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "O que significa a sigla URL?",
-    "opcoes": ["Uniform Resource Locator", "Universal Resource Link", "Unified Reading Language", "User Router Line"],
+    "opcoes": [
+      "Uniform Resource Locator",
+      "Universal Resource Link",
+      "Unified Reading Language",
+      "User Router Line"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual linguagem é mais usada para estilizar páginas web?",
-    "opcoes": ["HTML", "CSS", "Python", "SQL"],
+    "opcoes": [
+      "HTML",
+      "CSS",
+      "Python",
+      "SQL"
+    ],
     "respostaCorreta": 1
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual dispositivo converte sinais analógicos em digitais?",
-    "opcoes": ["Modem", "Monitor", "Impressora", "Teclado"],
+    "opcoes": [
+      "Modem",
+      "Monitor",
+      "Impressora",
+      "Teclado"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Quem criou o World Wide Web?",
-    "opcoes": ["Tim Berners-Lee", "Alan Turing", "Bill Gates", "Steve Jobs"],
+    "opcoes": [
+      "Tim Berners-Lee",
+      "Alan Turing",
+      "Bill Gates",
+      "Steve Jobs"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual unidade mede a capacidade de armazenamento de um arquivo?",
-    "opcoes": ["Byte", "Hertz", "Watt", "Newton"],
+    "opcoes": [
+      "Byte",
+      "Hertz",
+      "Watt",
+      "Newton"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "O que é um firewall?",
-    "opcoes": ["Programa que bloqueia acessos não autorizados", "Tipo de vírus", "Cabo de rede", "Processador gráfico"],
+    "opcoes": [
+      "Programa que bloqueia acessos não autorizados",
+      "Tipo de vírus",
+      "Cabo de rede",
+      "Processador gráfico"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual empresa fabrica os chips da série Ryzen?",
-    "opcoes": ["AMD", "NVIDIA", "Intel", "Qualcomm"],
+    "opcoes": [
+      "AMD",
+      "NVIDIA",
+      "Intel",
+      "Qualcomm"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual protocolo é usado para enviar e-mails?",
-    "opcoes": ["SMTP", "HTTP", "FTP", "DNS"],
+    "opcoes": [
+      "SMTP",
+      "HTTP",
+      "FTP",
+      "DNS"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Tecnologia",
     "pergunta": "Qual tecnologia permite pagamentos por aproximação?",
-    "opcoes": ["NFC", "Bluetooth", "USB", "HDMI"],
+    "opcoes": [
+      "NFC",
+      "Bluetooth",
+      "USB",
+      "HDMI"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual organela produz energia (ATP) na célula?",
-    "opcoes": ["Mitocôndria", "Núcleo", "Ribossomo", "Lisossomo"],
+    "opcoes": [
+      "Mitocôndria",
+      "Núcleo",
+      "Ribossomo",
+      "Lisossomo"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual molécula carrega a informação genética?",
-    "opcoes": ["DNA", "RNA", "ATP", "Glicose"],
+    "opcoes": [
+      "DNA",
+      "RNA",
+      "ATP",
+      "Glicose"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Como se chama o processo de divisão celular que gera gametas?",
-    "opcoes": ["Meiose", "Mitose", "Difusão", "Fagocitose"],
+    "opcoes": [
+      "Meiose",
+      "Mitose",
+      "Difusão",
+      "Fagocitose"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual é o maior órgão do corpo humano?",
-    "opcoes": ["Pele", "Fígado", "Coração", "Pulmão"],
+    "opcoes": [
+      "Pele",
+      "Fígado",
+      "Coração",
+      "Pulmão"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual tipo de sangue é considerado doador universal?",
-    "opcoes": ["O-", "O+", "AB+", "A-"],
+    "opcoes": [
+      "O-",
+      "O+",
+      "AB+",
+      "A-"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual gás as plantas absorvem na fotossíntese?",
-    "opcoes": ["CO₂", "O₂", "N₂", "H₂"],
+    "opcoes": [
+      "CO₂",
+      "O₂",
+      "N₂",
+      "H₂"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Como se chama o estudo dos animais?",
-    "opcoes": ["Zoologia", "Botânica", "Geologia", "Anatomia"],
+    "opcoes": [
+      "Zoologia",
+      "Botânica",
+      "Geologia",
+      "Anatomia"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Quantas câmaras tem o coração humano?",
-    "opcoes": ["2", "3", "4", "5"],
+    "opcoes": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
     "respostaCorreta": 2
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual família de animais inclui os felinos?",
-    "opcoes": ["Felidae", "Canidae", "Ursidae", "Equidae"],
+    "opcoes": [
+      "Felidae",
+      "Canidae",
+      "Ursidae",
+      "Equidae"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Biologia",
     "pergunta": "Qual vitamina o corpo produz com a exposição ao sol?",
-    "opcoes": ["Vitamina D", "Vitamina C", "Vitamina A", "Vitamina B12"],
+    "opcoes": [
+      "Vitamina D",
+      "Vitamina C",
+      "Vitamina A",
+      "Vitamina B12"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual é a estrela mais próxima da Terra?",
-    "opcoes": ["Sol", "Sirius", "Alpha Centauri", "Vega"],
+    "opcoes": [
+      "Sol",
+      "Sirius",
+      "Alpha Centauri",
+      "Vega"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual planeta é conhecido como Planeta Vermelho?",
-    "opcoes": ["Marte", "Vênus", "Júpiter", "Mercúrio"],
+    "opcoes": [
+      "Marte",
+      "Vênus",
+      "Júpiter",
+      "Mercúrio"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual galáxia contém o Sistema Solar?",
-    "opcoes": ["Via Láctea", "Andrômeda", "Triângulo", "Sombrero"],
+    "opcoes": [
+      "Via Láctea",
+      "Andrômeda",
+      "Triângulo",
+      "Sombrero"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "O que é uma estrela cadente?",
-    "opcoes": ["Meteorito em combustão na atmosfera", "Planeta em órbita", "Cometa congelado", "Satélite artificial"],
+    "opcoes": [
+      "Meteorito em combustão na atmosfera",
+      "Planeta em órbita",
+      "Cometa congelado",
+      "Satélite artificial"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual planeta tem os anéis mais visíveis?",
-    "opcoes": ["Saturno", "Urano", "Netuno", "Terra"],
+    "opcoes": [
+      "Saturno",
+      "Urano",
+      "Netuno",
+      "Terra"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual unidade usamos para medir distâncias entre estrelas?",
-    "opcoes": ["Ano-luz", "Quilômetro", "Hertz", "Pascal"],
+    "opcoes": [
+      "Ano-luz",
+      "Quilômetro",
+      "Hertz",
+      "Pascal"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual fenômeno ocorre quando a Lua passa entre a Terra e o Sol?",
-    "opcoes": ["Eclipse solar", "Eclipse lunar", "Lua cheia", "Maré alta"],
+    "opcoes": [
+      "Eclipse solar",
+      "Eclipse lunar",
+      "Lua cheia",
+      "Maré alta"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual planeta é o maior do Sistema Solar?",
-    "opcoes": ["Júpiter", "Saturno", "Terra", "Vênus"],
+    "opcoes": [
+      "Júpiter",
+      "Saturno",
+      "Terra",
+      "Vênus"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Como se chama a grande explosão que originou o universo?",
-    "opcoes": ["Big Bang", "Supernova", "Buraco Negro", "Era glacial"],
+    "opcoes": [
+      "Big Bang",
+      "Supernova",
+      "Buraco Negro",
+      "Era glacial"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Astronomia",
     "pergunta": "Qual planeta demora mais tempo para orbitar o Sol?",
-    "opcoes": ["Netuno", "Urano", "Saturno", "Júpiter"],
+    "opcoes": [
+      "Netuno",
+      "Urano",
+      "Saturno",
+      "Júpiter"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país tem a bandeira com um losango amarelo sobre fundo verde?",
-    "opcoes": ["Brasil", "Portugal", "Espanha", "México"],
+    "opcoes": [
+      "Brasil",
+      "Portugal",
+      "Espanha",
+      "México"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "A bandeira do Japão tem qual símbolo no centro?",
-    "opcoes": ["Círculo vermelho", "Estrela amarela", "Lua crescente", "Cruz azul"],
+    "opcoes": [
+      "Círculo vermelho",
+      "Estrela amarela",
+      "Lua crescente",
+      "Cruz azul"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Quais são as cores da bandeira da França?",
-    "opcoes": ["Azul, branco e vermelho", "Verde, branco e vermelho", "Amarelo, azul e branco", "Preto, vermelho e dourado"],
+    "opcoes": [
+      "Azul, branco e vermelho",
+      "Verde, branco e vermelho",
+      "Amarelo, azul e branco",
+      "Preto, vermelho e dourado"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "Qual país é representado pela bandeira com uma folha de maple vermelha?",
-    "opcoes": ["Canadá", "Estados Unidos", "Austrália", "Nova Zelândia"],
+    "opcoes": [
+      "Canadá",
+      "Estados Unidos",
+      "Austrália",
+      "Nova Zelândia"
+    ],
     "respostaCorreta": 0
   },
   {
     "categoria": "Geografia",
     "pergunta": "A bandeira da Índia possui qual símbolo central?",
-    "opcoes": ["Roda azul (Chakra Ashoka)", "Estrela vermelha", "Sol amarelo", "Crescente branco"],
+    "opcoes": [
+      "Roda azul (Chakra Ashoka)",
+      "Estrela vermelha",
+      "Sol amarelo",
+      "Crescente branco"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Em que ano terminou a Segunda Guerra Mundial?",
+    "opcoes": [
+      "1939",
+      "1945",
+      "1950",
+      "1961"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual civilização desenvolveu a escrita cuneiforme?",
+    "opcoes": [
+      "Sumérios",
+      "Romanos",
+      "Vikings",
+      "Astecas"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual rainha egípcia ficou famosa por sua aliança com Júlio César e Marco Antônio?",
+    "opcoes": [
+      "Nefertiti",
+      "Cleópatra",
+      "Hatshepsut",
+      "Tutancâmon"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Em que ano começou a Revolução Russa?",
+    "opcoes": [
+      "1905",
+      "1917",
+      "1922",
+      "1945"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual navegador português chegou à Índia em 1498?",
+    "opcoes": [
+      "Bartolomeu Dias",
+      "Vasco da Gama",
+      "Pedro Álvares Cabral",
+      "Fernão de Magalhães"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Quem redigiu a Declaração da Independência dos Estados Unidos?",
+    "opcoes": [
+      "Thomas Jefferson",
+      "George Washington",
+      "Abraham Lincoln",
+      "John Adams"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual dinastia chinesa iniciou a construção da Grande Muralha?",
+    "opcoes": [
+      "Qin",
+      "Tang",
+      "Ming",
+      "Han"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual líder indiano ficou famoso pela resistência não violenta?",
+    "opcoes": [
+      "Mahatma Gandhi",
+      "Jawaharlal Nehru",
+      "Subhas Chandra Bose",
+      "Muhammad Ali Jinnah"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Em qual cidade ocorreu o atentado que desencadeou a Primeira Guerra Mundial?",
+    "opcoes": [
+      "Sarajevo",
+      "Berlim",
+      "Paris",
+      "Viena"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Quem foi o primeiro primeiro-ministro da Índia independente?",
+    "opcoes": [
+      "Jawaharlal Nehru",
+      "Mahatma Gandhi",
+      "Indira Gandhi",
+      "Rajiv Gandhi"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Quem liderou a Revolução Haitiana que levou à independência do Haiti?",
+    "opcoes": [
+      "Toussaint Louverture",
+      "Simón Bolívar",
+      "José de San Martín",
+      "Fidel Castro"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Em que país ocorreu a Conferência de Berlim, em 1884?",
+    "opcoes": [
+      "Alemanha",
+      "França",
+      "Portugal",
+      "Bélgica"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Em que ano Júlio César foi assassinado?",
+    "opcoes": [
+      "44 a.C.",
+      "27 a.C.",
+      "100 a.C.",
+      "476 d.C."
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Em que ano foi fundada a cidade de São Paulo?",
+    "opcoes": [
+      "1554",
+      "1500",
+      "1565",
+      "1822"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "História",
+    "pergunta": "Qual rei normando mandou construir a Torre de Londres?",
+    "opcoes": [
+      "Guilherme, o Conquistador",
+      "Henrique VIII",
+      "Ricardo Coração de Leão",
+      "Carlos Magno"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual é a unidade de massa no Sistema Internacional de Unidades?",
+    "opcoes": [
+      "Grama",
+      "Quilograma",
+      "Libra",
+      "Tonelada"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual é o símbolo químico da prata?",
+    "opcoes": [
+      "Pr",
+      "Ag",
+      "Au",
+      "Fe"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "A que temperatura a água congela ao nível do mar?",
+    "opcoes": [
+      "0 °C",
+      "10 °C",
+      "32 °C",
+      "100 °C"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual partícula subatômica tem carga elétrica negativa?",
+    "opcoes": [
+      "Próton",
+      "Nêutron",
+      "Elétron",
+      "Fóton"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual cientista formulou a lei da gravitação universal?",
+    "opcoes": [
+      "Isaac Newton",
+      "Albert Einstein",
+      "Galileu Galilei",
+      "Niels Bohr"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Quantos elementos químicos existem atualmente na tabela periódica?",
+    "opcoes": [
+      "92",
+      "108",
+      "118",
+      "126"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual é a unidade SI da corrente elétrica?",
+    "opcoes": [
+      "Volt",
+      "Ampère",
+      "Ohm",
+      "Watt"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual é a fórmula química da água?",
+    "opcoes": [
+      "CO2",
+      "H2O",
+      "O2",
+      "NaCl"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual gás é frequentemente usado para encher balões que flutuam?",
+    "opcoes": [
+      "Hélio",
+      "Oxigênio",
+      "Nitrogênio",
+      "Dióxido de carbono"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual instrumento mede a temperatura?",
+    "opcoes": [
+      "Barômetro",
+      "Termômetro",
+      "Higrômetro",
+      "Anemômetro"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual é a velocidade máxima conhecida no universo?",
+    "opcoes": [
+      "Velocidade do som",
+      "Velocidade da luz",
+      "Velocidade do vento",
+      "Velocidade de rotação da Terra"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual cientista descobriu a penicilina?",
+    "opcoes": [
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Marie Curie",
+      "Gregor Mendel"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "A que temperatura a água ferve ao nível do mar?",
+    "opcoes": [
+      "50 °C",
+      "75 °C",
+      "100 °C",
+      "120 °C"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual é o símbolo químico do ferro?",
+    "opcoes": [
+      "Fe",
+      "F",
+      "Fr",
+      "Ir"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Ciência",
+    "pergunta": "Qual ramo da ciência estuda os seres vivos?",
+    "opcoes": [
+      "Biologia",
+      "Geologia",
+      "Física",
+      "Química"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual empresa criou o personagem Sonic?",
+    "opcoes": [
+      "Sega",
+      "Nintendo",
+      "Sony",
+      "Capcom"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual empresa desenvolveu o Minecraft?",
+    "opcoes": [
+      "Mojang",
+      "Epic Games",
+      "Ubisoft",
+      "Konami"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Em que ano o Tetris foi criado?",
+    "opcoes": [
+      "1978",
+      "1984",
+      "1991",
+      "2001"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual é o nome do protagonista da série Metal Gear Solid?",
+    "opcoes": [
+      "Solid Snake",
+      "Master Chief",
+      "Link",
+      "Kratos"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual console da Nintendo foi lançado em 2017?",
+    "opcoes": [
+      "Wii U",
+      "Switch",
+      "3DS",
+      "GameCube"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual empresa desenvolveu a franquia The Legend of Zelda?",
+    "opcoes": [
+      "Nintendo",
+      "Sega",
+      "Bandai Namco",
+      "Square Enix"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual é o gênero principal de Fortnite?",
+    "opcoes": [
+      "Battle royale",
+      "Quebra-cabeça",
+      "Simulação de voo",
+      "Jogo de luta"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Quantos jogadores formam uma equipe de Counter-Strike competitivo?",
+    "opcoes": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual personagem de Street Fighter é famoso pelo golpe Hadouken?",
+    "opcoes": [
+      "Ryu",
+      "Ken",
+      "Chun-Li",
+      "Guile"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual jogo tem Master Chief como protagonista?",
+    "opcoes": [
+      "Halo",
+      "Destiny",
+      "Gears of War",
+      "Mass Effect"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual empresa é responsável pela franquia Grand Theft Auto?",
+    "opcoes": [
+      "Rockstar Games",
+      "Activision",
+      "Electronic Arts",
+      "Bethesda"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual console da Sony veio antes do PlayStation 4?",
+    "opcoes": [
+      "PlayStation 3",
+      "PlayStation 5",
+      "PlayStation Vita",
+      "PlayStation Portable"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual é o gênero do Super Mario Bros.?",
+    "opcoes": [
+      "Plataforma",
+      "Tiro em primeira pessoa",
+      "Estratégia em tempo real",
+      "Corrida"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Qual personagem é a mascote da Sega?",
+    "opcoes": [
+      "Sonic",
+      "Mario",
+      "Pikachu",
+      "Crash Bandicoot"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Games",
+    "pergunta": "Como se chama o modo em que vários jogadores competem em tempo real pela internet?",
+    "opcoes": [
+      "Multijogador",
+      "Campanha",
+      "Modo história",
+      "Modo treino"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator interpretou Forrest Gump?",
+    "opcoes": [
+      "Tom Hanks",
+      "Harrison Ford",
+      "Kevin Costner",
+      "Robin Williams"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator interpretou o Coringa no filme Coringa, de 2019?",
+    "opcoes": [
+      "Joaquin Phoenix",
+      "Heath Ledger",
+      "Jared Leto",
+      "Jack Nicholson"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual diretor comandou Pulp Fiction?",
+    "opcoes": [
+      "Quentin Tarantino",
+      "Christopher Nolan",
+      "Martin Scorsese",
+      "Steven Spielberg"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Em que ano estreou a série Friends?",
+    "opcoes": [
+      "1989",
+      "1994",
+      "1998",
+      "2002"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator protagonizou Gladiador?",
+    "opcoes": [
+      "Russell Crowe",
+      "Mel Gibson",
+      "Brad Pitt",
+      "John Travolta"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual filme de ficção científica de 1999 traz a frase 'Wake up, Neo'?",
+    "opcoes": [
+      "The Matrix",
+      "Inception",
+      "Minority Report",
+      "Blade Runner"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Quem dirigiu o filme Avatar?",
+    "opcoes": [
+      "James Cameron",
+      "Peter Jackson",
+      "Ridley Scott",
+      "George Lucas"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual série animada foi criada por Matt Groening depois de Os Simpsons?",
+    "opcoes": [
+      "Futurama",
+      "Rick and Morty",
+      "Family Guy",
+      "South Park"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator interpretou Neo em The Matrix?",
+    "opcoes": [
+      "Keanu Reeves",
+      "Laurence Fishburne",
+      "Carrie-Anne Moss",
+      "Hugo Weaving"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual filme de animação ganhou o primeiro Oscar de melhor animação?",
+    "opcoes": [
+      "Shrek",
+      "Toy Story",
+      "A Bela e a Fera",
+      "Finding Nemo"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual atriz interpretou Ellen Ripley na série Alien?",
+    "opcoes": [
+      "Sigourney Weaver",
+      "Meryl Streep",
+      "Jodie Foster",
+      "Demi Moore"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual filme famoso traz a frase 'May the Force be with you'?",
+    "opcoes": [
+      "Star Wars",
+      "Star Trek",
+      "The Lord of the Rings",
+      "Harry Potter"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual ator interpretou Jerry Seinfeld na série Seinfeld?",
+    "opcoes": [
+      "Jerry Seinfeld",
+      "George Costanza",
+      "Cosmo Kramer",
+      "Elaine Benes"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual atriz estrelou Grey's Anatomy como Meredith Grey?",
+    "opcoes": [
+      "Ellen Pompeo",
+      "Sandra Oh",
+      "Katherine Heigl",
+      "Chyler Leigh"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Filmes e Séries",
+    "pergunta": "Qual filme da Pixar conta a história de um robô em Marte?",
+    "opcoes": [
+      "WALL·E",
+      "Up",
+      "Inside Out",
+      "Ratatouille"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Quantos minutos dura uma partida oficial de futebol?",
+    "opcoes": [
+      "80",
+      "90",
+      "100",
+      "120"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Quantos jogadores de basquete uma equipe mantém em quadra por vez?",
+    "opcoes": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual esporte é disputado com uma peteca?",
+    "opcoes": [
+      "Badminton",
+      "Tênis",
+      "Squash",
+      "Vôlei"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual seleção venceu a Copa do Mundo FIFA de 2018?",
+    "opcoes": [
+      "França",
+      "Croácia",
+      "Bélgica",
+      "Inglaterra"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual cidade sediou os Jogos Olímpicos de 2016?",
+    "opcoes": [
+      "Rio de Janeiro",
+      "São Paulo",
+      "Brasília",
+      "Salvador"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual modalidade olímpica combina natação, ciclismo e corrida?",
+    "opcoes": [
+      "Triatlo",
+      "Decatlo",
+      "Pentatlo",
+      "Maratona"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Quantos pontos vale uma cesta de três pontos no basquete?",
+    "opcoes": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual esporte usa uma rede alta dividindo a quadra e se joga com as mãos?",
+    "opcoes": [
+      "Vôlei",
+      "Tênis",
+      "Badminton",
+      "Basquete"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual seleção venceu a Eurocopa de 2020?",
+    "opcoes": [
+      "Itália",
+      "Inglaterra",
+      "Espanha",
+      "Alemanha"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual atleta é conhecido como o Rei do Basquete?",
+    "opcoes": [
+      "Michael Jordan",
+      "LeBron James",
+      "Kobe Bryant",
+      "Magic Johnson"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Quantos sets são necessários para vencer uma partida de vôlei melhor de cinco?",
+    "opcoes": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual é o esporte praticado com arco e flechas?",
+    "opcoes": [
+      "Tiro com arco",
+      "Esgrima",
+      "Tiro ao alvo",
+      "Judô"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual competição reúne clubes de futebol da América do Sul?",
+    "opcoes": [
+      "Libertadores",
+      "Champions League",
+      "Copa do Mundo",
+      "Eurocopa"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Qual brasileiro foi o primeiro campeão mundial de Fórmula 1?",
+    "opcoes": [
+      "Emerson Fittipaldi",
+      "Nelson Piquet",
+      "Ayrton Senna",
+      "Rubens Barrichello"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Esportes",
+    "pergunta": "Quantos minutos dura uma partida de basquete profissional da NBA?",
+    "opcoes": [
+      "40",
+      "48",
+      "50",
+      "60"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é a capital da França?",
+    "opcoes": [
+      "Lyon",
+      "Marselha",
+      "Paris",
+      "Bordeaux"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual planeta é conhecido como Estrela da Manhã?",
+    "opcoes": [
+      "Vênus",
+      "Marte",
+      "Júpiter",
+      "Mercúrio"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Quantos continentes existem no modelo mais usado no Brasil?",
+    "opcoes": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é o maior mamífero do planeta?",
+    "opcoes": [
+      "Elefante-africano",
+      "Baleia-azul",
+      "Girafa",
+      "Leão-marinho"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Quem é creditado como inventor do telefone?",
+    "opcoes": [
+      "Alexander Graham Bell",
+      "Thomas Edison",
+      "Nikola Tesla",
+      "Guglielmo Marconi"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é o idioma com mais falantes nativos no mundo?",
+    "opcoes": [
+      "Inglês",
+      "Mandarim",
+      "Espanhol",
+      "Hindi"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Quantos ossos tem o esqueleto de um adulto humano?",
+    "opcoes": [
+      "186",
+      "206",
+      "216",
+      "306"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é a capital do Egito?",
+    "opcoes": [
+      "Alexandria",
+      "Cairo",
+      "Gizé",
+      "Luxor"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é o maior animal terrestre vivo?",
+    "opcoes": [
+      "Elefante-africano",
+      "Rinoceronte-branco",
+      "Hipopótamo",
+      "Girafa"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual elemento químico tem o símbolo Fe?",
+    "opcoes": [
+      "Flúor",
+      "Ferro",
+      "Fósforo",
+      "Frâncio"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Como se chama a estrela que fica próxima ao polo norte celeste?",
+    "opcoes": [
+      "Sirius",
+      "Polaris",
+      "Vega",
+      "Betelgeuse"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é a moeda oficial dos Estados Unidos?",
+    "opcoes": [
+      "Dólar",
+      "Euro",
+      "Libra",
+      "Iene"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual órgão do corpo humano produz bile?",
+    "opcoes": [
+      "Fígado",
+      "Rim",
+      "Pâncreas",
+      "Estômago"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual animal é conhecido como o rei da floresta?",
+    "opcoes": [
+      "Leão",
+      "Tigre",
+      "Elefante",
+      "Urso"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Conhecimentos Gerais",
+    "pergunta": "Qual é a cor predominante da bandeira brasileira?",
+    "opcoes": [
+      "Verde",
+      "Azul",
+      "Amarelo",
+      "Vermelho"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital da Alemanha?",
+    "opcoes": [
+      "Munique",
+      "Hamburgo",
+      "Berlim",
+      "Frankfurt"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital da Itália?",
+    "opcoes": [
+      "Milão",
+      "Nápoles",
+      "Roma",
+      "Veneza"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital da Hungria?",
+    "opcoes": [
+      "Praga",
+      "Budapeste",
+      "Varsóvia",
+      "Bucareste"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital da Nova Zelândia?",
+    "opcoes": [
+      "Auckland",
+      "Wellington",
+      "Christchurch",
+      "Queenstown"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital da Coreia do Sul?",
+    "opcoes": [
+      "Pyongyang",
+      "Seul",
+      "Tóquio",
+      "Pequim"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a maior cidade da Austrália?",
+    "opcoes": [
+      "Sydney",
+      "Melbourne",
+      "Brisbane",
+      "Perth"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual rio atravessa a cidade de Paris?",
+    "opcoes": [
+      "Sena",
+      "Danúbio",
+      "Reno",
+      "Volga"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é o maior rio do Brasil em extensão?",
+    "opcoes": [
+      "Amazonas",
+      "São Francisco",
+      "Tocantins",
+      "Paraná"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual montanha fica na fronteira entre Argentina e Chile?",
+    "opcoes": [
+      "Aconcagua",
+      "Everest",
+      "Kilimanjaro",
+      "Matterhorn"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual arquipélago brasileiro é famoso por ilhas tropicais e preservação marinha?",
+    "opcoes": [
+      "Fernando de Noronha",
+      "Ilhabela",
+      "Marajó",
+      "Bananal"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital do México?",
+    "opcoes": [
+      "Guadalajara",
+      "Monterrey",
+      "Cidade do México",
+      "Acapulco"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual país tem a bandeira com três faixas verticais verde, branco e laranja?",
+    "opcoes": [
+      "Índia",
+      "Irlanda",
+      "Itália",
+      "México"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é a capital do Mônaco?",
+    "opcoes": [
+      "Mônaco",
+      "Monte Carlo",
+      "Nice",
+      "Genebra"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Qual é o país mais populoso do mundo atualmente?",
+    "opcoes": [
+      "China",
+      "Índia",
+      "Estados Unidos",
+      "Indonésia"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Geografia",
+    "pergunta": "Quantas estrelas aparecem na bandeira da China?",
+    "opcoes": [
+      "4",
+      "5",
+      "6",
+      "9"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou Guernica?",
+    "opcoes": [
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Claude Monet",
+      "Vincent van Gogh"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou O Grito?",
+    "opcoes": [
+      "Edvard Munch",
+      "Gustav Klimt",
+      "Franz Kafka",
+      "René Magritte"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou A Última Ceia?",
+    "opcoes": [
+      "Leonardo da Vinci",
+      "Michelangelo",
+      "Rafael",
+      "Botticelli"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintora mexicana ficou famosa por seus autorretratos?",
+    "opcoes": [
+      "Frida Kahlo",
+      "Remedios Varo",
+      "Tarsila do Amaral",
+      "Anita Malfatti"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou O Beijo, obra dourada do início do século XX?",
+    "opcoes": [
+      "Gustav Klimt",
+      "Egon Schiele",
+      "Paul Klee",
+      "Wassily Kandinsky"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintor brasileiro criou o quadro Abaporu?",
+    "opcoes": [
+      "Tarsila do Amaral",
+      "Anita Malfatti",
+      "Cândido Portinari",
+      "Emiliano Di Cavalcanti"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Quem pintou American Gothic?",
+    "opcoes": [
+      "Grant Wood",
+      "Edward Hopper",
+      "Jackson Pollock",
+      "Thomas Eakins"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintor espanhol é famoso por A Persistência da Memória?",
+    "opcoes": [
+      "Salvador Dalí",
+      "Pablo Picasso",
+      "Diego Velázquez",
+      "Francisco Goya"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual movimento artístico valorizou os sonhos e o inconsciente?",
+    "opcoes": [
+      "Surrealismo",
+      "Impressionismo",
+      "Cubismo",
+      "Renascimento"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual movimento artístico buscava expressar emoção com cores e formas distorcidas?",
+    "opcoes": [
+      "Expressionismo",
+      "Minimalismo",
+      "Neoclassicismo",
+      "Realismo"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual técnica de gravura usa uma placa de madeira talhada?",
+    "opcoes": [
+      "Xilogravura",
+      "Litografia",
+      "Gravura em metal",
+      "Serigrafia"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual museu de Nova York reúne obras modernas e contemporâneas famosas?",
+    "opcoes": [
+      "MoMA",
+      "Metropolitan Museum",
+      "Louvre",
+      "Uffizi"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual escultor criou O Pensador?",
+    "opcoes": [
+      "Auguste Rodin",
+      "Michelangelo",
+      "Donatello",
+      "Henry Moore"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual artista da arte pop criou as latas de sopa Campbell?",
+    "opcoes": [
+      "Andy Warhol",
+      "Roy Lichtenstein",
+      "Keith Haring",
+      "Jean-Michel Basquiat"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Arte",
+    "pergunta": "Qual pintor holandês é famoso por retratos e autorretratos no século XVII?",
+    "opcoes": [
+      "Rembrandt",
+      "Vermeer",
+      "Van Gogh",
+      "Mondrian"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual cantora lançou o álbum 1989?",
+    "opcoes": [
+      "Beyoncé",
+      "Taylor Swift",
+      "Katy Perry",
+      "Lady Gaga"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator interpretou Wolverine nos filmes do X-Men?",
+    "opcoes": [
+      "Hugh Jackman",
+      "Ryan Reynolds",
+      "Chris Evans",
+      "Robert Downey Jr."
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz interpretou Andy Sachs em O Diabo Veste Prada?",
+    "opcoes": [
+      "Anne Hathaway",
+      "Meryl Streep",
+      "Emily Blunt",
+      "Keira Knightley"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual apresentador norte-americano comandou The Tonight Show por décadas?",
+    "opcoes": [
+      "Johnny Carson",
+      "Jay Leno",
+      "Conan O'Brien",
+      "Jimmy Fallon"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual cantor britânico é conhecido como Camaleão do Rock?",
+    "opcoes": [
+      "David Bowie",
+      "Elton John",
+      "Freddie Mercury",
+      "Mick Jagger"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator interpretou Harry Potter nos filmes?",
+    "opcoes": [
+      "Daniel Radcliffe",
+      "Rupert Grint",
+      "Emma Watson",
+      "Michael Gambon"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual jogador brasileiro é apelidado de O Rei do futebol?",
+    "opcoes": [
+      "Pelé",
+      "Zico",
+      "Romário",
+      "Ronaldo"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz interpretou Rachel Green na série Friends?",
+    "opcoes": [
+      "Jennifer Aniston",
+      "Courteney Cox",
+      "Lisa Kudrow",
+      "Julia Roberts"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator interpretou Batman em Batman Begins?",
+    "opcoes": [
+      "Christian Bale",
+      "Michael Keaton",
+      "George Clooney",
+      "Ben Affleck"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz interpretou Diana Prince na Mulher-Maravilha de 2017?",
+    "opcoes": [
+      "Gal Gadot",
+      "Patty Jenkins",
+      "Natalie Portman",
+      "Scarlett Johansson"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual youtuber é famoso por desafios e grandes doações em vídeos?",
+    "opcoes": [
+      "MrBeast",
+      "PewDiePie",
+      "Markiplier",
+      "Casey Neistat"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual ator interpretou Rick Grimes em The Walking Dead?",
+    "opcoes": [
+      "Andrew Lincoln",
+      "Norman Reedus",
+      "Steven Yeun",
+      "Chandler Riggs"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual cantora gravou Rolling in the Deep?",
+    "opcoes": [
+      "Adele",
+      "Amy Winehouse",
+      "Sam Smith",
+      "Dua Lipa"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual comediante brasileiro apresenta The Noite?",
+    "opcoes": [
+      "Danilo Gentili",
+      "Silvio Santos",
+      "Luciano Huck",
+      "Rodrigo Santoro"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Celebridades",
+    "pergunta": "Qual atriz interpretou Sam em Ghost?",
+    "opcoes": [
+      "Demi Moore",
+      "Julia Roberts",
+      "Meg Ryan",
+      "Winona Ryder"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra um cérebro que cresce em camadas para representar uma ideia cada vez mais elaborada?",
+    "opcoes": [
+      "Expanding Brain",
+      "Distracted Boyfriend",
+      "Woman Yelling at Cat",
+      "Troll Face"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme apresenta dois botões e uma pessoa que muda de ideia?",
+    "opcoes": [
+      "Two Buttons",
+      "Rickroll",
+      "Doge",
+      "Grumpy Cat"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme traz a frase Change my mind com um homem sentado numa cadeira?",
+    "opcoes": [
+      "Change My Mind",
+      "Challenge Accepted",
+      "Success Kid",
+      "Bad Luck Brian"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra dois Homens-Aranha apontando um para o outro?",
+    "opcoes": [
+      "Spider-Man Pointing",
+      "Distracted Boyfriend",
+      "This Is Fine",
+      "Dancing Baby"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme ficou famoso com um rosto preto e branco sorrindo de lado?",
+    "opcoes": [
+      "Troll Face",
+      "Doge",
+      "Pepe",
+      "Cheems"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra uma criança com punho cerrado comemorando uma conquista?",
+    "opcoes": [
+      "Success Kid",
+      "Bad Luck Brian",
+      "Expanding Brain",
+      "Blinking Guy"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra um adolescente com aparência desajeitada e sorriso constrangedor?",
+    "opcoes": [
+      "Bad Luck Brian",
+      "Success Kid",
+      "Troll Face",
+      "This Is Fine"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra um lama com expressão dramática?",
+    "opcoes": [
+      "Drama Llama",
+      "Grumpy Cat",
+      "Doge",
+      "Cheems"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme apresenta um cachorro pequeno com olhar triste e palavras em fonte comic sans?",
+    "opcoes": [
+      "Cheems",
+      "Doge",
+      "Drama Llama",
+      "Blinking Guy"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra um homem piscando em vídeo curto e virou reação?",
+    "opcoes": [
+      "Blinking Guy",
+      "Change My Mind",
+      "Expanding Brain",
+      "Two Buttons"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme traz a pergunta Is this a pigeon com um homem apontando para uma borboleta?",
+    "opcoes": [
+      "Is This a Pigeon",
+      "Who Would Win",
+      "Same Picture",
+      "Two Buttons"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme mostra duas imagens semelhantes e a legenda They're the same picture?",
+    "opcoes": [
+      "They're the Same Picture",
+      "Who Would Win",
+      "This Is Fine",
+      "Troll Face"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme compara dois personagens com a pergunta Who would win?",
+    "opcoes": [
+      "Who Would Win",
+      "Same Picture",
+      "Is This a Pigeon",
+      "Success Kid"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme viral mostrava um lutador correndo enquanto se transformava em uma versão mais musculosa?",
+    "opcoes": [
+      "Macho Man",
+      "Dwayne Johnson",
+      "John Cena",
+      "Hulk Hogan"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Memes",
+    "pergunta": "Qual meme com um senador viralizou com a frase I am once again asking?",
+    "opcoes": [
+      "Bernie Sanders",
+      "Elon Musk",
+      "Mark Zuckerberg",
+      "Steve Jobs"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "O que significa a sigla HTTP?",
+    "opcoes": [
+      "HyperText Transfer Protocol",
+      "High Transfer Text Protocol",
+      "Hyperlink Text Processing",
+      "Home Tool Transfer Protocol"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual linguagem de programação foi criada por Brendan Eich?",
+    "opcoes": [
+      "JavaScript",
+      "Python",
+      "Ruby",
+      "Go"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual empresa desenvolveu o navegador Chrome?",
+    "opcoes": [
+      "Google",
+      "Microsoft",
+      "Mozilla",
+      "Apple"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual foi o primeiro computador eletrônico programável?",
+    "opcoes": [
+      "ENIAC",
+      "UNIVAC",
+      "IBM 360",
+      "Apple II"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual empresa criou o processador 8086?",
+    "opcoes": [
+      "Intel",
+      "AMD",
+      "ARM",
+      "Qualcomm"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual linguagem de programação é conhecida pela sintaxe com indentação?",
+    "opcoes": [
+      "Python",
+      "Java",
+      "C++",
+      "PHP"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Quanto equivale 1 KiB?",
+    "opcoes": [
+      "1000 bytes",
+      "1024 bytes",
+      "2048 bytes",
+      "1 MB"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual é a função principal de um roteador?",
+    "opcoes": [
+      "Encaminhar dados entre redes",
+      "Armazenar arquivos",
+      "Exibir imagens",
+      "Gerar energia"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "O que significa a sigla CPU?",
+    "opcoes": [
+      "Unidade Central de Processamento",
+      "Unidade de Memória Principal",
+      "Placa de Vídeo",
+      "Sistema Operacional"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual é a função da GPU?",
+    "opcoes": [
+      "Processar gráficos",
+      "Gerenciar impressoras",
+      "Armazenar e-mails",
+      "Controlar o som"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual protocolo é usado para transferir arquivos entre computadores?",
+    "opcoes": [
+      "FTP",
+      "HTTP",
+      "SMTP",
+      "SSH"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual extensão de arquivo é comum para imagens comprimidas?",
+    "opcoes": [
+      ".jpg",
+      ".txt",
+      ".mp3",
+      ".exe"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual linguagem de marcação estrutura páginas web?",
+    "opcoes": [
+      "HTML",
+      "CSS",
+      "JSON",
+      "SQL"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "O que é um endpoint em uma API?",
+    "opcoes": [
+      "Um endereço de acesso a um recurso",
+      "Um tipo de banco de dados",
+      "Um compressor de arquivos",
+      "Um navegador"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Tecnologia",
+    "pergunta": "Qual tecnologia permite executar código em segundo plano em um navegador?",
+    "opcoes": [
+      "Service Worker",
+      "Cookie",
+      "CSS Grid",
+      "WebGL"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual é a unidade básica estrutural e funcional dos seres vivos?",
+    "opcoes": [
+      "Célula",
+      "Tecido",
+      "Órgão",
+      "Molécula"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual proteína do sangue transporta oxigênio?",
+    "opcoes": [
+      "Hemoglobina",
+      "Insulina",
+      "Queratina",
+      "Colágeno"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Como se chama a transformação de larva em inseto adulto?",
+    "opcoes": [
+      "Metamorfose",
+      "Fotossíntese",
+      "Respiração",
+      "Osmose"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual organela é responsável pela síntese de proteínas?",
+    "opcoes": [
+      "Ribossomo",
+      "Mitocôndria",
+      "Lisossomo",
+      "Complexo golgiense"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Quantos pares de cromossomos possui uma célula humana típica?",
+    "opcoes": [
+      "22",
+      "23",
+      "46",
+      "92"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual sistema do corpo é responsável por digerir os alimentos?",
+    "opcoes": [
+      "Digestivo",
+      "Respiratório",
+      "Nervoso",
+      "Esquelético"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual tipo de célula não possui núcleo definido?",
+    "opcoes": [
+      "Procarionte",
+      "Eucarionte",
+      "Neurônio",
+      "Célula muscular"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual enzima digere a lactose do leite?",
+    "opcoes": [
+      "Lactase",
+      "Amilase",
+      "Pepsina",
+      "Lipase"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Como se chama o estudo das plantas?",
+    "opcoes": [
+      "Botânica",
+      "Zoologia",
+      "Ecologia",
+      "Genética"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual parte do sangue é o líquido amarelo que transporta células?",
+    "opcoes": [
+      "Plasma",
+      "Plaqueta",
+      "Hemácia",
+      "Leucócito"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual hormônio ajuda a controlar os níveis de glicose no sangue?",
+    "opcoes": [
+      "Insulina",
+      "Adrenalina",
+      "Melatonina",
+      "Tiroxina"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual polissacarídeo forma a parede celular das plantas?",
+    "opcoes": [
+      "Celulose",
+      "Glicogênio",
+      "Amido",
+      "Quitina"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Como se chama a divisão celular que gera duas células geneticamente iguais?",
+    "opcoes": [
+      "Mitose",
+      "Meiose",
+      "Fagocitose",
+      "Difusão"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Qual é o maior órgão interno do corpo humano?",
+    "opcoes": [
+      "Fígado",
+      "Coração",
+      "Pulmão",
+      "Rim"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Biologia",
+    "pergunta": "Quantas pernas uma aranha possui?",
+    "opcoes": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual é a galáxia mais próxima da Via Láctea?",
+    "opcoes": [
+      "Andrómeda",
+      "Triângulo",
+      "Whirlpool",
+      "Sombrero"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta tem o maior sistema de anéis do Sistema Solar?",
+    "opcoes": [
+      "Saturno",
+      "Júpiter",
+      "Urano",
+      "Netuno"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Quantos planetas anões são oficialmente reconhecidos pela União Astronômica Internacional?",
+    "opcoes": [
+      "3",
+      "5",
+      "8",
+      "12"
+    ],
+    "respostaCorreta": 1
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual é o maior satélite natural de Júpiter?",
+    "opcoes": [
+      "Io",
+      "Europa",
+      "Ganímedes",
+      "Calisto"
+    ],
+    "respostaCorreta": 2
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual eclipse ocorre quando a Terra fica entre o Sol e a Lua?",
+    "opcoes": [
+      "Eclipse lunar",
+      "Eclipse solar",
+      "Trânsito de Vênus",
+      "Oposição"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual constelação contém as Três Marias?",
+    "opcoes": [
+      "Órion",
+      "Cruz do Sul",
+      "Ursa Maior",
+      "Casiopeia"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual é a estrela mais brilhante do céu noturno?",
+    "opcoes": [
+      "Sirius",
+      "Polaris",
+      "Vega",
+      "Arturo"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta é chamado de gêmeo da Terra por seu tamanho parecido?",
+    "opcoes": [
+      "Vênus",
+      "Marte",
+      "Mercúrio",
+      "Júpiter"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual telescópio espacial foi lançado em 1990 e revolucionou a astronomia?",
+    "opcoes": [
+      "Hubble",
+      "Kepler",
+      "James Webb",
+      "Chandra"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual agência espacial operou o rover Curiosity em Marte?",
+    "opcoes": [
+      "NASA",
+      "ESA",
+      "CNSA",
+      "JAXA"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual é o nome da estrela que fica no centro do Sistema Solar?",
+    "opcoes": [
+      "Sol",
+      "Sirius",
+      "Alfa Centauri",
+      "Polaris"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual objeto celeste tem cauda de gelo e poeira quando se aproxima do Sol?",
+    "opcoes": [
+      "Cometa",
+      "Asteróide",
+      "Meteoro",
+      "Planeta anão"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Como se chama a curva que a Terra percorre ao redor do Sol?",
+    "opcoes": [
+      "Órbita",
+      "Eixo",
+      "Meridiano",
+      "Eclíptica"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual planeta gira no sentido contrário à maioria dos outros?",
+    "opcoes": [
+      "Vênus",
+      "Marte",
+      "Saturno",
+      "Netuno"
+    ],
+    "respostaCorreta": 0
+  },
+  {
+    "categoria": "Astronomia",
+    "pergunta": "Qual é o nome do maior satélite natural de Saturno?",
+    "opcoes": [
+      "Titã",
+      "Reia",
+      "Jápeto",
+      "Mimas"
+    ],
     "respostaCorreta": 0
   }
 ]

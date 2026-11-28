@@ -17,8 +17,21 @@ const PORT = Number(process.env.PORT) || 3000;
 const TEMPO_PERGUNTA = 15;
 const TEMPO_REVELACAO = 3200;
 const MAX_JOGADORES = 12;
+
+// Rodadas: 12 do tema escolhido + 3 de "Modo Caos" (Conhecimentos Gerais).
+const RODADAS_TEMATICAS = 12;
+const RODADAS_CAOS = 3;
+const TOTAL_RODADAS = RODADAS_TEMATICAS + RODADAS_CAOS;
+const CATEGORIA_CAOS = 'Conhecimentos Gerais';
+
+// Pontuação enxuta: 10 por acerto, +5 para o Faster e +3 para o 2º mais rápido.
+const PONTOS_BASE = 10;
+const BONUS_FASTER = 5;
+const BONUS_SEGUNDO = 3;
+
 const TEMA_PADRAO = 'tecnologia';
-// categorias: null = usa todas as perguntas (pool interno da fase final).
+const POOL_CAOS = perguntas.filter((p) => p.categoria === CATEGORIA_CAOS);
+// categorias: null = usa todas as perguntas (pool genérico, não usado na votação).
 const TEMAS = {
   tecnologia: { nome: 'Tecnologia', categorias: ['Tecnologia'] },
   biologia: { nome: 'Biologia', categorias: ['Biologia'] },
@@ -235,7 +248,7 @@ function sortearUnico(pool, sala) {
 
 function mountedFase1(sala) {
   const pool = poolDoTema(sala.temaDaPartida);
-  return Array.from({ length: 5 }, () => sortearUnico(pool, sala));
+  return Array.from({ length: RODADAS_TEMATICAS }, () => sortearUnico(pool, sala));
 }
 
 function enviarPergunta(sala) {
@@ -252,16 +265,20 @@ function enviarPergunta(sala) {
   sala.perguntaAtual = pergunta;
   sala.inicioDaPergunta = Date.now();
 
+  const modoCaos = sala.fase === 'final';
   io.to(sala.codigo).emit('pergunta', {
-    numero: sala.indice + 1,
-    total: sala.fila.length,
-    categoria: pergunta.categoria,
+    numero: modoCaos ? RODADAS_TEMATICAS + sala.indice + 1 : sala.indice + 1,
+    total: TOTAL_RODADAS,
+    categoria: modoCaos ? CATEGORIA_CAOS : pergunta.categoria,
     texto: pergunta.pergunta,
     opcoes: pergunta.opcoes,
     duracao: TEMPO_PERGUNTA,
     fase: sala.fase,
-    tema: sala.fase === 'final' ? 'geral' : sala.temaDaPartida || TEMA_PADRAO,
-    multiplicador: sala.fase === 'final' ? 2 : 1
+    tema: modoCaos ? 'caos' : sala.temaDaPartida || TEMA_PADRAO,
+    modoCaos,
+    pontosBase: PONTOS_BASE,
+    bonusFaster: BONUS_FASTER,
+    bonusSegundo: BONUS_SEGUNDO
   });
 
   sala.fimDaPergunta = sala.inicioDaPergunta + TEMPO_PERGUNTA * 1000;
@@ -280,17 +297,40 @@ function revelarResposta(sala) {
   const acertos = [...sala.respostas.entries()]
     .filter(([, resposta]) => resposta.correto)
     .sort((a, b) => a[1].tempoMs - b[1].tempoMs);
-  const primeiro = acertos[0];
-  const maisRapido = primeiro
-    ? {
-        id: primeiro[0],
-        nome: primeiro[1].nome,
-        avatar: primeiro[1].avatar,
-        indice: primeiro[1].indice,
-        tempoMs: primeiro[1].tempoMs,
-        tempoSegundos: Number((primeiro[1].tempoMs / 1000).toFixed(1))
-      }
-    : null;
+  // A pontuação é definida aqui, quando todos já responderam ou o tempo acabou.
+  // 10 pts por acerto; Faster leva +5; 2º mais rápido leva +3.
+  const pontosPorId = new Map();
+  acertos.forEach(([id], posicao) => {
+    const ganho =
+      posicao === 0
+        ? PONTOS_BASE + BONUS_FASTER
+        : posicao === 1
+          ? PONTOS_BASE + BONUS_SEGUNDO
+          : PONTOS_BASE;
+    pontosPorId.set(id, ganho);
+  });
+
+  sala.respostas.forEach((resposta, id) => {
+    const ganho = pontosPorId.get(id) || 0;
+    resposta.pontos = ganho;
+    resposta.bonus = Math.max(0, ganho - PONTOS_BASE);
+    const jogador = sala.jogadores.get(id);
+    if (jogador) {
+      jogador.pontos += ganho;
+      jogador.ultimaGanha = ganho;
+    }
+  });
+
+  const resumoRapido = ([id, resposta]) => ({
+    id,
+    nome: resposta.nome,
+    avatar: resposta.avatar,
+    indice: resposta.indice,
+    tempoMs: resposta.tempoMs,
+    tempoSegundos: Number((resposta.tempoMs / 1000).toFixed(1))
+  });
+  const maisRapido = acertos[0] ? resumoRapido(acertos[0]) : null;
+  const segundoMaisRapido = acertos[1] ? resumoRapido(acertos[1]) : null;
   const motivo = respostas && Object.keys(respostas).length >= sala.jogadores.size ? 'todos' : 'tempo';
 
   io.to(sala.codigo).emit('revelar', {
@@ -298,6 +338,10 @@ function revelarResposta(sala) {
     textoCorreta: sala.perguntaAtual.opcoes[respostaCorreta],
     respostas,
     maisRapido,
+    segundoMaisRapido,
+    pontosBase: PONTOS_BASE,
+    bonusFaster: BONUS_FASTER,
+    bonusSegundo: BONUS_SEGUNDO,
     motivo,
     totalJogadores: sala.jogadores.size,
     ranking: ranking(sala).map((j) => ({
@@ -333,7 +377,8 @@ function agendarRevelacaoSeTodosResponderam(sala) {
 
 function iniciarFinal(sala) {
   sala.fase = 'final';
-  sala.fila = Array.from({ length: 3 }, () => sortearUnico(poolDoTema('geral'), sala));
+  // Reta final obrigatória: só Conhecimentos Gerais, independente do tema votado.
+  sala.fila = Array.from({ length: RODADAS_CAOS }, () => sortearUnico(POOL_CAOS, sala));
   sala.indice = 0;
   sala.perguntaAtual = null;
   sala.respostas = new Map();
@@ -346,7 +391,12 @@ function iniciarFinal(sala) {
   limparTimers(sala);
 
   console.log(`[SALA] Fase final iniciada em ${sala.codigo}.`);
-  io.to(sala.codigo).emit('faseFinal', { total: sala.fila.length });
+  io.to(sala.codigo).emit('faseFinal', {
+    total: RODADAS_CAOS,
+    inicio: RODADAS_TEMATICAS + 1,
+    fim: TOTAL_RODADAS,
+    categoria: CATEGORIA_CAOS
+  });
   enviarEstado(sala);
   agendar(sala, () => enviarPergunta(sala), 2600);
 }
@@ -488,25 +538,23 @@ io.on('connection', (socket) => {
     if (!Number.isInteger(indice) || indice < 0 || indice > 3) return;
 
     const agora = Date.now();
-    const restante = Math.max(0, Math.ceil((sala.fimDaPergunta - agora) / 1000));
-    const multiplicador = sala.fase === 'final' ? 2 : 1;
     const correto = indice === sala.perguntaAtual.respostaCorreta;
-    const pontos = correto ? (100 + restante * 10) * multiplicador : 0;
     const ordem = sala.respostas.size + 1;
     const tempoMs = Math.max(0, agora - sala.inicioDaPergunta);
     const tempoSegundos = Number((tempoMs / 1000).toFixed(1));
 
+    // Pontos e bônus são calculados na revelação, quando se sabe quem foi
+    // o Faster e o 2º mais rápido entre os acertos.
     jogador.respondido = true;
     jogador.ordemResposta = ordem;
-    jogador.ultimaGanha = pontos;
-    jogador.pontos += pontos;
     sala.respostas.set(socket.id, {
       id: socket.id,
       nome: jogador.nome,
       avatar: jogador.avatar,
       indice,
       correto,
-      pontos,
+      pontos: 0,
+      bonus: 0,
       ordem,
       tempoMs,
       tempoSegundos

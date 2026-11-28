@@ -164,9 +164,9 @@
         </div>
 
         <div class="rules">
-          <div class="rule"><span>🧠</span><strong>5 rodadas</strong><p>categoria escolhida</p></div>
+          <div class="rule"><span>🧠</span><strong>15 rodadas</strong><p>12 do tema + 3 de caos</p></div>
           <div class="rule"><span>⏱️</span><strong>15 segundos</strong><p>por pergunta</p></div>
-          <div class="rule"><span>💥</span><strong>Final em dobro</strong><p>3 perguntas decisivas</p></div>
+          <div class="rule"><span>🔥</span><strong>Reta final caos</strong><p>conhecimentos gerais</p></div>
         </div>
       </section>
 
@@ -202,7 +202,7 @@
         <div class="game-layout">
           <div class="quiz-main">
             <header class="quiz-header">
-              <div class="phase-pill" id="phaseLabel">FASE 1 · RODADA 1/5</div>
+              <div class="phase-pill" id="phaseLabel">FASE 1 · RODADA 1/15</div>
               <div class="timer-actions">
                 <button class="sound-btn" id="soundBtn" type="button" aria-label="Alternar efeitos sonoros" title="Alternar som">🔊</button>
                 <div class="timer" id="timerBox">
@@ -218,16 +218,16 @@
 
             <div class="card question-card">
               <div class="phase-banner hidden" id="phaseBanner">
-                <div class="phase-banner-icon">🌎</div>
+                <div class="phase-banner-icon" id="phaseBannerIcon">🔥</div>
                 <div>
-                  <p class="eyebrow">FASE FINAL</p>
-                  <strong>Perguntas gerais · pontuação em dobro</strong>
+                  <p class="eyebrow" id="phaseBannerEyebrow">RETA FINAL</p>
+                  <strong id="phaseBannerText">Modo Caos: Conhecimentos Gerais!</strong>
                 </div>
               </div>
 
               <div class="question-top">
                 <span class="category" id="questionCategory">Categoria</span>
-                <span class="multiplier" id="multiplierBadge">PONTUAÇÃO NORMAL</span>
+                <span class="multiplier" id="multiplierBadge">10 PTS POR ACERTO</span>
               </div>
               <h2 id="questionText">Carregando pergunta...</h2>
 
@@ -255,7 +255,7 @@
               </div>
             </div>
             <div class="players" id="gamePlayers"></div>
-            <p class="score-note">⚡ Acerte rápido: +10 pontos por segundo restante.</p>
+            <p class="score-note">⚡ 10 pts por acerto · Faster +5 · 2º mais rápido +3.</p>
           </aside>
         </div>
       </section>
